@@ -23,7 +23,7 @@ function AboutPage() {
             <p>Whether a learner is exploring a first digital skill, strengthening a business or preparing for a new professional direction, the aim is to make learning relevant and actionable.</p>
           </div>
           <div className="split-image">
-            <img src="https://github.com/user-attachments/assets/044767ad-6c0c-4389-9ebb-c5d739bfb996" alt="A team collaborating around a table" loading="lazy" />
+            <img src="/40114648-eb27-4669-9a0f-382453e05051_cx0_cy6_cw0_w1200_r1.jpg" alt="A Nigerian learner working at a laptop during digital skills training" loading="lazy" />
           </div>
         </section>
 
