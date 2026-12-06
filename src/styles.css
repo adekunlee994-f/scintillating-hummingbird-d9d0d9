@@ -87,3 +87,8 @@ h2{font-size:clamp(2.35rem,4.2vw,4.25rem);letter-spacing:-.04em;line-height:1.08
  .section-intro h2{font-size:clamp(2.25rem,10vw,3.5rem)}
  .course-card{min-height:280px}
 }
+
+.fee-lines{display:flex;flex-direction:column;gap:.25rem;font-size:.76rem;font-weight:700;line-height:1.45;color:var(--ink);max-width:100%;overflow-wrap:anywhere}
+.fee-lines-detail{font-size:.92rem;gap:.65rem;padding:.8rem 0 1rem;border-bottom:1px solid var(--line)}
+.course-card-bottom{align-items:flex-start}
+.course-card-bottom .fee-lines{max-width:65%}
