@@ -29,6 +29,6 @@ export const faqs = [
 ['Is mentorship included?','The academy’s training offer includes a mentorship period. Confirm current details for your selected course before payment.'],
 ['Will I receive a certificate?','Certificates are issued after successful completion, subject to course requirements.'],
 ['Are jobs or internships guaranteed?','Internship opportunities may be available to eligible students. Employment, client work and income are not guaranteed.'],
-['Where is the physical academy?','Training location: Tokunbo Ali, Opebi, Ikeja, Lagos State, Nigeria.'],
+['Where is the physical academy?','Training location: Tokunbo Ali, Toyin Street, Ikeja, Lagos State, Nigeria.'],
 ['How do I get current payment details?','Contact ADEK Studio Academy directly. Always verify payment instructions with the academy before transferring money.']
 ]
