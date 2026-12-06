@@ -134,3 +134,5 @@ h2{font-size:clamp(2.35rem,4.2vw,4.25rem);letter-spacing:-.04em;line-height:1.08
 .dark-band:has(.mission-vision-card){background:#1769e0;gap:1.5rem;align-items:stretch}
 @media(max-width:900px){.course-card-bottom{grid-template-columns:1fr;align-items:start}.course-card-bottom .arrow-link{justify-self:start}.dark-band:has(.mission-vision-card){grid-template-columns:1fr}}
 @media(max-width:600px){.brand-logo{width:145px;max-height:48px}.course-card{min-height:0}.fee-lines span{font-size:.92rem}.course-card-bottom{gap:.8rem}.mission-vision-card{padding:1.6rem}}
+
+.footer-brand .brand-logo{display:none}.footer-brand-name{font:800 1.35rem Manrope,sans-serif;letter-spacing:-.045em;color:#fff}
