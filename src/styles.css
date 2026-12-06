@@ -136,3 +136,25 @@ h2{font-size:clamp(2.35rem,4.2vw,4.25rem);letter-spacing:-.04em;line-height:1.08
 @media(max-width:600px){.brand-logo{width:145px;max-height:48px}.course-card{min-height:0}.fee-lines span{font-size:.92rem}.course-card-bottom{gap:.8rem}.mission-vision-card{padding:1.6rem}}
 
 .footer-brand .brand-logo{display:none}.footer-brand-name{font:800 1.35rem Manrope,sans-serif;letter-spacing:-.045em;color:#fff}
+
+
+/* Final visual corrections from ADEK preview review */
+.hero:after{display:none!important}
+.hero-meta{display:none!important}
+.hero{background:#0b2f78}
+.hero-media img{object-fit:contain;object-position:center;background:#eaf3ff;border-radius:30px;filter:none;box-shadow:0 24px 70px rgba(0,0,0,.18)}
+.hero-stamp{background:#fff;color:#172033;border:1px solid #dbe7f7;box-shadow:0 16px 40px rgba(0,0,0,.16)}
+.course-card{display:flex;flex-direction:column;min-width:0;min-height:370px;padding:1.8rem;gap:.4rem}
+.course-card h3{min-height:2.5em;margin:.1rem 0 .5rem}
+.course-card p{line-height:1.7;margin:0 0 1.2rem}
+.course-card-bottom{margin-top:auto;display:flex;flex-direction:column;align-items:stretch;gap:1rem;padding-top:1.15rem}
+.course-card-bottom .fee-lines{max-width:none;width:100%;padding:.9rem 1rem;background:#f3f7fd;border:1px solid #e0eaf8;border-radius:12px;gap:.55rem}
+.course-card-bottom .fee-lines span{font-size:.92rem;line-height:1.45;overflow-wrap:anywhere}
+.course-card-bottom .arrow-link{align-self:flex-start;padding:.25rem 0}
+.founder-profile{grid-template-columns:minmax(240px,.68fr) minmax(0,1.32fr);align-items:start;gap:clamp(28px,5vw,72px)}
+.founder-profile .content-narrow{padding-top:.1rem;text-align:left!important;line-height:1.85}
+.founder-profile .content-narrow p{max-width:68ch;margin:0 0 1.1rem}
+.brand-logo{mix-blend-mode:multiply!important;background:transparent!important;object-fit:contain}
+.site-header .brand{background:transparent}
+@media(max-width:900px){.course-card{min-height:0}.course-card h3{min-height:0}.founder-profile{grid-template-columns:1fr}.founder-profile figure{max-width:440px}}
+@media(max-width:600px){.hero-media img{height:320px;object-fit:contain;border-radius:22px}.course-card{padding:1.4rem}.course-card-bottom .fee-lines{padding:.8rem}.course-card-bottom .fee-lines span{font-size:.9rem}}
