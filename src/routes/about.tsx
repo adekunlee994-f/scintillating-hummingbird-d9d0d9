@@ -15,15 +15,12 @@ function AboutPage() {
           <p>ADEK Studio Academy exists to help people develop useful digital skills through practical learning, guided projects and professional direction.</p>
         </section>
 
-        <section className="section split-section">
-          <div className="split-copy">
+        <section className="section purpose-section">
+          <div className="purpose-copy">
             <span className="eyebrow">Our purpose</span>
             <h2>Learn with direction. <span className="serif">Grow with confidence.</span></h2>
             <p>We believe people should be able to make informed choices about what they learn and how those skills can support their goals. Our approach combines clear instruction with practice, feedback and opportunities to build evidence of progress.</p>
             <p>Whether a learner is exploring a first digital skill, strengthening a business or preparing for a new professional direction, the aim is to make learning relevant and actionable.</p>
-          </div>
-          <div className="split-image">
-            <img src="/40114648-eb27-4669-9a0f-382453e05051_cx0_cy6_cw0_w1200_r1.jpg" alt="A Nigerian learner working at a laptop during digital skills training" loading="lazy" />
           </div>
         </section>
 
