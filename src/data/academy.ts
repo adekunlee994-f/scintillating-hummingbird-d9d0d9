@@ -1,6 +1,6 @@
 export const academy = {
   name: 'ADEK Studio Academy',
-  phone: '+234 810 593 5721',
+  phone: '08105935721',
   whatsapp: 'https://wa.me/2348105935721',
   address: 'Tokunbo Ali, Toyin Street, Ikeja, Lagos State, Nigeria',
   maps: 'https://www.google.com/maps/search/?api=1&query=Tokunbo+Ali+Toyin+Street+Ikeja+Lagos+State+Nigeria',
