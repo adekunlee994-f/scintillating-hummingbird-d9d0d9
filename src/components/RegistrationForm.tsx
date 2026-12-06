@@ -9,8 +9,10 @@ export function RegistrationForm() {
     const form = event.currentTarget
     const body = new URLSearchParams(new FormData(form) as any).toString()
     try {
-      const response = await fetch('/__forms.html', { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body })
+      const response = await fetch('/', { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body })
       if (!response.ok) throw new Error('Submission failed')
+      // Netlify Forms accepts URL-encoded submissions at the site root when the
+      // matching static form is present in the deployed HTML.
       form.reset()
       setState('success')
     } catch { setState('error') }
