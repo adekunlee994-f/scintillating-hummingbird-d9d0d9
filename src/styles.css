@@ -43,3 +43,47 @@ button:disabled { cursor: not-allowed; opacity: .7; }
 .brand-logo{display:block;width:clamp(150px,17vw,205px);height:auto;max-height:54px;object-fit:contain;object-position:left center}
 .footer-brand .brand-logo{width:190px;max-height:58px}
 @media(max-width:600px){.brand-logo{width:150px;max-height:46px}}
+
+
+/* ADEK refinement pass: calmer typography, cleaner alignment and authentic logo treatment */
+.announcement{min-height:34px;padding:.42rem 1rem;font-size:.72rem;letter-spacing:.035em;display:flex;align-items:center;justify-content:center}
+.brand-logo{width:clamp(132px,13vw,168px);max-height:48px;object-fit:contain;mix-blend-mode:multiply;background:transparent}
+.footer-brand .brand-logo{width:168px;max-height:52px}
+.hero{min-height:620px;grid-template-columns:minmax(0,1.02fr) minmax(340px,.98fr);gap:clamp(32px,4vw,64px);padding:clamp(64px,7vw,104px) clamp(28px,7vw,112px)}
+.hero-copy{max-width:620px}
+.hero h1{font-size:clamp(3.25rem,5.5vw,5.55rem);line-height:1.04;letter-spacing:-.045em;max-width:650px}
+.hero-lead{max-width:500px;font-size:1rem;line-height:1.75}
+.hero-media{min-height:420px}
+.hero-media img{height:420px;border-radius:120px 120px 14px 14px}
+.hero-stamp{max-width:220px}
+h1{letter-spacing:-.045em}
+h2{font-size:clamp(2.35rem,4.2vw,4.25rem);letter-spacing:-.04em;line-height:1.08}
+.page-hero{padding:clamp(64px,7vw,96px) 7vw 72px}
+.page-hero h1{font-size:clamp(3rem,5.4vw,5.4rem);max-width:850px;line-height:1.06}
+.page-hero p{line-height:1.75}
+.section-intro{gap:clamp(28px,4vw,64px)}
+.section-intro h2{font-size:clamp(2.35rem,4.1vw,4.1rem);line-height:1.08}
+.course-card{padding:1.65rem;min-height:310px}
+.course-card h3{font-size:1.3rem;line-height:1.2;letter-spacing:-.035em}
+.course-card p{line-height:1.7}
+.split-section{gap:clamp(32px,5vw,76px)}
+.split-image img{max-height:500px}
+.detail-section h2{font-size:clamp(1.65rem,2.5vw,2.3rem)}
+.detail-card strong{font-size:1.65rem;line-height:1.2}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr;padding:64px 7vw 76px;gap:36px}
+ .hero-copy{max-width:720px}
+ .hero-media{width:100%;max-width:640px}
+ .hero-media img{height:390px}
+}
+@media(max-width:600px){
+ .brand-logo{width:132px;max-height:44px}
+ .hero{padding:52px 6vw 72px}
+ .hero h1{font-size:clamp(2.9rem,12.5vw,4.2rem);line-height:1.05}
+ .hero-media{min-height:280px}
+ .hero-media img{height:310px;border-radius:88px 88px 12px 12px}
+ .page-hero{padding:52px 6vw}
+ .page-hero h1{font-size:clamp(2.65rem,11vw,4rem)}
+ .section-intro h2{font-size:clamp(2.25rem,10vw,3.5rem)}
+ .course-card{min-height:280px}
+}
