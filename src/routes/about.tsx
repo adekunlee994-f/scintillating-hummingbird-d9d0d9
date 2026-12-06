@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { SiteShell } from '@/components/SiteShell'
+import { Target, Compass } from 'lucide-react'
 
 export const Route = createFileRoute('/about')({ component: AboutPage })
 
