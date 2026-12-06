@@ -13,7 +13,7 @@ export const Route = createRootRoute({
       { property: 'og:description', content: 'Practical digital skills training, real projects and guidance for your next step.' },
       { property: 'og:type', content: 'website' },
       { property: 'og:url', content: 'https://scintillating-hummingbird-d9d0d9.netlify.app/' },
-      { property: 'og:image', content: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=82' },
+      { property: 'og:image', content: 'https://scintillating-hummingbird-d9d0d9.netlify.app/Smiling%20Student%20with%20Tech%20Icons.png' },
       { name: 'twitter:card', content: 'summary_large_image' },
     ],
     links: [{ rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' }],
@@ -27,8 +27,8 @@ function RootDocument({ children }: { children: React.ReactNode }) {
     '@type': 'EducationalOrganization',
     name: 'ADEK Studio Academy',
     slogan: 'Skills That Create Opportunities.',
-    telephone: '+234805935721',
-    address: { '@type': 'PostalAddress', streetAddress: 'Tokunbo Ali, Opebi', addressLocality: 'Ikeja', addressRegion: 'Lagos State', addressCountry: 'NG' },
+    telephone: '08105935721',
+    address: { '@type': 'PostalAddress', streetAddress: 'Tokunbo Ali, Toyin Street', addressLocality: 'Ikeja', addressRegion: 'Lagos State', addressCountry: 'NG' },
     url: 'https://scintillating-hummingbird-d9d0d9.netlify.app/',
   }
   return <html lang="en"><head><HeadContent /></head><body>
