@@ -2,8 +2,8 @@ export const academy = {
   name: 'ADEK Studio Academy',
   phone: '+234 805 935 721',
   whatsapp: 'https://wa.me/234805935721',
-  address: 'Tokunbo Ali, Opebi, Ikeja, Lagos State, Nigeria',
-  maps: 'https://www.google.com/maps/search/?api=1&query=Tokunbo+Ali+Opebi+Ikeja+Lagos',
+  address: 'Tokunbo Ali, Toyin Street, Ikeja, Lagos State, Nigeria',
+  maps: 'https://www.google.com/maps/search/?api=1&query=Tokunbo+Ali+Toyin+Street+Ikeja+Lagos+State+Nigeria',
 }
 export type Course = { slug:string; title:string; category:string; price:string; duration:string; summary:string; outcomes:string[]; modules:string[]; suitableFor:string; format:string }
 export const courses: Course[] = [
