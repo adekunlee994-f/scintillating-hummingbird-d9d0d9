@@ -4,8 +4,8 @@ import { SiteShell } from '@/components/SiteShell'
 import { courses, faqs } from '@/data/academy'
 
 export const Route = createFileRoute('/')({ component: Home })
-const heroImage = 'https://github.com/user-attachments/assets/044767ad-6c0c-4389-9ebb-c5d739bfb996'
-const classImage = 'https://github.com/user-attachments/assets/044767ad-6c0c-4389-9ebb-c5d739bfb996'
+const heroImage = '/Smiling%20Student%20with%20Tech%20Icons.png'
+const classImage = '/40114648-eb27-4669-9a0f-382453e05051_cx0_cy6_cw0_w1200_r1.jpg'
 
 function Home() {
   return <SiteShell>
@@ -16,8 +16,7 @@ function Home() {
           <p className="hero-lead">Practical digital and technology training for people ready to grow, create, work and participate confidently in the digital economy.</p>
           <div className="hero-actions"><Link className="button" to="/courses">Explore our courses <ArrowRight size={17}/></Link><Link className="button-outline" to="/about">Get to know ADEK</Link></div>
         </div>
-        <div className="hero-media"><img src={heroImage} alt="Students learning and collaborating in a classroom"/><div className="hero-stamp"><b>Learn by doing.</b><span>Build practical skills and work you can demonstrate.</span></div></div>
-        <div className="hero-meta">LEARN WITH PURPOSE · PRACTISE WITH CONFIDENCE · KEEP GROWING</div>
+        <div className="hero-media"><img src={heroImage} alt="ADEK learner standing confidently with a tablet against a blue technology-themed background"/><div className="hero-stamp"><b>Learn by doing.</b><span>Build practical skills and work you can demonstrate.</span></div></div>
       </section>
       <div className="trust-row"><span><i/> Practical learning</span><span><i/> Project-based training</span><span><i/> Mentorship & guidance</span><span><i/> Onsite and online options</span></div>
       <section className="section">
