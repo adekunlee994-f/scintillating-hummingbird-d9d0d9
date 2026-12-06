@@ -5,7 +5,7 @@ import { courses, faqs } from '@/data/academy'
 
 export const Route = createFileRoute('/')({ component: Home })
 const heroImage = 'https://github.com/user-attachments/assets/044767ad-6c0c-4389-9ebb-c5d739bfb996'
-const classImage = 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1200&q=85'
+const classImage = 'https://github.com/user-attachments/assets/044767ad-6c0c-4389-9ebb-c5d739bfb996'
 
 function Home() {
   return <SiteShell>
