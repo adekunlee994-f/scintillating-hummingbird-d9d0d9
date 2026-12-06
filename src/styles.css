@@ -92,3 +92,13 @@ h2{font-size:clamp(2.35rem,4.2vw,4.25rem);letter-spacing:-.04em;line-height:1.08
 .fee-lines-detail{font-size:.92rem;gap:.65rem;padding:.8rem 0 1rem;border-bottom:1px solid var(--line)}
 .course-card-bottom{align-items:flex-start}
 .course-card-bottom .fee-lines{max-width:65%}
+
+
+/* Four-month, 32-class course roadmap */
+.curriculum-months{display:grid;gap:1.25rem;margin-top:1.5rem}
+.curriculum-month{border:1px solid var(--line);border-radius:14px;padding:1.35rem 1.5rem;background:#fff}
+.curriculum-month h3{font-size:1rem;line-height:1.4;margin:0 0 .8rem;color:var(--plum)}
+.curriculum-month ol{margin:.5rem 0 0;padding-left:1.5rem}
+.curriculum-month li{padding:.48rem 0 .48rem .3rem;border-bottom:1px solid #eee9f0;line-height:1.55}
+.curriculum-month li:last-child{border-bottom:0}
+@media(max-width:600px){.curriculum-month{padding:1rem}.curriculum-month h3{font-size:.92rem}}
