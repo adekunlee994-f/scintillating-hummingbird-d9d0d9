@@ -158,3 +158,60 @@ h2{font-size:clamp(2.35rem,4.2vw,4.25rem);letter-spacing:-.04em;line-height:1.08
 .site-header .brand{background:transparent}
 @media(max-width:900px){.course-card{min-height:0}.course-card h3{min-height:0}.founder-profile{grid-template-columns:1fr}.founder-profile figure{max-width:440px}}
 @media(max-width:600px){.hero-media img{height:320px;object-fit:contain;border-radius:22px}.course-card{padding:1.4rem}.course-card-bottom .fee-lines{padding:.8rem}.course-card-bottom .fee-lines span{font-size:.9rem}}
+
+
+/* ADEK image-fit and About-page text-flow refinements */
+.hero-media {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: 1.22 / 1;
+  overflow: hidden;
+  border-radius: 30px;
+  background: #eaf3ff;
+}
+.hero-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  aspect-ratio: auto;
+  object-fit: cover;
+  object-position: center;
+  border-radius: inherit;
+}
+.purpose-section {
+  display: block;
+}
+.purpose-copy {
+  width: min(100%, 900px);
+  margin-inline: auto;
+}
+.purpose-copy p {
+  max-width: 72ch;
+  color: var(--muted);
+  line-height: 1.85;
+}
+.founder-profile {
+  grid-template-columns: minmax(220px, .68fr) minmax(0, 1.32fr);
+  width: 100%;
+  min-width: 0;
+}
+.founder-profile > * { min-width: 0; }
+.founder-profile .content-narrow {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+.founder-profile .content-narrow p {
+  max-width: 70ch;
+  line-height: 1.85;
+  overflow: visible;
+}
+@media (max-width: 760px) {
+  .founder-profile { grid-template-columns: minmax(0, 1fr); }
+  .founder-profile .content-narrow { width: 100%; }
+}
