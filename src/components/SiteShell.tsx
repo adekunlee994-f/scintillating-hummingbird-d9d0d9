@@ -8,7 +8,6 @@ const links = [{ label:'Home', to:'/' },{ label:'About', to:'/about' },{ label:'
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false)
   return <>
-    <div className="announcement">Skills That Create Opportunities.</div>
     <header className="site-header"><div className="nav-inner">
       <Link to="/" className="brand" onClick={() => setOpen(false)} aria-label="ADEK Studio Academy home"><img className="brand-logo" src="https://github.com/user-attachments/assets/80eab028-a07e-48ef-90c4-ab0174ef8ccc" alt="ADEK Studio Academy logo"/></Link>
       <button className="menu-toggle" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X/> : <Menu/>}</button>
