@@ -50,8 +50,8 @@ function AboutPage() {
         </section>
 
         <section className="dark-band">
-          <div><span className="eyebrow" style={{ color: '#A9CBFF' }}>Our mission</span><h2>Make practical digital education <span className="serif">accessible and meaningful.</span></h2><p>To create learning experiences that help students develop relevant skills for employment, entrepreneurship, freelancing and participation in the modern digital economy.</p></div>
-          <div><span className="eyebrow" style={{ color: '#A9CBFF' }}>Our vision</span><h2>Help shape the future of <span className="serif">skills education.</span></h2><p>To grow into a leading digital skills academy recognised for practical, current and learner-centred education.</p></div>
+          <article className="mission-vision-card"><div className="mission-vision-icon"><Target size={27}/></div><span className="eyebrow">Our mission</span><h2>Make practical digital education <span className="serif">accessible and meaningful.</span></h2><p>To create learning experiences that help students develop relevant skills for employment, entrepreneurship, freelancing and participation in the modern digital economy.</p></article>
+          <article className="mission-vision-card"><div className="mission-vision-icon"><Compass size={27}/></div><span className="eyebrow">Our vision</span><h2>Help shape the future of <span className="serif">skills education.</span></h2><p>To grow into a leading digital skills academy recognised for practical, current and learner-centred education.</p></article>
         </section>
 
         <section className="section">
