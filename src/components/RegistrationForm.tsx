@@ -23,6 +23,9 @@ export function RegistrationForm() {
     try {
       const response = await fetch('/', { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body })
       if (!response.ok) throw new Error('Submission failed')
+      const gtag = (window as Window & { gtag?: (...args: any[]) => void }).gtag
+      gtag?.('event', 'generate_lead', { event_category: 'conversion', event_label: 'Academy registration form' })
+      gtag?.('event', 'registration_submit', { event_category: 'conversion', course: String(data.get('course') || ''), learning_format: String(data.get('format') || '') })
       window.location.href = `${academy.whatsapp}?text=${encodeURIComponent(message)}`
     } catch {
       setState('error')
