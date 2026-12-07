@@ -215,3 +215,21 @@ h2{font-size:clamp(2.35rem,4.2vw,4.25rem);letter-spacing:-.04em;line-height:1.08
   .founder-profile { grid-template-columns: minmax(0, 1fr); }
   .founder-profile .content-narrow { width: 100%; }
 }
+
+
+/* Image-fit and learning photography refinements */
+.hero-media{min-height:0;display:flex;align-items:center;justify-content:center}
+.hero-media img{width:100%;height:auto;max-height:490px;aspect-ratio:4/3;object-fit:contain;object-position:center;border-radius:28px;filter:none;background:#eaf1fb}
+.split-image img{height:auto;aspect-ratio:1.55/1;object-fit:cover;object-position:center;border-radius:16px}
+.training-card-image{width:100%;height:220px;object-fit:cover;object-position:center;border-radius:12px;margin:.5rem 0 1.4rem}
+.training-image-pair{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin:.5rem 0 1.4rem}
+.training-image-pair img{width:100%;height:220px;object-fit:cover;object-position:center;border-radius:12px}
+.founder-profile,.founder-profile>div{min-width:0}
+.founder-profile .content-narrow{height:auto;max-height:none;overflow:visible}
+.founder-profile .content-narrow p{overflow-wrap:anywhere}
+@media(max-width:760px){
+  .hero-media{width:100%;min-height:0}
+  .hero-media img{max-height:none;width:100%;aspect-ratio:4/3;object-fit:contain;border-radius:20px}
+  .training-image-pair img{height:170px}
+  .training-card-image{height:190px}
+}
