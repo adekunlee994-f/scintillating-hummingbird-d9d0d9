@@ -23,10 +23,18 @@ export function RegistrationForm() {
     try {
       const response = await fetch('/', { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body })
       if (!response.ok) throw new Error('Submission failed')
+      const continueToWhatsApp = () => { window.location.href = `${academy.whatsapp}?text=${encodeURIComponent(message)}` }
       const gtag = (window as Window & { gtag?: (...args: any[]) => void }).gtag
-      gtag?.('event', 'generate_lead', { event_category: 'conversion', event_label: 'Academy registration form' })
-      gtag?.('event', 'registration_submit', { event_category: 'conversion', course: String(data.get('course') || ''), learning_format: String(data.get('format') || '') })
-      window.location.href = `${academy.whatsapp}?text=${encodeURIComponent(message)}`
+      if (gtag) {
+        gtag('event', 'generate_lead', {
+          event_category: 'conversion',
+          event_label: 'Academy registration form',
+          course: String(data.get('course') || ''),
+          learning_format: String(data.get('format') || ''),
+          event_callback: continueToWhatsApp,
+          event_timeout: 1500,
+        })
+      } else continueToWhatsApp()
     } catch {
       setState('error')
     }
