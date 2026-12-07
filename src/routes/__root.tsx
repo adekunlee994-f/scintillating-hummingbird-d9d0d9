@@ -22,6 +22,7 @@ export const Route = createRootRoute({
 })
 
 function RootDocument({ children }: { children: React.ReactNode }) {
+  const measurementId = import.meta.env.VITE_GA_MEASUREMENT_ID
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'EducationalOrganization',
@@ -32,6 +33,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
     url: 'https://scintillating-hummingbird-d9d0d9.netlify.app/',
   }
   return <html lang="en"><head><HeadContent /></head><body>
+    {measurementId && <><script async src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`} /><script dangerouslySetInnerHTML={{ __html: `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} window.gtag = gtag; gtag('js', new Date()); gtag('config', '${measurementId}', { send_page_view: false });` }} /></>}
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
     {children}<Scripts />
   </body></html>
