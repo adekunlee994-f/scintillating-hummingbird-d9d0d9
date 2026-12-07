@@ -13,11 +13,11 @@ function Home() {
     <main id="top">
       <section className="hero">
         <div className="hero-copy"><span className="eyebrow" style={{color:'#A9CBFF'}}>ADEK Studio Academy · Lagos & Online</span>
-          <h1>Build skills.<br/><span className="serif">Create options.</span></h1>
+          <h1>Build skills <span className="serif">that create income.</span></h1>
           <p className="hero-lead">Practical digital and technology training for people ready to grow, create, work and participate confidently in the digital economy.</p>
           <div className="hero-actions"><Link className="button" to="/courses">Explore our courses <ArrowRight size={17}/></Link><Link className="button-outline" to="/about">Get to know ADEK</Link></div>
         </div>
-        <div className="hero-media"><img src={heroImage} alt="ADEK learner standing confidently with a tablet against a blue technology-themed background"/><div className="hero-stamp"><b>Learn. Create. Grow.</b><span>Build digital skills for real opportunities.</span></div></div>
+        <div className="hero-media"><img src={heroImage} alt="ADEK learner standing confidently with a tablet against a blue technology-themed background"/><div className="hero-stamp"><b>Learn. Create. Grow.</b><span>Build practical skills for income opportunities.</span></div></div>
       </section>
       <div className="trust-row"><span><i/> Practical learning</span><span><i/> Project-based training</span><span><i/> Mentorship & guidance</span><span><i/> Onsite and online options</span></div>
       <section className="section">
