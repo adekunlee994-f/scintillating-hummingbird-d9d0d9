@@ -1,7 +1,19 @@
 [build]
   command = "vite build"
   publish = "dist/client"
+
 [dev]
   command = "npm run dev"
   targetPort = 3000
   port = 8888
+
+# Baseline browser security headers for every public route and asset.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Strict-Transport-Security = "max-age=31536000"
+    Content-Security-Policy = "frame-ancestors 'none'; object-src 'none'; base-uri 'self'"
