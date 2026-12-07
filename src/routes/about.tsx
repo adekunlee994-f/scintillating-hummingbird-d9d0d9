@@ -54,7 +54,7 @@ function AboutPage() {
         <section className="section">
           <div className="section-intro">
             <div><span className="eyebrow">What guides us</span><h2>How we think about <span className="serif">learning.</span></h2></div>
-            <p>Our standards are grounded in the experience we want every learner to have.</p>
+
           </div>
           <div className="course-grid">
             {[['Relevance','Teach skills that connect to real tools, tasks and opportunities.'],['Practice','Make room for learners to try, make mistakes and improve.'],['Integrity','Communicate honestly about fees, outcomes and opportunities.'],['Growth','Encourage curiosity, continuous learning and professional discipline.'],['Guidance','Help learners understand their options and next steps.'],['Community','Create an environment where people can learn and grow together.']].map(([title, description]) => <article className="course-card" key={title}><h3>{title}</h3><p>{description}</p></article>)}
