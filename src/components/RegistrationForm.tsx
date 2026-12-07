@@ -24,6 +24,8 @@ export function RegistrationForm() {
       const response = await fetch('/', { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body })
       if (!response.ok) throw new Error('Submission failed')
       const continueToWhatsApp = () => { window.location.href = `${academy.whatsapp}?text=${encodeURIComponent(message)}` }
+      const fbq = (window as Window & { fbq?: (...args: any[]) => void }).fbq
+      fbq?.('track', 'Lead', { content_name: 'Academy registration enquiry', content_category: 'Registration', course: String(data.get('course') || ''), learning_format: String(data.get('format') || '') })
       const gtag = (window as Window & { gtag?: (...args: any[]) => void }).gtag
       if (gtag) {
         gtag('event', 'generate_lead', {
