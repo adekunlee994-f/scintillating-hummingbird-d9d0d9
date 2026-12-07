@@ -16,7 +16,7 @@ function Home() {
           <p className="hero-lead">Practical digital and technology training for people ready to grow, create, work and participate confidently in the digital economy.</p>
           <div className="hero-actions"><Link className="button" to="/courses">Explore our courses <ArrowRight size={17}/></Link><Link className="button-outline" to="/about">Get to know ADEK</Link></div>
         </div>
-        <div className="hero-media"><img src={heroImage} alt="ADEK learner standing confidently with a tablet against a blue technology-themed background"/><div className="hero-stamp"><b>Learn by doing.</b><span>Build practical skills and work you can demonstrate.</span></div></div>
+        <div className="hero-media"><img src={heroImage} alt="ADEK learner standing confidently with a tablet against a blue technology-themed background"/><div className="hero-stamp"><b>Learn. Create. Grow.</b><span>Build digital skills for real opportunities.</span></div></div>
       </section>
       <div className="trust-row"><span><i/> Practical learning</span><span><i/> Project-based training</span><span><i/> Mentorship & guidance</span><span><i/> Onsite and online options</span></div>
       <section className="section">
