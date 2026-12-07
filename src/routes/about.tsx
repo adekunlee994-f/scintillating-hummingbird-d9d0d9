@@ -2,7 +2,8 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { SiteShell } from '@/components/SiteShell'
 import { Target, Compass } from 'lucide-react'
 
-export const Route = createFileRoute('/about')({ component: AboutPage })
+export const Route = createFileRoute('/about')({ head: () => ({ meta: [{ title: "About ADEK Studio Academy | Our Mission & Approach" }, { name: 'description', content: "Discover ADEK Studio Academy's mission, founder and practical approach to digital skills education, career development and technology training." }] }),
+  component: AboutPage })
 
 function AboutPage() {
   return (
