@@ -47,13 +47,13 @@ export function RegistrationForm() {
     <p hidden><label>Leave this empty <input name="bot-field"/></label></p>
     <div className="form-heading"><span className="eyebrow">Start here</span><h2>Tell us what you want to learn.</h2><p>Share a few details and we’ll help you with the current course guide and schedule.</p></div>
     <div className="form-grid">
-      <label>Full name<input name="fullName" autoComplete="name" placeholder="Your full name" required/></label>
-      <label>Phone / WhatsApp<input name="phone" type="tel" autoComplete="tel" placeholder="+234..." required/></label>
-      <label>Email address<input name="email" type="email" autoComplete="email" placeholder="you@example.com" required/></label>
+      <label>Full name<input name="fullName" autoComplete="name" placeholder="Your full name" minLength={2} maxLength={100} required/></label>
+      <label>Phone / WhatsApp<input name="phone" type="tel" autoComplete="tel" placeholder="+234..." minLength={7} maxLength={30} required/></label>
+      <label>Email address<input name="email" type="email" autoComplete="email" placeholder="you@example.com" maxLength={254} required/></label>
       <label>Course of interest<select name="course" required defaultValue=""><option value="" disabled>Select a course</option>{courses.map(course=><option key={course.slug} value={course.title}>{course.title}</option>)}</select></label>
       <label>Preferred learning format<select name="format" required defaultValue=""><option value="" disabled>Choose one</option><option>Onsite</option><option>Online</option><option>Need guidance</option></select></label>
       <label>Experience level<select name="experience" required defaultValue=""><option value="" disabled>Choose one</option><option>Beginner</option><option>Some experience</option><option>Experienced</option></select></label>
-      <label className="form-wide">What would you like to achieve?<textarea name="goals" rows={4} placeholder="Tell us briefly about your goals (optional)"/></label>
+      <label className="form-wide">What would you like to achieve?<textarea name="goals" rows={4} maxLength={1000} placeholder="Tell us briefly about your goals (optional)"/></label>
       <label className="consent form-wide"><input type="checkbox" name="privacyConsent" value="yes" required/><span>I agree that ADEK Studio Academy may use these details to respond to my enquiry and provide information about the course I selected. See the <a href="/privacy">privacy notice</a>.</span></label>
       {state==='error'&&<p className="form-error form-wide" role="alert">We couldn’t submit the form. Please try again or contact us on WhatsApp.</p>}
       <button className="button button-dark form-wide" type="submit" disabled={state==='sending'}>{state==='sending'?'Sending…':'Submit enquiry →'}</button>
