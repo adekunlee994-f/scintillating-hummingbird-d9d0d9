@@ -25,9 +25,8 @@ function AboutPage() {
         </section>
 
         <section className="section">
-          <div className="section-intro">
+          <div className="section-intro founder-section-heading">
             <div><span className="eyebrow">Founder & CEO</span><h2>Meet Adekunle <span className="serif">Emmanuel.</span></h2></div>
-            <p>From healthcare to technology, his journey shaped a belief that education should prepare people to apply what they learn and create meaningful opportunities.</p>
           </div>
           <div className="founder-profile">
             <figure style={{ margin: 0, position: 'relative' }}>
