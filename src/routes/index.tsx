@@ -3,7 +3,8 @@ import { ArrowRight, ArrowUpRight, BookOpen, BriefcaseBusiness, GraduationCap, S
 import { SiteShell } from '@/components/SiteShell'
 import { courses, faqs } from '@/data/academy'
 
-export const Route = createFileRoute('/')({ component: Home })
+export const Route = createFileRoute('/')({ head: () => ({ meta: [{ title: "ADEK Studio Academy | Digital Skills Training in Lagos & Online" }, { name: 'description', content: "Learn practical digital, technology, creative and AI skills with ADEK Studio Academy. Explore hands-on courses, mentorship and onsite training in Ikeja, Lagos or online." }] }),
+  component: Home })
 const heroImage = '/Smiling%20Student%20with%20Tech%20Icons.png'
 const classImage = 'https://github.com/user-attachments/assets/e09626b7-16cf-495a-8cba-feaaf1b5ec39'
 
