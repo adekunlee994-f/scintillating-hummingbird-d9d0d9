@@ -11,10 +11,15 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const gtag = (window as Window & { gtag?: (...args: any[]) => void }).gtag
     gtag?.('event', 'page_view', { page_path: location, page_location: window.location.href })
+    const fbq = (window as Window & { fbq?: (...args: any[]) => void }).fbq
+    fbq?.('track', 'PageView')
+    if (location.startsWith('/course/')) fbq?.('track', 'ViewContent', { content_category: 'Course', content_name: location.split('/').pop() || 'Course' })
   }, [location])
   function trackWhatsAppClick() {
     const gtag = (window as Window & { gtag?: (...args: any[]) => void }).gtag
     gtag?.('event', 'whatsapp_click', { event_category: 'engagement', event_label: 'ADEK WhatsApp' })
+    const fbq = (window as Window & { fbq?: (...args: any[]) => void }).fbq
+    fbq?.('track', 'Contact', { content_name: 'ADEK Studio Academy WhatsApp' })
   }
   return <>
     <a className="skip-link" href="#top">Skip to main content</a>
@@ -29,6 +34,6 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       <div><h3>Explore</h3><Link to="/about">About the academy</Link><Link to="/courses">Our courses</Link><Link to="/training">Training options</Link><Link to="/#testimonials">Testimonials</Link><Link to="/register">Registration</Link></div>
       <div><h3>Get in touch</h3><p>{academy.address}</p><a href={academy.whatsapp} target="_blank" rel="noreferrer">{academy.phone}</a><Link to="/contact">Contact details</Link></div>
     </div><div className="footer-bottom"><span>© {new Date().getFullYear()} ADEK Studio Academy. All rights reserved.</span><Link to="/privacy">Privacy notice</Link><a href="#top">Back to top ↑</a></div></footer>
-    <a className="floating-whatsapp" href={academy.whatsapp} target="_blank" rel="noreferrer" aria-label="Chat with ADEK Studio Academy on WhatsApp">WhatsApp ↗</a>
+    <a className="floating-whatsapp" href={academy.whatsapp} onClick={trackWhatsAppClick} target="_blank" rel="noreferrer" aria-label="Chat with ADEK Studio Academy on WhatsApp">WhatsApp ↗</a>
   </>
 }
