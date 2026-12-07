@@ -21,7 +21,7 @@ export function RegistrationForm() {
       `What I would like to achieve: ${data.get('goals') || 'Not specified'}`,
     ].join('\n')
     try {
-      const response = await fetch('/', { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body })
+      const response = await fetch('/__forms.html', { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body })
       if (!response.ok) throw new Error('Submission failed')
       const continueToWhatsApp = () => { window.location.href = `${academy.whatsapp}?text=${encodeURIComponent(message)}` }
       const fbq = (window as Window & { fbq?: (...args: any[]) => void }).fbq
