@@ -7,17 +7,28 @@ export function RegistrationForm() {
     event.preventDefault()
     setState('sending')
     const form = event.currentTarget
-    const body = new URLSearchParams(new FormData(form) as any).toString()
+    const data = new FormData(form)
+    const body = new URLSearchParams(data as any).toString()
+    const message = [
+      'Hello ADEK Studio Academy, I would like to make a course registration enquiry.',
+      '',
+      `Full name: ${data.get('fullName') || ''}`,
+      `Phone / WhatsApp: ${data.get('phone') || ''}`,
+      `Email: ${data.get('email') || ''}`,
+      `Course of interest: ${data.get('course') || ''}`,
+      `Preferred learning format: ${data.get('format') || ''}`,
+      `Experience level: ${data.get('experience') || ''}`,
+      `What I would like to achieve: ${data.get('goals') || 'Not specified'}`,
+    ].join('\n')
     try {
       const response = await fetch('/', { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body })
       if (!response.ok) throw new Error('Submission failed')
-      // Netlify Forms accepts URL-encoded submissions at the site root when the
-      // matching static form is present in the deployed HTML.
-      form.reset()
-      setState('success')
-    } catch { setState('error') }
+      window.location.href = `${academy.whatsapp}?text=${encodeURIComponent(message)}`
+    } catch {
+      setState('error')
+    }
   }
-  if (state === 'success') return <div className="form-feedback success" role="status"><span className="eyebrow">Enquiry received</span><h2>Thank you.</h2><p>Your details have been submitted. The academy will follow up with course information and next steps.</p><a className="button button-dark" href={academy.whatsapp} target="_blank" rel="noreferrer">Continue on WhatsApp ↗</a></div>
+  if (state === 'success') return <div className="form-feedback success" role="status"><span className="eyebrow">Enquiry received</span><h2>Thank you.</h2><p>Your details have been submitted. Continue on WhatsApp to send your enquiry to the academy.</p><a className="button button-dark" href={academy.whatsapp} target="_blank" rel="noreferrer">Continue on WhatsApp ↗</a></div>
   return <form name="academy-registration" method="POST" data-netlify="true" netlify-honeypot="bot-field" onSubmit={submit} className="admissions-form">
     <input type="hidden" name="form-name" value="academy-registration"/>
     <p hidden><label>Leave this empty <input name="bot-field"/></label></p>
