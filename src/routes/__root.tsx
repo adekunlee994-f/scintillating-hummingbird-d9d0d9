@@ -22,7 +22,7 @@ export const Route = createRootRoute({
 })
 
 function RootDocument({ children }: { children: React.ReactNode }) {
-  const measurementId = import.meta.env.VITE_GA_MEASUREMENT_ID
+  const measurementId = 'G-S1RRXN8K56'
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'EducationalOrganization',
