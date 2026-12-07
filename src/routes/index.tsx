@@ -21,7 +21,7 @@ function Home() {
       </section>
       <div className="trust-row"><span><i/> Practical learning</span><span><i/> Project-based training</span><span><i/> Mentorship & guidance</span><span><i/> Onsite and online options</span></div>
       <section className="section">
-        <div className="section-intro"><div><span className="eyebrow">Find your direction</span><h2>Skills for the work <span className="serif">ahead.</span></h2></div></div>
+        <div className="section-intro"><div><span className="eyebrow">Find your direction</span><h2>Skills that <span className="serif">move you forward.</span></h2></div></div>
         <div className="course-grid">{courses.slice(0,6).map((course,i)=><article className="course-card" key={course.slug}><div className="course-card-top"><span className="course-number">0{i+1}</span><span className="course-tag">{course.category}</span></div><h3>{course.title}</h3><p>{course.summary}</p><div className="course-card-bottom"><div className="fee-lines">{course.price.split(' | ').map(fee=><span key={fee}>{fee}</span>)}</div><Link className="arrow-link" to="/course/$courseId" params={{courseId:course.slug}}>Explore course ↗</Link></div></article>)}</div>
         <p style={{marginTop:'2rem'}}><Link className="arrow-link" to="/courses">View all courses and learning paths →</Link></p>
       </section>
