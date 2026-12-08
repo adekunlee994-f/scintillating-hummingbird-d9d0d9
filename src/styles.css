@@ -294,3 +294,30 @@ h2{font-size:clamp(2.35rem,4.2vw,4.25rem);letter-spacing:-.04em;line-height:1.08
 .course-explore-link svg{transition:transform .2s ease}
 .course-explore-link:hover svg{transform:translateX(4px)}
 @media(max-width:600px){.course-visual{height:135px}.course-card-content{padding:1.25rem}.course-card h3{font-size:1.32rem}.course-explore-link{padding:.85rem 1rem}}
+
+
+/* Responsive learning-format cards, independent approach cards and motion */
+.learning-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.35rem;margin-top:2rem}
+.learning-choice-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:310px;padding:clamp(1.7rem,3.5vw,3rem);overflow:hidden;border:1px solid #dce6f3;border-radius:24px;background:linear-gradient(145deg,#f4f8ff,#fff);color:var(--ink);text-decoration:none;box-shadow:0 12px 34px rgba(18,42,78,.055);transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+.learning-choice-onsite{background:linear-gradient(145deg,#f3f6ff,#fff)}
+.learning-choice-card:after{content:"";position:absolute;width:220px;height:220px;right:-75px;bottom:-115px;border:1px solid rgba(23,105,224,.13);border-radius:50%;box-shadow:0 0 0 28px rgba(23,105,224,.035),0 0 0 58px rgba(23,105,224,.025);pointer-events:none}
+.learning-choice-card:hover{transform:translateY(-7px);box-shadow:0 22px 48px rgba(18,42,78,.12);border-color:#a9c5ed;text-decoration:none}
+.learning-choice-icon{display:grid;place-items:center;width:58px;height:58px;margin-bottom:1.5rem;border-radius:17px;background:#e3edff;color:#1769e0}
+.learning-choice-card .eyebrow{color:#1769e0;font-size:.7rem}
+.learning-choice-card h3{font-size:clamp(1.8rem,3vw,2.7rem);line-height:1.1;margin:.4rem 0 .75rem}
+.learning-choice-card p{max-width:48ch;color:var(--muted);line-height:1.75}
+.learning-choice-link{display:flex;align-items:center;gap:.6rem;margin-top:auto;padding-top:1.4rem;color:#1558b0;font-weight:900}
+.approach-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem;margin-top:2rem}
+.approach-card{min-width:0;padding:1.6rem;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 8px 24px rgba(18,42,78,.045);transition:transform .25s ease,box-shadow .25s ease}
+.approach-card:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(18,42,78,.09)}
+.approach-card-icon{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.4rem}
+.approach-card h3{font-size:1.2rem;line-height:1.25;margin:0 0 .6rem}
+.approach-card p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.7}
+.format-switch{display:flex;align-items:center;justify-content:space-between;gap:2rem;margin:0 7vw 5rem;padding:clamp(1.6rem,4vw,3rem);border:1px solid #dce6f3;border-radius:22px;background:linear-gradient(120deg,#eef4ff,#f9fbff)}
+.format-switch h2{font-size:clamp(1.7rem,3vw,2.5rem);margin:.4rem 0 .6rem}
+.format-switch p{max-width:58ch;color:var(--muted);line-height:1.7;margin:0}
+.format-switch-link{display:inline-flex;align-items:center;justify-content:center;gap:.65rem;flex-shrink:0;padding:1rem 1.25rem;border-radius:12px;background:#1769e0;color:#fff;font-weight:900;box-shadow:0 8px 18px rgba(23,105,224,.2);transition:transform .2s ease,background .2s ease}
+.format-switch-link:hover{background:#0b2a6f;transform:translateY(-2px);text-decoration:none}
+@media(max-width:760px){.learning-choice-grid{grid-template-columns:1fr}.learning-choice-card{min-height:270px}.approach-grid{grid-template-columns:1fr}.format-switch{align-items:flex-start;flex-direction:column;margin-inline:6vw}.format-switch-link{width:100%}}
+@media(prefers-reduced-motion:no-preference){.hero-copy,.hero-media,.trust-row,.learning-choice-card,.dark-band,.split-section,.approach-card,.testimonial-card,.cta-panel,.format-switch{animation:adek-rise-in .7s cubic-bezier(.2,.7,.2,1) both}.hero-media{animation-delay:.12s}.trust-row{animation-delay:.16s}.learning-choice-card:nth-child(2){animation-delay:.12s}@keyframes adek-rise-in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}}
+@media(prefers-reduced-motion:reduce){.learning-choice-card,.approach-card,.format-switch-link{transition:none!important;animation:none!important}}
