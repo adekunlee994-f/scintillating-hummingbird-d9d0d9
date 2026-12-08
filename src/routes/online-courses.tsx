@@ -1,42 +1,16 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, BarChart3, BrainCircuit, BriefcaseBusiness, Clapperboard, Code2, Cuboid, Megaphone, Palette, ShieldCheck, Sparkles, Tags } from 'lucide-react'
 import { SiteShell } from '@/components/SiteShell'
 import { courses } from '@/data/academy'
-
 const format = 'Online'
 const pageTitle = format === 'Online' ? 'Online Courses' : 'Onsite Courses'
-const pageDescription = format === 'Online'
-  ? 'Explore ADEK Studio Academy online courses, fees and practical learning options. Learn remotely with guided training and assignments.'
-  : 'Explore ADEK Studio Academy onsite courses in Ikeja, Lagos, with practical classroom learning and guided training.'
-
-export const Route = createFileRoute('/online-courses')({
-  head: () => ({ meta: [{ title: `${pageTitle} | ADEK Studio Academy` }, { name: 'description', content: pageDescription }] }),
-  component: CourseFormatPage,
-})
-
-function CourseFormatPage() {
-  const availableCourses = courses.filter((course) => course.price.split(' | ').some((fee) => fee.startsWith(format)))
-  return <SiteShell><main id="top">
-    <section className="page-hero">
-      <div className="breadcrumbs"><Link to="/">Home</Link> / {pageTitle}</div>
-      <span className="eyebrow" style={{color:'#A9CBFF'}}>{format === 'Online' ? 'Learn from anywhere' : 'Learn in Ikeja, Lagos'}</span>
-      <h1>{format === 'Online' ? <>Build skills <span className="serif">from anywhere.</span></> : <>Learn, practise and grow <span className="serif">in person.</span></>}</h1>
-      <p>{format === 'Online'
-        ? 'Choose a course and learn remotely through guided training and practical assignments. Contact the academy to confirm the next cohort, class schedule and online learning requirements.'
-        : 'Join practical, instructor-guided classes at ADEK Studio Academy in Ikeja, Lagos. Choose your course and contact us to confirm the next cohort and class schedule.'}</p>
-    </section>
-    <section className="section">
-      <div className="section-intro"><div><span className="eyebrow">{format} learning paths</span><h2>Choose what you want to <span className="serif">learn.</span></h2></div></div>
-      <div className="course-grid">{availableCourses.map((course,i) => {
-        const fee = course.price.split(' | ').find((item) => item.startsWith(format))
-        return <article className="course-card" key={course.slug}>
-          <div className="course-card-top"><span className="course-number">{String(i+1).padStart(2,'0')}</span><span className="course-tag">{course.category}</span></div>
-          <h3>{course.title}</h3><p>{course.summary}</p>
-          <div className="course-card-bottom"><div><div className="fee-lines"><span>{fee?.replace(format + ' ', '')}</span></div><small style={{display:'block',color:'var(--muted)',fontSize:'.68rem'}}>{course.duration}</small></div>
-          <Link className="arrow-link" to="/course/$courseId" params={{courseId:course.slug}}>Details ↗</Link></div>
-        </article>
-      })}</div>
-    </section>
-    <section className="cta-panel"><div><span className="eyebrow">Need help choosing?</span><h2>Let’s find the right course for your goals.</h2></div><Link className="button button-dark" to="/contact">Speak with us <ArrowRight size={16}/></Link></section>
-  </main></SiteShell>
+const pageDescription = format === 'Online' ? 'Explore ADEK Studio Academy online courses, fees and practical learning options.' : 'Explore ADEK Studio Academy onsite courses in Ikeja, Lagos.'
+const courseVisuals: Record<string, { icon: typeof Code2; tone: string; label: string }> = {
+'web-development':{icon:Code2,tone:'blue',label:'Build for the web'},'3d-animation':{icon:Cuboid,tone:'violet',label:'Create in 3D'},'digital-marketing':{icon:Megaphone,tone:'coral',label:'Grow an audience'},cybersecurity:{icon:ShieldCheck,tone:'navy',label:'Protect the digital world'},'video-editing':{icon:Clapperboard,tone:'orange',label:'Tell stories in motion'},'ai-automation-content-creation':{icon:Sparkles,tone:'cyan',label:'Create with AI'},'artificial-intelligence-machine-learning':{icon:BrainCircuit,tone:'violet',label:'Explore intelligent systems'},'generative-ai':{icon:Sparkles,tone:'cyan',label:'Generate new ideas'},'graphic-design':{icon:Palette,tone:'coral',label:'Design with purpose'},'frontend-engineering':{icon:Code2,tone:'blue',label:'Craft user experiences'},'data-analysis':{icon:BarChart3,tone:'green',label:'Turn data into insight'},'virtual-assistant':{icon:BriefcaseBusiness,tone:'navy',label:'Work smarter remotely'},branding:{icon:Tags,tone:'orange',label:'Build memorable brands'}}
+export const Route = createFileRoute('/online-courses')({head:()=>({meta:[{title:`${pageTitle} | ADEK Studio Academy`},{name:'description',content:pageDescription}]}),component:CourseFormatPage})
+function CourseFormatPage(){
+ const availableCourses=courses.filter(course=>course.price.split(' | ').some(fee=>fee.startsWith(format)))
+ return <SiteShell><main id="top"><section className="page-hero"><div className="breadcrumbs"><Link to="/">Home</Link> / {pageTitle}</div><span className="eyebrow" style={{color:'#A9CBFF'}}>{format==='Online'?'Learn from anywhere':'Learn in Ikeja, Lagos'}</span><h1>{format==='Online'?<>Build skills <span className="serif">from anywhere.</span></>:<>Learn, practise and grow <span className="serif">in person.</span></>}</h1><p>{format==='Online'?'Choose a course and learn remotely through guided training and practical assignments. Contact the academy to confirm the next cohort, class schedule and online learning requirements.':'Join practical, instructor-guided classes at ADEK Studio Academy in Ikeja, Lagos. Choose your course and contact us to confirm the next cohort and class schedule.'}</p></section>
+ <section className="section"><div className="section-intro"><div><span className="eyebrow">{format} learning paths</span><h2>Choose what you want to <span className="serif">learn.</span></h2></div></div><div className="course-grid">{availableCourses.map((course,i)=>{const fee=course.price.split(' | ').find(item=>item.startsWith(format));const visual=courseVisuals[course.slug]||{icon:Sparkles,tone:'blue',label:'Build a new skill'};const CourseIcon=visual.icon;return <article className={`course-card course-card--${visual.tone}`} key={course.slug}><div className="course-visual"><span className="course-visual-number">{String(i+1).padStart(2,'0')}</span><CourseIcon className="course-visual-icon" size={48} strokeWidth={1.45} aria-hidden="true"/><span className="course-visual-caption">{visual.label}</span></div><div className="course-card-content"><div className="course-card-top"><span className="course-tag">{course.category}</span><span className="course-format-label">{format} learning</span></div><h3>{course.title}</h3><p>{course.summary}</p><div className="course-card-bottom"><div className="course-fee-block"><span className="course-fee-label">Course fee</span><div className="fee-lines"><span>{fee?.replace(format+' ','')}</span></div><small>{course.duration}</small></div><Link className="course-explore-link" to="/course/$courseId" params={{courseId:course.slug}}>Explore course <ArrowRight size={17}/></Link></div></div></article>})}</div></section>
+ <section className="cta-panel"><div><span className="eyebrow">Need help choosing?</span><h2>Let’s find the right course for your goals.</h2></div><Link className="button button-dark" to="/contact">Speak with us <ArrowRight size={16}/></Link></section></main></SiteShell>
 }
