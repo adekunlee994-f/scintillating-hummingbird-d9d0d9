@@ -321,3 +321,40 @@ h2{font-size:clamp(2.35rem,4.2vw,4.25rem);letter-spacing:-.04em;line-height:1.08
 @media(max-width:760px){.learning-choice-grid{grid-template-columns:1fr}.learning-choice-card{min-height:270px}.approach-grid{grid-template-columns:1fr}.format-switch{align-items:flex-start;flex-direction:column;margin-inline:6vw}.format-switch-link{width:100%}}
 @media(prefers-reduced-motion:no-preference){.hero-copy,.hero-media,.trust-row,.learning-choice-card,.dark-band,.split-section,.approach-card,.testimonial-card,.cta-panel,.format-switch{animation:adek-rise-in .7s cubic-bezier(.2,.7,.2,1) both}.hero-media{animation-delay:.12s}.trust-row{animation-delay:.16s}.learning-choice-card:nth-child(2){animation-delay:.12s}@keyframes adek-rise-in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}}
 @media(prefers-reduced-motion:reduce){.learning-choice-card,.approach-card,.format-switch-link{transition:none!important;animation:none!important}}
+
+
+/* Isolated learning-philosophy styling: never inherit course catalogue card rules */
+.learning-philosophy-section{isolation:isolate;}
+.learning-philosophy-section .split-copy{min-width:0;padding:clamp(1.5rem,3vw,2.5rem);border:1px solid #dce6f3;border-radius:22px;background:linear-gradient(145deg,#fff,#f4f8ff);box-shadow:0 14px 38px rgba(18,42,78,.06)}
+.learning-philosophy-section .split-copy h2{max-width:640px}
+.learning-philosophy-section .split-copy p{line-height:1.8}
+.learning-philosophy-section .check-list{margin:1.5rem 0}
+.learning-philosophy-section .check-list li{padding:.7rem 0}
+
+/* Featured Digital Marketing course: dedicated high-attention feature card */
+.featured-course-section{padding:clamp(4rem,7vw,7rem) 7vw;background:radial-gradient(circle at 8% 10%,rgba(98,165,255,.26),transparent 34%),linear-gradient(135deg,#09265f,#1769e0 58%,#0b2a6f);color:#fff;position:relative;overflow:hidden}
+.featured-course-section:before{content:"";position:absolute;width:460px;height:460px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:-170px;top:-220px;box-shadow:0 0 0 42px rgba(255,255,255,.025),0 0 0 90px rgba(255,255,255,.02);pointer-events:none}
+.featured-course-card{position:relative;z-index:1;max-width:1440px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(300px,.92fr);gap:clamp(2rem,5vw,5rem);padding:clamp(2rem,5vw,4.5rem);border:1px solid rgba(255,255,255,.2);border-radius:30px;background:linear-gradient(120deg,rgba(255,255,255,.13),rgba(255,255,255,.055));box-shadow:0 28px 80px rgba(0,0,0,.22);backdrop-filter:blur(8px)}
+.featured-course-kicker{display:inline-flex;align-items:center;gap:.55rem;margin-bottom:2rem;padding:.55rem .85rem;border:1px solid rgba(255,255,255,.25);border-radius:99px;background:rgba(255,255,255,.1);font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#eaf3ff}
+.featured-course-main>.eyebrow,.featured-course-details>.eyebrow{color:#bcd7ff}
+.featured-course-main h2{max-width:700px;font-size:clamp(2.8rem,5.3vw,5.2rem);line-height:1.02;margin:.3rem 0 1.2rem}
+.featured-course-main h2 .serif{color:#d6e7ff}
+.featured-course-lead{max-width:650px;color:#e1ebff;font-size:1.02rem;line-height:1.8}
+.featured-course-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin:2rem 0 1rem}
+.featured-course-stats div{padding:1rem 1.1rem;border:1px solid rgba(255,255,255,.19);border-radius:15px;background:rgba(4,22,59,.2)}
+.featured-course-stats strong{display:block;font:800 clamp(1.8rem,3vw,2.5rem) Manrope,sans-serif;color:#fff;line-height:1.1}
+.featured-course-stats span{font-size:.72rem;color:#d9e7ff}
+.featured-course-schedule{font-size:.82rem;font-weight:700;color:#d9e7ff}
+.featured-course-actions{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:1.8rem}
+.featured-enroll-button{display:inline-flex;align-items:center;justify-content:center;gap:.7rem;padding:1rem 1.4rem;border-radius:12px;background:#fff;color:#0b2a6f;font-weight:900;box-shadow:0 10px 24px rgba(0,0,0,.18);transition:transform .2s ease,box-shadow .2s ease}
+.featured-enroll-button:hover{transform:translateY(-3px);box-shadow:0 15px 30px rgba(0,0,0,.24);text-decoration:none}
+.featured-all-courses{display:inline-flex;align-items:center;gap:.55rem;padding:.9rem .3rem;color:#fff;font-weight:800}
+.featured-all-courses:hover,.featured-details-link:hover{text-decoration:underline}
+.featured-course-details{align-self:stretch;padding:clamp(1.5rem,3vw,2.4rem);border:1px solid rgba(255,255,255,.18);border-radius:22px;background:rgba(3,19,52,.24)}
+.featured-module-list{margin:0;padding:0;border-top:1px solid rgba(255,255,255,.2)}
+.featured-module-list li{list-style:none;padding:.85rem 0;border-bottom:1px solid rgba(255,255,255,.18);font-size:.86rem;line-height:1.55;color:#f0f5ff}
+.featured-course-details>p{margin:1.2rem 0;color:#d8e6ff;font-size:.83rem;line-height:1.7}
+.featured-details-link{display:inline-flex;align-items:center;gap:.55rem;color:#fff;font-weight:900;font-size:.88rem}
+@media(max-width:900px){.featured-course-card{grid-template-columns:1fr}.featured-course-details{max-width:none}}
+@media(max-width:600px){.featured-course-section{padding:3.5rem 5vw}.featured-course-card{padding:1.35rem;border-radius:22px;gap:2rem}.featured-course-main h2{font-size:clamp(2.6rem,12vw,3.7rem)}.featured-course-stats{gap:.45rem}.featured-course-stats div{padding:.8rem .65rem}.featured-course-stats span{font-size:.64rem}.featured-course-actions{align-items:stretch;flex-direction:column}.featured-enroll-button,.featured-all-courses{width:100%;justify-content:center}.featured-all-courses{padding:.7rem}}
+@media(prefers-reduced-motion:reduce){.featured-enroll-button{transition:none}}
