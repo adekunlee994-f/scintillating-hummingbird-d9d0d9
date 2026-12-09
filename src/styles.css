@@ -424,3 +424,5 @@ h2{font-size:clamp(2.35rem,4.2vw,4.25rem);letter-spacing:-.04em;line-height:1.08
 .course-currency-detail{display:flex;justify-content:space-between;align-items:center;gap:.8rem;margin:.6rem 0 1rem}
 .fee-lines-detail .currency-price{padding:.7rem 0;border-bottom:1px solid var(--line)}
 @media(max-width:600px){.course-currency-toolbar{align-items:flex-start;flex-direction:column}.course-currency-toolbar select{width:100%}.course-currency-detail{align-items:flex-start;flex-direction:column}}
+
+.related-reading{margin:3rem 0;padding:1.5rem 1.7rem;border:1px solid var(--line);border-radius:16px;background:#fff}.related-reading h2{font-size:1.35rem;margin:0 0 .8rem}.related-reading ul{margin:0;padding-left:1.2rem}.related-reading li{padding:.35rem 0;color:var(--muted)}.related-reading a{color:#1769e0;font-weight:750;text-decoration:underline;text-underline-offset:3px}
