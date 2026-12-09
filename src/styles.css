@@ -416,3 +416,11 @@ h2{font-size:clamp(2.35rem,4.2vw,4.25rem);letter-spacing:-.04em;line-height:1.08
 .article-faq summary{font-weight:800;cursor:pointer}
 @media(max-width:850px){.marketplace-product{grid-template-columns:1fr}.book-cover-placeholder{max-width:280px}.blog-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.approach-card{transition:none}}
+
+.course-currency-toolbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin:-.8rem 0 1.5rem;padding:1rem 1.2rem;border:1px solid #dce6f3;border-radius:14px;background:#fff}
+.course-currency-toolbar strong{display:block;font-size:.9rem;color:var(--ink)}
+.course-currency-toolbar small,.course-currency-detail>span{display:block;font-size:.72rem;color:var(--muted)}
+.course-currency-toolbar select,.course-currency-detail select{padding:.65rem .8rem;border:1px solid #d6dfeb;border-radius:9px;background:#fff;color:var(--ink);font-size:.8rem;max-width:100%}
+.course-currency-detail{display:flex;justify-content:space-between;align-items:center;gap:.8rem;margin:.6rem 0 1rem}
+.fee-lines-detail .currency-price{padding:.7rem 0;border-bottom:1px solid var(--line)}
+@media(max-width:600px){.course-currency-toolbar{align-items:flex-start;flex-direction:column}.course-currency-toolbar select{width:100%}.course-currency-detail{align-items:flex-start;flex-direction:column}}
