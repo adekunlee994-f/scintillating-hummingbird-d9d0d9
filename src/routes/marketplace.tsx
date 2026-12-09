@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { ArrowRight, BookOpen, Megaphone, ShieldCheck } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, BookOpen, Megaphone, ShieldCheck } from 'lucide-react'
 import { SiteShell } from '@/components/SiteShell'
 
 export const Route = createFileRoute('/marketplace')({head:()=>({meta:[{title:'ADEK Marketplace | Digital Resources, Books & Learning Tools'},{name:'description',content:'Explore practical digital learning resources and upcoming publications from ADEK Studio Academy. Discover the forthcoming Customer Acquisition Using Meta Ads book.'}]}),component:MarketplacePage})
