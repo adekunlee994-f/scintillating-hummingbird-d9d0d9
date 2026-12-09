@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from '@tanstack/react-router'
-import { ArrowUpRight, Facebook, Menu, X, BookOpen, Store } from 'lucide-react'
+import { ArrowUpRight, Facebook, Menu, X } from 'lucide-react'
 import { academy } from '@/data/academy'
 
 const links = [{ label:'Home', to:'/' },{ label:'About', to:'/about' },{ label:'Online Courses', to:'/online-courses' },{ label:'Onsite Courses', to:'/onsite-courses' },{ label:'ADEK Marketplace', to:'/marketplace' },{ label:'Blog', to:'/blog' },{ label:'Training', to:'/training' },{ label:'Testimonials', to:'/#testimonials' },{ label:'Contact', to:'/contact' }]
