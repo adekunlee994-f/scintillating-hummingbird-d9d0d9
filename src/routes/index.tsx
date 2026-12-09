@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { ArrowRight, ArrowUpRight, BookOpen, BriefcaseBusiness, GraduationCap, Sparkles, Monitor, MapPin, Megaphone, Target, ChartNoAxesCombined } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, BookOpen, BriefcaseBusiness, GraduationCap, Sparkles, Monitor, MapPin, Megaphone, Target } from 'lucide-react'
 import { SiteShell } from '@/components/SiteShell'
 import { faqs } from '@/data/academy'
 
