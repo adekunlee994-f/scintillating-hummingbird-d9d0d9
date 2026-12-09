@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { ArrowRight } from 'lucide-react'
 import { SiteShell } from '@/components/SiteShell'
-import { CurrencyPrice } from '@/components/CurrencyPrice'
+import { CurrencyPrice, CurrencyProvider, CurrencySelector } from '@/components/CurrencyPrice'
 import { academy, courses } from '@/data/academy'
 export const Route = createFileRoute('/course/$courseId')({ head: ({ params }) => {
     const course = courses.find((item) => item.slug === params.courseId)
