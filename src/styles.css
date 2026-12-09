@@ -426,3 +426,21 @@ h2{font-size:clamp(2.35rem,4.2vw,4.25rem);letter-spacing:-.04em;line-height:1.08
 @media(max-width:600px){.course-currency-toolbar{align-items:flex-start;flex-direction:column}.course-currency-toolbar select{width:100%}.course-currency-detail{align-items:flex-start;flex-direction:column}}
 
 .related-reading{margin:3rem 0;padding:1.5rem 1.7rem;border:1px solid var(--line);border-radius:16px;background:#fff}.related-reading h2{font-size:1.35rem;margin:0 0 .8rem}.related-reading ul{margin:0;padding-left:1.2rem}.related-reading li{padding:.35rem 0;color:var(--muted)}.related-reading a{color:#1769e0;font-weight:750;text-decoration:underline;text-underline-offset:3px}
+
+
+/* Dedicated learning philosophy cards — visually separate from course catalogue cards */
+.learning-approach-section .section-intro{margin-bottom:2.2rem}
+.learning-approach-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.15rem;margin-top:2rem}
+.learning-approach-card{position:relative;isolation:isolate;display:flex;flex-direction:column;min-width:0;min-height:290px;overflow:hidden;padding:clamp(1.45rem,2.5vw,2.1rem);border:1px solid #dce6f3;border-radius:22px;background:linear-gradient(155deg,#fff 0%,#f7faff 100%);box-shadow:0 12px 34px rgba(18,42,78,.055);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.learning-approach-card:hover{transform:translateY(-6px);border-color:#a9c5ed;box-shadow:0 20px 42px rgba(18,42,78,.11)}
+.learning-approach-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.35rem}
+.learning-approach-icon{display:grid;place-items:center;width:54px;height:54px;border-radius:16px;background:#e7efff;color:#175fc4}
+.learning-approach-icon svg{width:26px;height:26px;stroke-width:1.8}
+.learning-approach-number{font:800 1rem Manrope,sans-serif;letter-spacing:.08em;color:#9aaec9}
+.learning-approach-tag{align-self:flex-start;margin-bottom:.65rem;padding:.35rem .65rem;border-radius:99px;background:#edf4ff;color:#175fc4;font-size:.68rem;font-weight:800;letter-spacing:.035em}
+.learning-approach-card h3{margin:.15rem 0 .65rem;font-size:1.32rem;line-height:1.25;color:var(--ink)}
+.learning-approach-card p{max-width:42ch;margin:0;color:var(--muted);font-size:.9rem;line-height:1.75}
+.learning-approach-accent{width:42px;height:4px;margin-top:auto;padding-top:1.5rem;background:linear-gradient(90deg,#1769e0,#8bb8f5);background-clip:content-box;border-radius:8px}
+@media(max-width:900px){.learning-approach-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.learning-approach-card:last-child{grid-column:1/-1}}
+@media(max-width:600px){.learning-approach-grid{grid-template-columns:1fr;gap:.9rem}.learning-approach-card,.learning-approach-card:last-child{grid-column:auto;min-height:245px;padding:1.4rem}.learning-approach-card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.learning-approach-card{transition:none}}
