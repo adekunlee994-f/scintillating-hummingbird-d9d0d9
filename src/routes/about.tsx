@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { SiteShell } from '@/components/SiteShell'
-import { Target, Compass } from 'lucide-react'
+import { Target, Compass, Lightbulb, Wrench, ShieldCheck, TrendingUp, Compass as GuidanceIcon, Users } from 'lucide-react'
 
 export const Route = createFileRoute('/about')({ head: () => ({ meta: [{ title: "About ADEK Studio Academy | Our Mission & Approach" }, { name: 'description', content: "Discover ADEK Studio Academy's mission, founder and practical approach to digital skills education, career development and technology training." }] }),
   component: AboutPage })
@@ -56,8 +56,8 @@ function AboutPage() {
             <div><span className="eyebrow">What guides us</span><h2>How we think about <span className="serif">learning.</span></h2></div>
 
           </div>
-          <div className="course-grid">
-            {[['Relevance','Teach skills that connect to real tools, tasks and opportunities.'],['Practice','Make room for learners to try, make mistakes and improve.'],['Integrity','Communicate honestly about fees, outcomes and opportunities.'],['Growth','Encourage curiosity, continuous learning and professional discipline.'],['Guidance','Help learners understand their options and next steps.'],['Community','Create an environment where people can learn and grow together.']].map(([title, description]) => <article className="course-card" key={title}><h3>{title}</h3><p>{description}</p></article>)}
+          <div className="learning-approach-grid about-learning-grid">
+            {[{icon:<Lightbulb/>,number:'01',title:'Relevance',tag:'Learn what matters',copy:'Teach skills that connect to real tools, practical tasks and meaningful opportunities.'},{icon:<Wrench/>,number:'02',title:'Practice',tag:'Learn by doing',copy:'Make room for learners to try, make mistakes, receive feedback and improve.'},{icon:<ShieldCheck/>,number:'03',title:'Integrity',tag:'Honest guidance',copy:'Communicate clearly and honestly about fees, outcomes, expectations and opportunities.'},{icon:<TrendingUp/>,number:'04',title:'Growth',tag:'Keep improving',copy:'Encourage curiosity, continuous learning and the professional discipline to keep developing.'},{icon:<GuidanceIcon/>,number:'05',title:'Guidance',tag:'Know your next step',copy:'Help learners understand their options and make informed decisions about their learning journey.'},{icon:<Users/>,number:'06',title:'Community',tag:'Grow together',copy:'Create a supportive environment where people can share ideas, learn together and progress.'}].map(item=><article className="learning-approach-card" key={item.number}><div className="learning-approach-card-top"><span className="learning-approach-icon">{item.icon}</span><span className="learning-approach-number">{item.number}</span></div><span className="learning-approach-tag">{item.tag}</span><h3>{item.title}</h3><p>{item.copy}</p><span className="learning-approach-accent" aria-hidden="true"/></article>)}
           </div>
         </section>
 
