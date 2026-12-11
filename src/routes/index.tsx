@@ -5,7 +5,7 @@ import { faqs } from '@/data/academy'
 
 export const Route = createFileRoute('/')({ head: () => ({ meta: [{ title: "ADEK Studio Academy | Digital Skills Training in Lagos & Online" }, { name: 'description', content: "Learn practical digital, technology, creative and AI skills with ADEK Studio Academy. Explore hands-on courses, mentorship and onsite training in Ikeja, Lagos or online." }] }),
   component: Home })
-const heroImage = '/Tech-Training-Nigeria-2025.jpg'
+const heroImage = '/sedrtgy.png'
 const classImage = '/Smiling%20Campus%20Study%20Session.png'
 
 function Home() {
@@ -17,7 +17,7 @@ function Home() {
           <p className="hero-lead">Practical digital and technology training for people ready to grow, create, work and participate confidently in the digital economy.</p>
           <div className="hero-actions"><Link className="button" to="/courses">Explore our courses <ArrowRight size={17}/></Link><Link className="button-outline" to="/about">Get to know ADEK</Link></div>
         </div>
-        <div className="hero-media"><img src={heroImage} alt="Student learning online with a laptop"/><div className="hero-stamp"><b>Learn. Create. Grow.</b><span>Build practical skills for income opportunities.</span></div></div>
+        <div className="hero-media"><img src={heroImage} alt="Instructor guiding a student during a practical computer training session"/><div className="hero-stamp"><b>Learn. Create. Grow.</b><span>Build practical skills for income opportunities.</span></div></div>
       </section>
       <div className="trust-row"><span><i/> Practical learning</span><span><i/> Project-based training</span><span><i/> Mentorship & guidance</span><span><i/> Onsite and online options</span></div>
       <section className="section learning-choice-section">
