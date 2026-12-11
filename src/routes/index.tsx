@@ -5,7 +5,7 @@ import { faqs } from '@/data/academy'
 
 export const Route = createFileRoute('/')({ head: () => ({ meta: [{ title: "ADEK Studio Academy | Digital Skills Training in Lagos & Online" }, { name: 'description', content: "Learn practical digital, technology, creative and AI skills with ADEK Studio Academy. Explore hands-on courses, mentorship and onsite training in Ikeja, Lagos or online." }] }),
   component: Home })
-const heroImage = '/sedrtgy.png'
+const heroImage = '/Smiling%20Student%20with%20Tech%20Icons.png'
 const classImage = '/Smiling%20Campus%20Study%20Session.png'
 
 function Home() {
