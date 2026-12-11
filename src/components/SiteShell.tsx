@@ -3,7 +3,7 @@ import { Link, useLocation } from '@tanstack/react-router'
 import { ArrowUpRight, Facebook, Menu, X } from 'lucide-react'
 import { academy } from '@/data/academy'
 
-const links = [{ label:'Home', to:'/' },{ label:'About', to:'/about' },{ label:'Online Courses', to:'/online-courses' },{ label:'Onsite Courses', to:'/onsite-courses' },{ label:'ADEK Marketplace', to:'/marketplace' },{ label:'Blog', to:'/blog' },{ label:'Training', to:'/training' },{ label:'Testimonials', to:'/#testimonials' },{ label:'Contact', to:'/contact' }]
+const links = [{ label:'Home', to:'/' },{ label:'About', to:'/about' },{ label:'Online Courses', to:'/online-courses' },{ label:'Onsite Courses', to:'/onsite-courses' },{ label:'ADEK Marketplace', to:'/marketplace' },{ label:'Blog', to:'/blog' },{ label:'Training', to:'/training' },{ label:'Testimonials', to:'/testimonials' },{ label:'Contact', to:'/contact' }]
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false)
@@ -31,7 +31,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
     {children}
     <footer className="site-footer"><div className="footer-top">
       <div className="footer-brand"><Link to="/" className="brand"><img className="brand-logo" src="https://github.com/user-attachments/assets/51af9548-1fe7-43dc-b9d8-cad8c595321c" alt="ADEK Studio Academy logo"/></Link><span className="footer-brand-name">ADEK Studio Academy</span><p>Learn. Practice. Become market-ready.</p><a className="footer-whatsapp" href={academy.whatsapp} onClick={trackWhatsAppClick} target="_blank" rel="noreferrer">Chat with the academy ↗</a><a className="footer-social-link" href="https://web.facebook.com/profile.php?id=61591176184952&sk=directory_links" target="_blank" rel="noopener noreferrer" aria-label="ADEK Studio Academy on Facebook"><Facebook size={17} aria-hidden="true"/> <span>@adekstudioacademy</span></a></div>
-      <div><h3>Explore</h3><Link to="/about">About the academy</Link><Link to="/online-courses">Online courses</Link><Link to="/onsite-courses">Onsite courses</Link><Link to="/training">Training options</Link><Link to="/marketplace">ADEK Marketplace</Link><Link to="/blog">Blog & insights</Link><Link to="/#testimonials">Testimonials</Link><Link to="/register">Registration</Link></div>
+      <div><h3>Explore</h3><Link to="/about">About the academy</Link><Link to="/online-courses">Online courses</Link><Link to="/onsite-courses">Onsite courses</Link><Link to="/training">Training options</Link><Link to="/marketplace">ADEK Marketplace</Link><Link to="/blog">Blog & insights</Link><Link to="/testimonials">Testimonials</Link><Link to="/register">Registration</Link></div>
       <div><h3>Get in touch</h3><p>{academy.address}</p><a href={academy.whatsapp} target="_blank" rel="noreferrer">{academy.phone}</a><Link to="/contact">Contact details</Link></div>
     </div><div className="footer-bottom"><span>© {new Date().getFullYear()} ADEK Studio Academy. All rights reserved.</span><Link to="/privacy">Privacy notice</Link><a href="#top">Back to top ↑</a></div></footer>
     <a className="floating-whatsapp" href={academy.whatsapp} onClick={trackWhatsAppClick} target="_blank" rel="noreferrer" aria-label="Chat with ADEK Studio Academy on WhatsApp">WhatsApp ↗</a>
