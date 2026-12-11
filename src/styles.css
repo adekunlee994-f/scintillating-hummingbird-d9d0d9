@@ -504,3 +504,10 @@ h2{font-size:clamp(2.35rem,4.2vw,4.25rem);letter-spacing:-.04em;line-height:1.08
 }
 
 @media(max-width:600px){.marketplace-heading h1{font-size:1.65rem}.marketplace-heading p{font-size:.82rem}.marketplace-product{padding:1rem;border-radius:12px}.marketplace-media{padding:.8rem}.book-cover-image{max-width:190px;max-height:270px}.marketplace-copy h2{font-size:1.5rem;line-height:1.2}.marketplace-copy>p{font-size:.85rem;line-height:1.6}.marketplace-copy .product-meta{gap:.4rem}.product-meta span{font-size:.65rem;padding:.38rem .55rem}.release-price{font-size:1.45rem}.marketplace-copy .button{width:100%;font-size:.8rem;padding:.8rem 1rem}}
+
+/* Embedded Facebook video testimonials */
+.testimonial-video-card{padding:1.1rem;min-width:0}
+.testimonial-video-frame{position:relative;width:100%;aspect-ratio:9/16;max-height:520px;overflow:hidden;border-radius:12px;background:#101828}
+.testimonial-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.testimonial-video-card figcaption{margin-top:1rem;padding:1rem .4rem .2rem}
+@media(max-width:900px){.testimonial-video-frame{max-height:480px}}
