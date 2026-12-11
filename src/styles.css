@@ -460,9 +460,9 @@ h2{font-size:clamp(2.35rem,4.2vw,4.25rem);letter-spacing:-.04em;line-height:1.08
 
 
 /* Uploaded Marketplace and blog imagery */
-.book-cover-image{display:block;width:100%;max-width:440px;height:auto;aspect-ratio:2/3;object-fit:contain;border-radius:18px;box-shadow:0 24px 60px rgba(10,20,40,.22);margin-inline:auto}
+.book-cover-image{display:block;width:100%;max-width:270px;max-height:390px;height:auto;aspect-ratio:2/3;object-fit:contain;border-radius:4px;box-shadow:0 10px 24px rgba(10,20,40,.12);margin-inline:auto}
 .blog-feature-image{display:block;width:100%;max-height:460px;aspect-ratio:16/9;object-fit:cover;border-radius:18px;margin:28px 0 34px}
-@media(max-width:640px){.book-cover-image{max-width:320px}.blog-feature-image{aspect-ratio:4/3;margin:22px 0 26px}}
+@media(max-width:640px){.book-cover-image{max-width:220px;max-height:300px}.blog-feature-image{aspect-ratio:4/3;margin:22px 0 26px}}
 
 
 /* Homepage learning-format photography */
