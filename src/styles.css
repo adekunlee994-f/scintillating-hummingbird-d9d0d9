@@ -398,7 +398,7 @@ h2{font-size:clamp(2.35rem,4.2vw,4.25rem);letter-spacing:-.04em;line-height:1.08
 .release-price{font-size:1.8rem;font-weight:900;color:#1769e0}
 .release-price small{font-size:.7rem;color:var(--muted);font-weight:600}
 .blog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
-.blog-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.7rem;display:flex;flex-direction:column;min-height:300px}
+.blog-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.7rem;display:flex;flex-direction:column;min-height:300px}.blog-card-image{width:calc(100% + 3.4rem);height:auto;aspect-ratio:16/9;object-fit:cover;margin:-1.7rem -1.7rem 1.4rem;border-radius:18px 18px 0 0}
 .blog-card .eyebrow{margin-bottom:.8rem}
 .blog-card h2{font-size:1.5rem;line-height:1.2}
 .blog-card p{font-size:.9rem;line-height:1.7}
