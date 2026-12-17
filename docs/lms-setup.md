@@ -26,7 +26,7 @@ The publishable key is intended for browser use. Never use a Supabase secret key
 2. Open SQL Editor and create a new query.
 3. Copy the complete SQL from `supabase/migrations/202612170001_initial_lms_schema.sql`.
 4. Run it once and confirm it completes without errors.
-5. Do not add student or course data until the application screens are connected and the academy has approved the course catalogue.
+5. Once the course list is approved, run the separate course-seed migration described below. Do not manually add course records that duplicate the seed.
 
 The migration creates profiles, student/admin roles, courses, modules, lessons, enrolments and lesson progress. It enables row-level security. A new authenticated account receives a student profile and student role automatically.
 
