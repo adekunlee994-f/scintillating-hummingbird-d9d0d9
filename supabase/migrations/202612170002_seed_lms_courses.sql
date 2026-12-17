@@ -25,3 +25,33 @@ on conflict (slug) do update set
   learning_modes = excluded.learning_modes,
   is_published = true,
   updated_at = now();
+
+
+-- Keep the profile's preferred learning format from signup metadata.
+create or replace function public.handle_new_user()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  insert into public.profiles (id, full_name, phone, learning_format)
+  values (
+    new.id,
+    coalesce(new.raw_user_meta_data ->> 'full_name', ''),
+    nullif(new.raw_user_meta_data ->> 'phone', ''),
+    nullif(new.raw_user_meta_data ->> 'learning_format', '')
+  )
+  on conflict (id) do update set
+    full_name = excluded.full_name,
+    phone = excluded.phone,
+    learning_format = excluded.learning_format,
+    updated_at = now();
+
+  insert into public.user_roles (user_id, role)
+  values (new.id, 'student')
+  on conflict (user_id) do nothing;
+
+  return new;
+end;
+$$;
