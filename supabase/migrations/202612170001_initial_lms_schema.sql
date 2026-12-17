@@ -238,6 +238,7 @@ create policy "Admins manage lesson progress" on public.lesson_progress
 
 grant usage on schema public to anon, authenticated;
 grant select on public.courses to anon, authenticated;
+grant insert, update, delete on public.courses to authenticated;
 grant select, update on public.profiles to authenticated;
 grant select on public.user_roles to authenticated;
 grant select, insert, update, delete on public.course_modules, public.lessons to authenticated;
