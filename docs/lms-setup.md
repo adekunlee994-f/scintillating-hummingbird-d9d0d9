@@ -45,4 +45,14 @@ Do not expose admin role assignment in the public registration form. Only a trus
 ## Current implementation boundary
 
 This migration is the database foundation only. It does not claim that registration, login, payments, course delivery or admin screens are already live. Those application features must be implemented and tested against this schema before any production release.
-\n\n## LMS portal and course catalogue\n\nThe first LMS interface is available at `/lms` on the development branch. It supports student account creation/sign-in, course enrolment requests, and an admin enrolment queue. Admins can activate enrolments, mark payments as paid after independently verifying the transaction, and create manual enrolments using a student's Supabase Auth user UUID.\n\nAfter the initial schema migration, run `supabase/migrations/202612170002_seed_lms_courses.sql` in the Supabase SQL Editor to publish the current academy course catalogue. This is a separate migration; do not rerun the initial schema migration.\n\nSet `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in the LMS preview environment. The portal uses only the publishable key in the browser. Never expose a service-role/secret key.\n\nThe current portal is an initial enrolment and administration slice. Lesson authoring, lesson playback/resources, and student lesson-progress screens remain subsequent implementation work.\n
+
+
+## LMS portal and course catalogue
+
+The first LMS interface is available at `/lms` on the development branch. It supports student account creation/sign-in, course enrolment requests, and an admin enrolment queue. Admins can activate enrolments, mark payments as paid after independently verifying the transaction, and create manual enrolments using a student's Supabase Auth user UUID.
+
+After the initial schema migration, run `supabase/migrations/202612170002_seed_lms_courses.sql` in the Supabase SQL Editor to publish the current academy course catalogue. This is a separate migration; do not rerun the initial schema migration.
+
+Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in the LMS preview environment. The portal uses only the publishable key in the browser. Never expose a service-role/secret key.
+
+The current portal is an initial enrolment and administration slice. Lesson authoring, lesson playback/resources, and student lesson-progress screens remain subsequent implementation work.
