@@ -59,14 +59,14 @@ export async function signUp(email: string, password: string, fullName: string, 
     email, password,
     data: { full_name: fullName, phone, learning_format: learningFormat },
   })
-  if (data.access_token) saveSession(data as LmsSession)
+  if (data.access_token) saveSession(normalizedSession(data))
   return data as LmsSession
 }
 
 export async function signIn(email: string, password: string) {
   const data = await authRequest('token?grant_type=password', { email, password })
-  saveSession(data as LmsSession)
-  return data as LmsSession
+  saveSession(normalizedSession(data))
+  return normalizedSession(data)
 }
 
 export async function signOut() {
@@ -83,7 +83,7 @@ export async function getValidSession(): Promise<LmsSession | null> {
   if (session.expires_at && session.expires_at * 1000 < Date.now() + 60_000) {
     try {
       const data = await authRequest('token?grant_type=refresh_token', { refresh_token: session.refresh_token })
-      session = data as LmsSession
+      session = normalizedSession(data)
       saveSession(session)
     } catch {
       saveSession(null)
