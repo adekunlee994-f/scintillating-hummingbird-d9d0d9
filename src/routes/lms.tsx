@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { useEffect, useMemo, useState } from 'react'\nimport type { FormEvent } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import type { FormEvent } from 'react'
 import { ArrowLeft, BookOpen, CheckCircle2, GraduationCap, LogOut, ShieldCheck, UserRound, Users } from 'lucide-react'
 import { courses as academyCourses } from '@/data/academy'
 import { currentUser, getValidSession, insertRow, isLmsConfigured, queryTable, readSession, signIn, signOut, signUp, updateRow } from '@/lib/lms'
