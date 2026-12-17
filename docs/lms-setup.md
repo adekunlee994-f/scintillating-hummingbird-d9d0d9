@@ -5,7 +5,13 @@
 - Existing marketing website remains on the current production branch and Netlify site.
 - LMS work is isolated on `feature/lms-foundation`.
 - Supabase provides authentication, database, row-level security and course data.
-- Cloudflare Pages will be used for a separate preview deployment after the application integration is ready.
+- Cloudflare Workers will host a separate LMS preview deployment. The existing marketing website remains on Netlify.
+
+## Cloudflare Workers preview
+
+The TanStack Start app uses SSR, so deploy it as a Cloudflare Worker rather than a static Pages site. The development branch uses `@cloudflare/vite-plugin` and Wrangler; the Netlify adapter is removed from this branch only. The production `main` branch and existing Netlify deployment are not changed.
+
+After connecting the GitHub repository in Cloudflare Workers Builds, select `feature/lms-foundation` as the production branch for this separate preview Worker. Set the build command to `npm run build` and deploy command to `npx wrangler deploy`. Add the two Supabase browser environment variables below as Worker variables for this preview. Do not configure a custom domain until the LMS is approved.
 
 ## Supabase project configuration
 
@@ -16,7 +22,7 @@ Required browser environment variables:
 - `VITE_SUPABASE_URL`
 - `VITE_SUPABASE_PUBLISHABLE_KEY`
 
-For Cloudflare Pages, add them under the project's Settings > Environment variables for Preview (and Production only when the LMS is approved for release). Trigger a new deployment after changing variables.
+For the Cloudflare Worker, add them in the Worker settings as environment variables. Trigger a new deployment after changing variables.
 
 The publishable key is intended for browser use. Never use a Supabase secret key or legacy `service_role` key in client-side code, source control, or a `VITE_` variable.
 
