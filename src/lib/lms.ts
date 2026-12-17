@@ -31,7 +31,7 @@ export function readSession(): LmsSession | null {
   }
 }
 
-function saveSession(session: LmsSession | null) {
+function normalizedSession(data: Record<string, unknown>): LmsSession {\n  const expiresIn = typeof data.expires_in === 'number' ? data.expires_in : 3600\n  const expiresAt = typeof data.expires_at === 'number' ? data.expires_at : Math.floor(Date.now() / 1000) + expiresIn\n  return { ...(data as unknown as LmsSession), expires_at: expiresAt }\n}\n\nfunction saveSession(session: LmsSession | null) {
   if (typeof window === 'undefined') return
   if (session) window.localStorage.setItem(storageKey, JSON.stringify(session))
   else window.localStorage.removeItem(storageKey)
