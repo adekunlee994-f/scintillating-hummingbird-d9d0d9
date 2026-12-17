@@ -15,8 +15,8 @@ function headers(token?: string, extra?: Record<string, string>) {
   if (!projectUrl || !publishableKey) throw new Error('The LMS connection is not configured yet. Add the Supabase environment variables to the preview deployment.')
   return {
     apikey: publishableKey,
-    Authorization: `Bearer ${token || publishableKey}`,
     'Content-Type': 'application/json',
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
     ...extra,
   }
 }
