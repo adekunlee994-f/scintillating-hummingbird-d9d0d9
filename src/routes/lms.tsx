@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'\nimport type { FormEvent } from 'react'
 import { ArrowLeft, BookOpen, CheckCircle2, GraduationCap, LogOut, ShieldCheck, UserRound, Users } from 'lucide-react'
 import { courses as academyCourses } from '@/data/academy'
 import { currentUser, getValidSession, insertRow, isLmsConfigured, queryTable, readSession, signIn, signOut, signUp, updateRow } from '@/lib/lms'
@@ -64,7 +64,7 @@ function LmsPage() {
     return () => { mounted = false }
   }, [])
 
-  async function submitAuth(event: React.FormEvent<HTMLFormElement>) {
+  async function submitAuth(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setBusy(true); setError(''); setNotice('')
     try {
