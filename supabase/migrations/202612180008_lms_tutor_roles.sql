@@ -187,7 +187,8 @@ for all to authenticated using (
 ) with check (
   public.is_admin() or exists (
     select 1 from public.quizzes q join public.course_modules m on m.id = q.module_id
-    where q.id = quiz_answer_keys.quiz_id and public.is_course_tutor(m.course_id)
+    join public.quiz_questions qq on qq.quiz_id = q.id
+    where qq.id = quiz_answer_keys.question_id and public.is_course_tutor(m.course_id)
   )
 );
 
