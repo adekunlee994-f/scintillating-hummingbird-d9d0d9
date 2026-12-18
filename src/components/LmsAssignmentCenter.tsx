@@ -22,6 +22,7 @@ export function LmsAssignmentCenter({session,isAdmin,modules,selectedCourse}:{se
  const due=Boolean(active?.due_at&&new Date(active.due_at).getTime()<Date.now())
  const module=courseModules.find(m=>m.id===active?.module_id)
  const selectedSubs=submissions.filter(s=>s.assignment_id===selected)
+ useEffect(()=>{setResponseText(mine?.text_response||'')},[selected,mine?.id,mine?.text_response])
  async function load(){
   const [a,s]=await Promise.all([
    queryTable<Assignment[]>('lms_assignments',session,'select=id,module_id,title,instructions,attachment_path,due_at,max_score,is_published&order=created_at.desc'),
