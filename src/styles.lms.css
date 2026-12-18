@@ -26,3 +26,16 @@
 .lms-student-course-progress article strong{color:#172b52;font-size:.72rem}
 .lms-student-course-progress article span,.lms-student-course-progress article>small{color:#667085;font-size:.64rem}
 @media(max-width:600px){.lms-student-overview{padding:.9rem}.lms-student-overview-heading{align-items:flex-start}.lms-student-overview-average{flex-direction:column;align-items:flex-end;gap:0;font-size:1.1rem}.lms-student-overview-average small{font-size:.56rem}.lms-student-overview-stats{gap:.4rem}.lms-student-overview-stats>div{padding:.6rem}.lms-student-overview-stats strong{font-size:1.1rem}.lms-student-overview-stats span{font-size:.58rem}.lms-student-course-progress article>div:first-child{align-items:flex-start;flex-direction:column;gap:.15rem}}
+
+.lms-quiz-score-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin:1rem 0;padding:.85rem;border:1px solid #dce8f8;border-radius:12px;background:#f8fbff}
+.lms-quiz-score-summary>div{display:grid;gap:.25rem}
+.lms-quiz-score-summary span{color:#667085;font-size:.66rem}
+.lms-quiz-score-summary strong{color:#142b55;font:850 1rem Manrope,sans-serif}
+.lms-quiz-score-summary .lms-score-pass{color:#16834a}
+.lms-quiz-score-summary .lms-score-fail{color:#b54708}
+.lms-quiz-attempt-history{display:grid;gap:.55rem;margin:1rem 0;padding:1rem;border:1px solid #e4eaf2;border-radius:12px}
+.lms-quiz-attempt-history>strong{color:#172b52;font-size:.82rem}
+.lms-quiz-attempt-history>div{display:flex;justify-content:space-between;gap:.75rem;padding:.55rem 0;border-top:1px solid #edf0f5}
+.lms-quiz-attempt-history span{color:#667085;font-size:.68rem}
+.lms-quiz-attempt-history b{color:#172b52;font-size:.68rem;text-align:right}
+@media(max-width:560px){.lms-quiz-score-summary{gap:.4rem;padding:.65rem}.lms-quiz-score-summary strong{font-size:.82rem}.lms-quiz-attempt-history>div{flex-direction:column;gap:.2rem}.lms-quiz-attempt-history b{text-align:left}}
