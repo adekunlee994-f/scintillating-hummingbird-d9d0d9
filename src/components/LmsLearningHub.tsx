@@ -328,6 +328,6 @@ export function LmsLearningHub({ session, isAdmin, isTutor = false, enrollments,
     {activeLmsTab === 'quizzes' && selectedCourse && <LmsQuizCenter session={session} isAdmin={isAdmin} modules={modules} selectedCourse={selectedCourse}/>}
     {activeLmsTab === 'assignments' && selectedCourse && <LmsAssignmentCenter session={session} isAdmin={isAdmin} modules={modules} selectedCourse={selectedCourse}/>}
     {activeLmsTab === 'grades' && <LmsGradebook session={session} isAdmin={isAdmin} courses={availableCourses} modules={modules}/>}
-    {activeLmsTab === 'certificates' && <LmsCertificates session={session} isAdmin={isAdmin} courses={availableCourses} modules={modules} enrollments={enrollments}/>}
+    {!isTutor && activeLmsTab === 'certificates' && <LmsCertificates session={session} isAdmin={isAdmin} courses={availableCourses} modules={modules} enrollments={enrollments}/>}
   </section>
 }
