@@ -31,7 +31,7 @@ function videoEmbed(url: string) {
   return null
 }
 
-export function LmsLearningHub({ session, isAdmin, enrollments, courses }: { session: Session; isAdmin: boolean; enrollments: Enrollment[]; courses: Course[] }) {
+export function LmsLearningHub({ session, isAdmin, isTutor = false, enrollments, courses }: { session: Session; isAdmin: boolean; isTutor?: boolean; enrollments: Enrollment[]; courses: Course[] }) {
   const [modules, setModules] = useState<Module[]>([])
   const [lessons, setLessons] = useState<Lesson[]>([])
   const [progress, setProgress] = useState<Progress[]>([])
@@ -250,7 +250,7 @@ export function LmsLearningHub({ session, isAdmin, enrollments, courses }: { ses
         ['quizzes', 'Quizzes'],
         ['assignments', 'Assignments'],
         ['grades', 'Gradebook'],
-        ['certificates', 'Certificates'],
+        ...(!isTutor ? [['certificates', 'Certificates'] as const] : []),
       ] as const).map(([key, label]) => <button key={key} type="button" aria-current={activeLmsTab === key ? 'page' : undefined} onClick={() => setActiveLmsTab(key)} style={{appearance:'none',display:'inline-flex',alignItems:'center',justifyContent:'center',minHeight:'42px',padding:'10px 18px',border:'1px solid '+(activeLmsTab===key?'#0b2a6f':'#d5deea'),borderRadius:'9px',background:activeLmsTab===key?'#0b2a6f':'#ffffff',color:activeLmsTab===key?'#ffffff':'#24334d',fontFamily:'inherit',fontSize:'14px',fontWeight:800,letterSpacing:'.01em',lineHeight:1.2,cursor:'pointer',boxShadow:activeLmsTab===key?'0 2px 5px rgba(11,42,111,.16)':'none'}}>{label}</button>)}
     </nav>
     {activeLmsTab === 'learning' && (availableCourses.length === 0 ? <p className="lms-muted">{isAdmin ? 'No published courses are available to manage.' : 'Your lessons will appear here after the academy activates your enrolment.'}</p> : <>
