@@ -133,3 +133,46 @@ export async function updateRow(table: string, session: LmsSession, id: string, 
     throw new Error(data.message || data.details || 'Could not update this record.')
   }
 }
+
+
+const storageBucket = 'lms-course-files'
+
+export async function uploadLmsFile(session: LmsSession, file: File, courseId: string, moduleId: string) {
+  if (!projectUrl || !publishableKey) throw new Error('Supabase is not configured.')
+  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '-')
+  const path = courseId + '/' + moduleId + '/' + crypto.randomUUID() + '-' + safeName
+  const response = await fetch(projectUrl + '/storage/v1/object/' + storageBucket + '/' + path, {
+    method: 'POST',
+    headers: { apikey: publishableKey, Authorization: 'Bearer ' + session.access_token, 'Content-Type': file.type || 'application/octet-stream', 'x-upsert': 'false' },
+    body: file,
+  })
+  if (!response.ok) {
+    const data = await response.json().catch(() => ({}))
+    throw new Error(data.message || data.error || 'File upload failed.')
+  }
+  return 'storage://' + path
+}
+
+export async function signedLmsFileUrl(session: LmsSession, storedPath: string) {
+  if (!projectUrl || !publishableKey) throw new Error('Supabase is not configured.')
+  const path = storedPath.replace(/^storage:\/\//, '')
+  const response = await fetch(projectUrl + '/storage/v1/object/sign/' + storageBucket + '/' + path, {
+    method: 'POST',
+    headers: { apikey: publishableKey, Authorization: 'Bearer ' + session.access_token, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ expiresIn: 3600 }),
+  })
+  const data = await response.json()
+  if (!response.ok) throw new Error(data.message || data.error || 'Could not open the course file.')
+  return projectUrl + '/storage/v1' + data.signedURL
+}
+
+export async function deleteLmsFile(session: LmsSession, storedPath: string) {
+  if (!projectUrl || !publishableKey || !storedPath.startsWith('storage://')) return
+  const path = storedPath.replace(/^storage:\/\//, '')
+  const response = await fetch(projectUrl + '/storage/v1/object/' + storageBucket, {
+    method: 'DELETE',
+    headers: { apikey: publishableKey, Authorization: 'Bearer ' + session.access_token, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ prefixes: [path] }),
+  })
+  if (!response.ok) throw new Error('Could not remove the stored course file.')
+}
