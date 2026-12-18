@@ -2,6 +2,8 @@ import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
 import '../styles.css'
 import '../styles.lms.css'
 
+const siteUrl = 'https://academy.adekstudioacademy.workers.dev/'
+
 export const Route = createRootRoute({
   head: () => ({
     meta: [
@@ -13,11 +15,12 @@ export const Route = createRootRoute({
       { property: 'og:title', content: 'ADEK Studio Academy — Build Skills That Create Income' },
       { property: 'og:description', content: 'Practical digital skills training, real projects and guidance for your next step.' },
       { property: 'og:type', content: 'website' },
-      { property: 'og:url', content: 'https://adekstudioacademysite.netlify.app/' },
+      { property: 'og:url', content: siteUrl },
       { property: 'og:image', content: 'https://adekstudioacademysite.netlify.app/Smiling%20Student%20with%20Tech%20Icons.png' },
       { name: 'twitter:card', content: 'summary_large_image' },
     ],
     links: [
+      { rel: 'canonical', href: siteUrl },
       { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
       { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
       { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossOrigin: 'anonymous' },
@@ -36,7 +39,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
     slogan: 'Build skills that create income.',
     telephone: '08105935721',
     address: { '@type': 'PostalAddress', streetAddress: 'Tokunbo Ali, Toyin Street', addressLocality: 'Ikeja', addressRegion: 'Lagos State', addressCountry: 'NG' },
-    url: 'https://adekstudioacademysite.netlify.app/',
+    url: siteUrl,
   }
   return <html lang="en"><head><HeadContent /></head><body>
     {measurementId && <><script async src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`} /><script dangerouslySetInnerHTML={{ __html: `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} window.gtag = gtag; gtag('js', new Date()); gtag('config', '${measurementId}', { send_page_view: false });` }} /></>}
