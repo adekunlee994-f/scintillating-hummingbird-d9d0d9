@@ -61,6 +61,7 @@ export function LmsLearningHub({ session, isAdmin, enrollments, courses }: { ses
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
+  const [activeLmsTab, setActiveLmsTab] = useState<'learning' | 'quizzes' | 'assignments' | 'grades' | 'certificates'>('learning')
 
   const activeCourseIds = useMemo(() => new Set(enrollments.filter((item) => item.status === 'active').map((item) => item.course_id)), [enrollments])
   const availableCourses = isAdmin ? courses : courses.filter((course) => activeCourseIds.has(course.id))
@@ -243,7 +244,16 @@ export function LmsLearningHub({ session, isAdmin, enrollments, courses }: { ses
     <div className="lms-section-heading"><div><span className="lms-eyebrow">{isAdmin ? 'Course delivery' : 'Your classroom'}</span><h3>{isAdmin ? 'Manage course content' : 'My learning space'}</h3></div><BookOpen className="lms-learning-heading-icon"/></div>
     {error && <div className="lms-alert lms-alert-error" role="alert">{error}</div>}
     {notice && <div className="lms-alert lms-alert-success" role="status">{notice}</div>}
-    {availableCourses.length === 0 ? <p className="lms-muted">{isAdmin ? 'No published courses are available to manage.' : 'Your lessons will appear here after the academy activates your enrolment.'}</p> : <>
+    <nav className="lms-section-tabs" aria-label="LMS sections">
+      {([
+        ['learning', 'Learning'],
+        ['quizzes', 'Quizzes'],
+        ['assignments', 'Assignments'],
+        ['grades', 'Gradebook'],
+        ['certificates', 'Certificates'],
+      ] as const).map(([key, label]) => <button key={key} type="button" className={activeLmsTab === key ? 'lms-section-tab active' : 'lms-section-tab'} aria-current={activeLmsTab === key ? 'page' : undefined} onClick={() => setActiveLmsTab(key)}>{label}</button>)}
+    </nav>
+    {activeLmsTab === 'learning' && (availableCourses.length === 0 ? <p className="lms-muted">{isAdmin ? 'No published courses are available to manage.' : 'Your lessons will appear here after the academy activates your enrolment.'}</p> : <>
       {!isAdmin && <section className="lms-student-overview" aria-label="Learning overview">
         <div className="lms-student-overview-heading">
           <div><span className="lms-eyebrow">Your learning at a glance</span><h4>Learning overview</h4></div>
@@ -314,10 +324,10 @@ export function LmsLearningHub({ session, isAdmin, enrollments, courses }: { ses
         </div>
       </div>
       {isAdmin && <section className="lms-progress-monitor"><div className="lms-learning-list-heading"><strong><Users size={16}/> Learner progress · {courseTitle}</strong><span>{activeCourseEnrollments.length} active learners</span></div>{progressByStudent.length ? progressByStudent.map((item) => <div className="lms-student-progress" key={item.id}><div><strong>{item.name}</strong><small>{item.done} / {item.total} lessons completed</small></div><b>{item.percent}%</b><div className="lms-progress-track"><span style={{ width: item.percent + '%' }}/></div></div>) : <p className="lms-muted">No active learners are enrolled in this course yet.</p>}</section>}
-    </>}
-    {selectedCourse && <LmsQuizCenter session={session} isAdmin={isAdmin} modules={modules} selectedCourse={selectedCourse}/>}
-    {selectedCourse && <LmsAssignmentCenter session={session} isAdmin={isAdmin} modules={modules} selectedCourse={selectedCourse}/>}
-    <LmsGradebook session={session} isAdmin={isAdmin} courses={availableCourses} modules={modules}/>
-    <LmsCertificates session={session} isAdmin={isAdmin} courses={availableCourses} modules={modules} enrollments={enrollments}/>
+    </>)}
+    {activeLmsTab === 'quizzes' && selectedCourse && <LmsQuizCenter session={session} isAdmin={isAdmin} modules={modules} selectedCourse={selectedCourse}/>}
+    {activeLmsTab === 'assignments' && selectedCourse && <LmsAssignmentCenter session={session} isAdmin={isAdmin} modules={modules} selectedCourse={selectedCourse}/>}
+    {activeLmsTab === 'grades' && <LmsGradebook session={session} isAdmin={isAdmin} courses={availableCourses} modules={modules}/>}
+    {activeLmsTab === 'certificates' && <LmsCertificates session={session} isAdmin={isAdmin} courses={availableCourses} modules={modules} enrollments={enrollments}/>}
   </section>
 }
