@@ -165,6 +165,7 @@ function LmsPage() {
   const courseById = useMemo(() => new Map(courses.map((course) => [course.id, course])), [courses])
   const activeCount = enrollments.filter((item) => item.status === 'active').length
   const enquiryCourses = [...new Set(enquiries.map((item) => item.course).filter(Boolean))].sort()
+  const enquiryCounts = { total: enquiries.length, new: enquiries.filter((item) => item.status === 'new').length, contacted: enquiries.filter((item) => item.status === 'contacted').length, registered: enquiries.filter((item) => item.status === 'registered').length, rejected: enquiries.filter((item) => item.status === 'rejected').length }
   const filteredEnquiries = enquiries.filter((item) => {
     const term = enquirySearch.trim().toLowerCase()
     const matchesSearch = !term || [item.full_name, item.phone, item.email, item.course].some((value) => value?.toLowerCase().includes(term))
@@ -193,6 +194,13 @@ function LmsPage() {
         <div className="lms-stat-grid"><div className="lms-stat"><BookOpen/><strong>{enrollments.length}</strong><span>{isAdmin ? 'Enrolment records' : isTutor ? 'Assigned course enrolments' : 'My enrolments'}</span></div><div className="lms-stat"><CheckCircle2/><strong>{activeCount}</strong><span>Active enrolments</span></div><div className="lms-stat"><Users/><strong>{courses.length}</strong><span>Published courses</span></div></div>
         {isAdmin && <section className="lms-panel">
           <div className="lms-section-heading"><div><span className="lms-eyebrow">Admissions</span><h3>Registration enquiries</h3></div><button className="lms-primary-button" type="button" onClick={exportEnquiries} disabled={filteredEnquiries.length === 0}>Export CSV</button></div>
+          <div className="lms-stat-grid" aria-label="Admissions overview">
+            <div className="lms-stat"><Users/><strong>{enquiryCounts.total}</strong><span>Total enquiries</span></div>
+            <div className="lms-stat"><BookOpen/><strong>{enquiryCounts.new}</strong><span>New enquiries</span></div>
+            <div className="lms-stat"><CheckCircle2/><strong>{enquiryCounts.contacted}</strong><span>Contacted</span></div>
+            <div className="lms-stat"><GraduationCap/><strong>{enquiryCounts.registered}</strong><span>Registered</span></div>
+          </div>
+          <p className="lms-muted">Rejected enquiries: {enquiryCounts.rejected}</p>
           <div className="lms-gradebook-filters">
             <label>Search applicants<input value={enquirySearch} onChange={(e) => setEnquirySearch(e.target.value)} placeholder="Name, phone, email or course"/></label>
             <label>Filter by status<select value={enquiryStatus} onChange={(e) => setEnquiryStatus(e.target.value)}><option value="all">All statuses</option><option value="new">New</option><option value="contacted">Contacted</option><option value="registered">Registered</option><option value="rejected">Rejected</option></select></label>
