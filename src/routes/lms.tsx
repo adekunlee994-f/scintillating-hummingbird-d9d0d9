@@ -4,7 +4,7 @@ import type { FormEvent } from 'react'
 import { ArrowLeft, BookOpen, CheckCircle2, GraduationCap, LogOut, ShieldCheck, UserRound, Users } from 'lucide-react'
 import { courses as academyCourses } from '@/data/academy'
 import { LmsLearningHub } from '@/components/LmsLearningHub'
-import { currentUser, getValidSession, insertRow, isLmsConfigured, queryTable, readSession, requestPasswordReset, signIn, signOut, signUp, updateRow } from '@/lib/lms'
+import { currentUser, getValidSession, insertRow, isLmsConfigured, queryTable, readSession, requestPasswordReset, updatePasswordFromRecovery, signIn, signOut, signUp, updateRow } from '@/lib/lms'
 
 export const Route = createFileRoute('/lms')({
   head: () => ({ meta: [{ title: 'Student Portal | ADEK Studio Academy' }, { name: 'description', content: 'Access your ADEK Studio Academy courses, enrolments and learning progress.' }] }),
@@ -30,6 +30,7 @@ function LmsPage() {
   const [phone, setPhone] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [recoveryToken, setRecoveryToken] = useState('')
   const [learningFormat, setLearningFormat] = useState('online')
   const [profile, setProfile] = useState<Profile | null>(null)
   const [courses, setCourses] = useState<Course[]>([])
@@ -72,6 +73,18 @@ function LmsPage() {
   }
 
   useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const hash = new URLSearchParams(window.location.hash.replace(/^#/, ''))
+      const token = hash.get('access_token')
+      if (hash.get('type') === 'recovery' && token) {
+        setRecoveryToken(token)
+        setMode('reset')
+        window.history.replaceState({}, document.title, window.location.pathname + window.location.search)
+      }
+    }
+  }, [])
+
+  useEffect(() => {
     let mounted = true
     getValidSession().then(async (active) => {
       if (!mounted) return
@@ -106,9 +119,17 @@ function LmsPage() {
     event.preventDefault()
     setBusy(true); setError(''); setNotice('')
     try {
-      await requestPasswordReset(email.trim())
-      setNotice('If an account exists for this email, a password reset link has been sent. Check your inbox and spam folder.')
-      setMode('login')
+      if (recoveryToken) {
+        if (password.length < 8) throw new Error('Choose a password with at least 8 characters.')
+        await updatePasswordFromRecovery(recoveryToken, password)
+        setRecoveryToken(''); setPassword(''); setMode('login')
+        setNotice('Your password has been updated. Sign in with your new password.')
+      } else {
+        await requestPasswordReset(email.trim())
+        setPassword('')
+        setNotice('If an account exists for this email, a password reset link has been sent. Check your inbox and spam folder.')
+        setMode('login')
+      }
     } catch (e) { setError(e instanceof Error ? e.message : 'Could not send the password reset email.') }
     finally { setBusy(false) }
   }
@@ -200,7 +221,7 @@ function LmsPage() {
       {loading ? <div className="lms-panel lms-loading">Loading your learning portal…</div> : !session ? <div className="lms-auth-layout">
         <div className="lms-auth-intro"><GraduationCap size={34}/><h2>Your next skill starts here.</h2><p>Create your student account to request a course, or sign in to continue learning.</p><ul><li><CheckCircle2 size={17}/> Online and onsite course options</li><li><CheckCircle2 size={17}/> Enrolment and payment status</li><li><CheckCircle2 size={17}/> Course lessons and progress</li></ul></div>
         <div className="lms-panel lms-auth-panel">{mode !== 'reset' && <div className="lms-tabs"><button className={mode === 'login' ? 'active' : ''} onClick={() => {setMode('login');setError('');setNotice('')}}>Sign in</button><button className={mode === 'signup' ? 'active' : ''} onClick={() => {setMode('signup');setError('');setNotice('')}}>Create account</button></div>}
-          {mode === 'reset' ? <><div className="lms-section-heading"><div><span className="lms-eyebrow">Account recovery</span><h3>Reset your password</h3></div></div><p className="lms-muted">Enter the email address linked to your student account. We’ll send you a secure password reset link.</p><form onSubmit={submitPasswordReset} className="lms-form"><label>Email address<input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" placeholder="you@example.com"/></label><button className="lms-primary-button" disabled={busy || !isLmsConfigured}>{busy ? 'Sending reset link…' : 'Send reset link'}</button><button type="button" className="lms-auth-text-button" onClick={() => {setMode('login');setError('');setNotice('')}}>Back to sign in</button></form></> : <form onSubmit={submitAuth} className="lms-form">
+          {mode === 'reset' ? <><div className="lms-section-heading"><div><span className="lms-eyebrow">Account recovery</span><h3>Reset your password</h3></div></div><p className="lms-muted">Enter the email address linked to your student account. We’ll send you a secure password reset link.</p><form onSubmit={submitPasswordReset} className="lms-form">{recoveryToken ? <label>New password<input type="password" required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" placeholder="At least 8 characters"/></label> : <label>Email address<input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" placeholder="you@example.com"/></label>}<button className="lms-primary-button" disabled={busy || !isLmsConfigured}>{busy ? (recoveryToken ? 'Updating password…' : 'Sending reset link…') : (recoveryToken ? 'Update password' : 'Send reset link')}</button><button type="button" className="lms-auth-text-button" onClick={() => {setMode('login');setRecoveryToken('');setPassword('');setError('');setNotice('')}}>Back to sign in</button></form></> : <form onSubmit={submitAuth} className="lms-form">
             {mode === 'signup' && <><label>Full name<input required value={fullName} onChange={(e) => setFullName(e.target.value)} autoComplete="name" placeholder="Your full name"/></label><label>Phone number<input value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel" placeholder="Your phone number"/></label><label>Preferred learning format<select value={learningFormat} onChange={(e) => setLearningFormat(e.target.value)}><option value="online">Online</option><option value="onsite">Onsite</option></select></label></>}
             <label>Email address<input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" placeholder="you@example.com"/></label>
             <label>Password<input type="password" required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} placeholder="At least 8 characters"/></label>
