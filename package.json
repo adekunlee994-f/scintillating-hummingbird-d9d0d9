@@ -35,5 +35,6 @@
     "vite": "7.3.6",
     "@cloudflare/vite-plugin": "1.72.2",
     "wrangler": "4.173.1"
-  }
+  },
+  "packageManager": "pnpm@10.28.0"
 }
