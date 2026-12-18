@@ -116,3 +116,125 @@
 .lms-signature-rule{display:block;width:220px;border-top:1px solid #9a742d;margin:.15rem 0 .25rem}
 .lms-director-signature>strong{font-size:.68rem;letter-spacing:.08em;color:#172b52}
 .lms-director-signature>small{font-size:.62rem;color:#667085}
+
+
+/* Premium responsive LMS refinement */
+.lms-page{background:radial-gradient(ellipse at 12% 0%,rgba(23,105,224,.075),transparent 34%),#f4f7fc;color:#17243b;font-family:'DM Sans',sans-serif;font-size:15px;-webkit-font-smoothing:antialiased}
+.lms-header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid #e6ebf3;box-shadow:0 5px 24px rgba(16,35,68,.035)}
+.lms-brand-mark{background:linear-gradient(145deg,#123b83,#1769e0);box-shadow:0 7px 18px rgba(23,105,224,.2)}
+.lms-content{width:min(1160px,92vw);padding-top:clamp(2rem,5vw,3.8rem)}
+.lms-heading{max-width:760px;margin-bottom:clamp(1.7rem,4vw,2.8rem)}
+.lms-heading h1{font-size:clamp(2.15rem,6vw,4.4rem);line-height:1.04;letter-spacing:-.055em}
+.lms-heading p{max-width:58ch;margin-inline:auto;font-size:clamp(.88rem,1.5vw,1rem);line-height:1.8}
+.lms-eyebrow{font-size:.66rem;letter-spacing:.15em}
+.lms-panel{border-color:#e5eaf2;border-radius:20px;box-shadow:0 14px 40px rgba(20,42,78,.055);padding:clamp(1rem,2.8vw,1.8rem)}
+.lms-section-heading h3,.lms-welcome h2,.lms-heading h1,.lms-auth-intro h2{letter-spacing:-.04em}
+.lms-welcome h2{font-size:clamp(1.5rem,3.4vw,2.15rem)}
+.lms-stat{border-radius:16px;border-color:#e5eaf2;box-shadow:0 6px 18px rgba(18,42,78,.035);min-width:0}
+.lms-stat strong{letter-spacing:-.04em}
+.lms-primary-button{min-height:44px;border-radius:11px;background:linear-gradient(135deg,#0b2a6f,#1769e0);box-shadow:0 6px 14px rgba(11,42,111,.12);transition:transform .18s ease,box-shadow .18s ease}
+.lms-primary-button:hover{background:linear-gradient(135deg,#123b83,#287be9);transform:translateY(-1px);box-shadow:0 9px 20px rgba(11,42,111,.18)}
+.lms-form input,.lms-form select,.lms-enrol-form input,.lms-enrol-form select,.lms-course-picker select,.lms-content-form input,.lms-content-form textarea,.lms-content-form select{min-height:44px;border-radius:11px;font-size:16px}
+.lms-auth-intro{border-radius:22px;background:radial-gradient(circle at 90% 10%,rgba(255,255,255,.18),transparent 32%),linear-gradient(145deg,#081f50,#124a9d 70%,#1769e0);box-shadow:0 18px 42px rgba(9,38,95,.18)}
+.lms-learning-hub{min-width:0}
+.lms-learning-hub nav[aria-label="LMS sections"]{max-width:100%;overflow-x:auto;flex-wrap:nowrap!important;scrollbar-width:thin;scroll-snap-type:x proximity}
+.lms-learning-hub nav[aria-label="LMS sections"] button{flex:0 0 auto;white-space:nowrap;scroll-snap-align:start}
+.lms-course-card,.lms-module-list,.lms-lesson-viewer,.lms-quiz-attempts,.lms-progress-monitor{border-radius:15px}
+.lms-course-card{box-shadow:0 7px 20px rgba(18,42,78,.035)}
+.lms-video-frame{border-radius:14px;box-shadow:0 12px 28px rgba(10,20,40,.12)}
+.lms-gradebook-table-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.lms-gradebook-table{min-width:680px}
+.lms-content-form,.lms-student-overview{border-radius:15px}
+.lms-footer{padding-bottom:1.2rem}
+.lms-page button,.lms-page input,.lms-page select,.lms-page textarea{font-family:'DM Sans',sans-serif}
+.lms-page :focus-visible{outline:3px solid rgba(23,105,224,.3);outline-offset:2px}
+@media(max-width:800px){
+ .lms-content{width:min(100% - 28px,720px)}
+ .lms-auth-layout{gap:1rem}
+ .lms-learning-layout,.lms-quiz-layout,.lms-assignment-layout{grid-template-columns:minmax(0,1fr)}
+ .lms-content-admin-grid{grid-template-columns:minmax(0,1fr)}
+ .lms-course-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .lms-enrol-form,.lms-manual-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .lms-enrol-form .lms-primary-button{grid-column:1/-1}
+}
+@media(max-width:600px){
+ .lms-header{height:62px;padding-inline:14px;gap:8px}
+ .lms-brand{gap:.55rem;min-width:0}
+ .lms-brand-mark{width:36px;height:36px;flex:0 0 36px;border-radius:11px}
+ .lms-brand strong{font-size:.75rem;white-space:nowrap}
+ .lms-brand small{font-size:.62rem}
+ .lms-back{font-size:.66rem;white-space:nowrap;gap:.25rem}
+ .lms-back svg{width:14px}
+ .lms-content{width:calc(100% - 24px);padding:1.55rem 0 .8rem}
+ .lms-heading{margin-bottom:1.25rem;padding-inline:4px}
+ .lms-heading h1{font-size:clamp(2.05rem,10vw,2.7rem);letter-spacing:-.06em}
+ .lms-heading p{font-size:.84rem;line-height:1.65}
+ .lms-eyebrow{font-size:.59rem;letter-spacing:.12em}
+ .lms-dashboard{gap:.75rem}
+ .lms-welcome{align-items:flex-start;gap:.55rem}
+ .lms-welcome h2{font-size:1.42rem;line-height:1.18;overflow-wrap:anywhere}
+ .lms-welcome p{font-size:.76rem;line-height:1.55}
+ .lms-logout{padding:.58rem .65rem;font-size:.68rem;white-space:nowrap}
+ .lms-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+ .lms-stat{padding:.8rem .7rem;grid-template-columns:auto minmax(0,1fr);column-gap:.55rem;border-radius:13px}
+ .lms-stat svg{width:17px;height:17px}
+ .lms-stat strong{font-size:1.18rem;line-height:1.15}
+ .lms-stat span{font-size:.62rem;line-height:1.35;overflow-wrap:anywhere}
+ .lms-panel{margin:.65rem 0;padding:.9rem;border-radius:16px}
+ .lms-section-heading{align-items:flex-start}
+ .lms-section-heading h3{font-size:1.08rem;line-height:1.25}
+ .lms-section-heading>svg{width:20px;flex:none}
+ .lms-enrol-form,.lms-manual-form{grid-template-columns:minmax(0,1fr);gap:.7rem}
+ .lms-enrol-form .lms-primary-button{grid-column:auto;width:100%}
+ .lms-enrol-row{grid-template-columns:34px minmax(0,1fr);gap:.55rem;padding:.85rem 0}
+ .lms-course-icon{width:34px;height:34px;border-radius:10px}
+ .lms-enrol-main strong{font-size:.78rem;line-height:1.35;overflow-wrap:anywhere}
+ .lms-enrol-main span,.lms-enrol-main small{font-size:.63rem;line-height:1.45}
+ .lms-statuses,.lms-admin-actions,.lms-training-countdown,.lms-training-admin-date{grid-column:2!important}
+ .lms-statuses{gap:.3rem}
+ .lms-status{font-size:.58rem}
+ .lms-admin-actions{flex-wrap:wrap}
+ .lms-admin-actions button{min-height:36px}
+ .lms-course-grid{grid-template-columns:minmax(0,1fr);gap:.65rem}
+ .lms-course-card{padding:.95rem}
+ .lms-course-card h4{font-size:.95rem}
+ .lms-course-card p{font-size:.74rem}
+ .lms-learning-hub nav[aria-label="LMS sections"]{margin:12px 0 16px!important;padding:7px!important;gap:6px!important;border-radius:13px!important}
+ .lms-learning-hub nav[aria-label="LMS sections"] button{min-height:39px!important;padding:9px 12px!important;font-size:12px!important;border-radius:9px!important}
+ .lms-learning-layout{gap:.7rem}
+ .lms-module-list,.lms-lesson-viewer{padding:.8rem;border-radius:12px}
+ .lms-lesson-viewer-heading h4{font-size:1.05rem;line-height:1.3}
+ .lms-lesson-notes{font-size:.78rem;line-height:1.7}
+ .lms-student-overview{padding:.85rem}
+ .lms-student-overview-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem}
+ .lms-student-overview-stats>div{padding:.55rem .4rem;min-width:0}
+ .lms-student-overview-stats strong{font-size:1rem}
+ .lms-student-overview-stats span{font-size:.55rem;line-height:1.3}
+ .lms-student-overview-heading h4{font-size:.95rem}
+ .lms-progress-card{padding:.8rem;gap:.4rem}
+ .lms-quiz-score-summary{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .lms-content-form{padding:.8rem}
+ .lms-content-form h4{font-size:.88rem}
+ .lms-gradebook-table-wrap{margin-inline:-.25rem}
+ .lms-footer{align-items:flex-start;flex-direction:column;gap:.5rem;padding:1.2rem 0;font-size:.63rem}
+ .lms-auth-layout{gap:.75rem}
+ .lms-auth-intro{padding:1.15rem;border-radius:17px}
+ .lms-auth-intro h2{font-size:1.45rem}
+ .lms-auth-intro p{font-size:.8rem}
+ .lms-auth-intro ul{gap:.6rem}
+ .lms-auth-intro li{font-size:.73rem}
+ .lms-auth-panel{padding:1rem}
+ .lms-tabs button{min-height:42px}
+ .lms-form label,.lms-enrol-form label{font-size:.72rem}
+ .lms-form input,.lms-form select,.lms-enrol-form input,.lms-enrol-form select,.lms-course-picker select,.lms-content-form input,.lms-content-form textarea,.lms-content-form select{font-size:16px}
+ .lms-alert{padding:.8rem .9rem;font-size:.78rem}
+}
+@media(max-width:360px){
+ .lms-header{padding-inline:10px}
+ .lms-brand strong{font-size:.68rem}
+ .lms-back{font-size:.6rem}
+ .lms-content{width:calc(100% - 18px)}
+ .lms-stat{padding:.65rem .5rem}
+ .lms-learning-hub nav[aria-label="LMS sections"] button{padding:8px 10px!important;font-size:11px!important}
+}
+@media(prefers-reduced-motion:reduce){.lms-primary-button{transition:none}}
