@@ -55,3 +55,28 @@
 .lms-assignment-grade p{margin:.45rem 0 0;white-space:pre-wrap;color:#475467}
 .lms-assignment-center .lms-content-form{margin-bottom:1rem}
 @media(max-width:760px){.lms-assignment-layout{grid-template-columns:1fr}}
+
+.lms-gradebook{margin-top:1.25rem}
+.lms-gradebook-filters{display:flex;flex-wrap:wrap;gap:.85rem;margin:1rem 0}
+.lms-gradebook-filters label{display:grid;gap:.35rem;min-width:220px;color:#344054;font-size:.72rem;font-weight:700}
+.lms-gradebook-filters select{min-height:42px;padding:.55rem .75rem;border:1px solid #d0d5dd;border-radius:9px;background:#fff;color:#172b52}
+.lms-gradebook-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem;margin:1rem 0}
+.lms-gradebook-summary>div{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:.5rem;row-gap:.2rem;padding:.85rem;border:1px solid #e4eaf2;border-radius:11px;background:#f8fbff}
+.lms-gradebook-summary svg{width:17px;height:17px;color:#2870d5;grid-row:span 2}
+.lms-gradebook-summary strong{font:850 1.15rem Manrope,sans-serif;color:#172b52}
+.lms-gradebook-summary span{grid-column:1/-1;color:#667085;font-size:.63rem}
+.lms-gradebook-group{margin-top:1.3rem}
+.lms-gradebook-group h4{display:flex;justify-content:space-between;align-items:center;color:#172b52;font:800 .95rem Manrope,sans-serif;margin:.5rem 0}
+.lms-gradebook-group h4 span{color:#667085;font:600 .7rem 'DM Sans',sans-serif}
+.lms-gradebook-table-wrap{overflow-x:auto;border:1px solid #e4eaf2;border-radius:10px}
+.lms-gradebook-table{width:100%;border-collapse:collapse;min-width:680px;font-size:.7rem}
+.lms-gradebook-table th,.lms-gradebook-table td{padding:.7rem .75rem;text-align:left;border-bottom:1px solid #edf0f5;vertical-align:top}
+.lms-gradebook-table th{background:#f8fafc;color:#475467;font-weight:750;white-space:nowrap}
+.lms-gradebook-table td{color:#344054}
+.lms-gradebook-table tr:last-child td{border-bottom:0}
+.lms-grade-pass,.lms-grade-fail,.lms-grade-pending{display:inline-block;padding:.22rem .45rem;border-radius:99px;font-size:.63rem;font-weight:750;white-space:nowrap}
+.lms-grade-pass{background:#e8f7ee;color:#18794e}
+.lms-grade-fail{background:#fff1e8;color:#b54708}
+.lms-grade-pending{background:#f2f4f7;color:#667085}
+.lms-grade-feedback{white-space:pre-wrap;min-width:150px}
+@media(max-width:680px){.lms-gradebook-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.lms-gradebook-filters label{min-width:100%}}
