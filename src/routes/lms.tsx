@@ -45,6 +45,8 @@ function LmsPage() {
   const [enquirySearch, setEnquirySearch] = useState('')
   const [enquiryStatus, setEnquiryStatus] = useState('all')
   const [enquiryCourse, setEnquiryCourse] = useState('all')
+  const [enquiryDateFrom, setEnquiryDateFrom] = useState('')
+  const [enquiryDateTo, setEnquiryDateTo] = useState('')
 
   async function loadPortal(activeSession: Session) {
     const user = await currentUser(activeSession)
@@ -165,8 +167,12 @@ function LmsPage() {
   const courseById = useMemo(() => new Map(courses.map((course) => [course.id, course])), [courses])
   const activeCount = enrollments.filter((item) => item.status === 'active').length
   const enquiryCourses = [...new Set(enquiries.map((item) => item.course).filter(Boolean))].sort()
-  const enquiryCounts = { total: enquiries.length, new: enquiries.filter((item) => item.status === 'new').length, contacted: enquiries.filter((item) => item.status === 'contacted').length, registered: enquiries.filter((item) => item.status === 'registered').length, rejected: enquiries.filter((item) => item.status === 'rejected').length }
-  const filteredEnquiries = enquiries.filter((item) => {
+  const dateFilteredEnquiries = enquiries.filter((item) => {
+    const submittedDate = item.created_at.slice(0, 10)
+    return (!enquiryDateFrom || submittedDate >= enquiryDateFrom) && (!enquiryDateTo || submittedDate <= enquiryDateTo)
+  })
+  const enquiryCounts = { total: dateFilteredEnquiries.length, new: dateFilteredEnquiries.filter((item) => item.status === 'new').length, contacted: dateFilteredEnquiries.filter((item) => item.status === 'contacted').length, registered: dateFilteredEnquiries.filter((item) => item.status === 'registered').length, rejected: dateFilteredEnquiries.filter((item) => item.status === 'rejected').length }
+  const filteredEnquiries = dateFilteredEnquiries.filter((item) => {
     const term = enquirySearch.trim().toLowerCase()
     const matchesSearch = !term || [item.full_name, item.phone, item.email, item.course].some((value) => value?.toLowerCase().includes(term))
     return matchesSearch && (enquiryStatus === 'all' || item.status === enquiryStatus) && (enquiryCourse === 'all' || item.course === enquiryCourse)
@@ -202,11 +208,13 @@ function LmsPage() {
           </div>
           <p className="lms-muted">Rejected enquiries: {enquiryCounts.rejected}</p>
           <div className="lms-gradebook-filters">
+            <label>From date<input type="date" value={enquiryDateFrom} max={enquiryDateTo || undefined} onChange={(e) => setEnquiryDateFrom(e.target.value)}/></label>
+            <label>To date<input type="date" value={enquiryDateTo} min={enquiryDateFrom || undefined} onChange={(e) => setEnquiryDateTo(e.target.value)}/></label>
             <label>Search applicants<input value={enquirySearch} onChange={(e) => setEnquirySearch(e.target.value)} placeholder="Name, phone, email or course"/></label>
             <label>Filter by status<select value={enquiryStatus} onChange={(e) => setEnquiryStatus(e.target.value)}><option value="all">All statuses</option><option value="new">New</option><option value="contacted">Contacted</option><option value="registered">Registered</option><option value="rejected">Rejected</option></select></label>
             <label>Filter by course<select value={enquiryCourse} onChange={(e) => setEnquiryCourse(e.target.value)}><option value="all">All courses</option>{enquiryCourses.map((course) => <option key={course} value={course}>{course}</option>)}</select></label>
           </div>
-          <p className="lms-muted">Showing {filteredEnquiries.length} of {enquiries.length} enquiries.</p>
+          <p className="lms-muted">Showing {filteredEnquiries.length} of {dateFilteredEnquiries.length} enquiries in the selected date range ({enquiries.length} total overall).</p>
           {filteredEnquiries.length === 0 ? <p className="lms-muted">No registration enquiries match these filters.</p> : <div className="lms-gradebook-table-wrap"><table className="lms-gradebook-table"><thead><tr><th>Applicant</th><th>Course & format</th><th>Experience / goals</th><th>Submitted</th><th>Status</th></tr></thead><tbody>{filteredEnquiries.map((item) => <tr key={item.id}><td><strong>{item.full_name}</strong><br/><a href={'tel:' + item.phone}>{item.phone}</a><br/><a href={'mailto:' + item.email}>{item.email}</a></td><td>{item.course}<br/><small>{item.learning_format}</small></td><td>{item.experience_level}<br/><small>{item.goals || 'No additional goals provided'}</small></td><td>{new Date(item.created_at).toLocaleDateString()}</td><td><select aria-label={'Status for ' + item.full_name} value={item.status} disabled={busy} onChange={(e) => updateEnquiryStatus(item.id, e.target.value as Enquiry['status'])}><option value="new">New</option><option value="contacted">Contacted</option><option value="registered">Registered</option><option value="rejected">Rejected</option></select></td></tr>)}</tbody></table></div>}
         </section>}
         {!isAdmin && !isTutor && <section className="lms-panel"><div className="lms-section-heading"><div><span className="lms-eyebrow">Find your next course</span><h3>Request enrolment</h3></div></div><form className="lms-enrol-form" onSubmit={requestEnrollment}><label>Choose a course<select required value={selectedCourse} onChange={(e) => setSelectedCourse(e.target.value)}><option value="">Select a course</option>{courses.map((course) => <option key={course.id} value={course.id}>{course.title}</option>)}</select></label><label>Learning format<select value={selectedFormat} onChange={(e) => setSelectedFormat(e.target.value)}><option value="online">Online</option><option value="onsite">Onsite</option></select></label><button className="lms-primary-button" disabled={busy || !selectedCourse}>Send enrolment request</button></form>{courses.length === 0 && <p className="lms-muted">No courses have been published in the LMS yet. The academy administrator will add them shortly.</p>}</section>}
