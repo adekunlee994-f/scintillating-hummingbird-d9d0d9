@@ -62,6 +62,23 @@ export function LmsLearningHub({ session, isAdmin, enrollments, courses }: { ses
   const activeCourseIds = useMemo(() => new Set(enrollments.filter((item) => item.status === 'active').map((item) => item.course_id)), [enrollments])
   const availableCourses = isAdmin ? courses : courses.filter((course) => activeCourseIds.has(course.id))
   const selectedCourseModules = modules.filter((item) => item.course_id === selectedCourse)
+  const studentCourseStats = availableCourses.map((course) => {
+    const courseModuleIds = new Set(modules.filter((item) => item.course_id === course.id).map((item) => item.id))
+    const publishedLessons = lessons.filter((lesson) => courseModuleIds.has(lesson.module_id) && lesson.is_published)
+    const completed = publishedLessons.filter((lesson) => completedIds.has(lesson.id)).length
+    return {
+      id: course.id,
+      title: course.title,
+      completed,
+      total: publishedLessons.length,
+      percent: publishedLessons.length ? Math.round(completed / publishedLessons.length * 100) : 0,
+    }
+  })
+  const dashboardLessonTotal = studentCourseStats.reduce((sum, item) => sum + item.total, 0)
+  const dashboardCompletedTotal = studentCourseStats.reduce((sum, item) => sum + item.completed, 0)
+  const dashboardAverage = studentCourseStats.length
+    ? Math.round(studentCourseStats.reduce((sum, item) => sum + item.percent, 0) / studentCourseStats.length)
+    : 0
   const currentLesson = lessons.find((item) => item.id === selectedLesson) || null
   const completedIds = useMemo(() => new Set(progress.filter((item) => item.student_id === session.user.id).map((item) => item.lesson_id)), [progress, session.user.id])
   const selectedPublishedLessons = lessons.filter((lesson) => selectedCourseModules.some((module) => module.id === lesson.module_id) && lesson.is_published)
@@ -224,6 +241,24 @@ export function LmsLearningHub({ session, isAdmin, enrollments, courses }: { ses
     {error && <div className="lms-alert lms-alert-error" role="alert">{error}</div>}
     {notice && <div className="lms-alert lms-alert-success" role="status">{notice}</div>}
     {availableCourses.length === 0 ? <p className="lms-muted">{isAdmin ? 'No published courses are available to manage.' : 'Your lessons will appear here after the academy activates your enrolment.'}</p> : <>
+      {!isAdmin && <section className="lms-student-overview" aria-label="Learning overview">
+        <div className="lms-student-overview-heading">
+          <div><span className="lms-eyebrow">Your learning at a glance</span><h4>Learning overview</h4></div>
+          <span className="lms-student-overview-average">{dashboardAverage}% <small>average progress</small></span>
+        </div>
+        <div className="lms-student-overview-stats">
+          <div><strong>{studentCourseStats.length}</strong><span>Active courses</span></div>
+          <div><strong>{dashboardCompletedTotal}</strong><span>Lessons completed</span></div>
+          <div><strong>{dashboardLessonTotal}</strong><span>Published lessons</span></div>
+        </div>
+        <div className="lms-student-course-progress">
+          {studentCourseStats.map((item) => <article key={item.id}>
+            <div><strong>{item.title}</strong><span>{item.completed} of {item.total} lessons · {item.percent}%</span></div>
+            <div className="lms-progress-track"><span style={{ width: item.percent + '%' }}/></div>
+            {item.total === 0 && <small>Lessons will appear here when your instructor publishes them.</small>}
+          </article>)}
+        </div>
+      </section>}
       <label className="lms-course-picker">{isAdmin ? 'Choose a course to manage' : 'Choose an active course'}
         <select value={selectedCourse} onChange={(e) => { setSelectedCourse(e.target.value); setSelectedLesson(''); setLessonModule('') }}>
           {availableCourses.map((course) => <option key={course.id} value={course.id}>{course.title}</option>)}
