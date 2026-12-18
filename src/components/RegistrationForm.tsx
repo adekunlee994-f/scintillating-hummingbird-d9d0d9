@@ -85,7 +85,6 @@ export function RegistrationForm() {
           event_callback: continueToWhatsApp,
           event_timeout: 1500,
         })
-        window.setTimeout(continueToWhatsApp, 1600)
       } else continueToWhatsApp()
     } catch {
       setState('error')
