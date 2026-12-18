@@ -176,3 +176,16 @@ export async function deleteLmsFile(session: LmsSession, storedPath: string) {
   })
   if (!response.ok) throw new Error('Could not remove the stored course file.')
 }
+
+
+export async function deleteRow(table: string, session: LmsSession, id: string) {
+  if (!projectUrl) throw new Error('Supabase URL is missing.')
+  const response = await fetch(projectUrl + '/rest/v1/' + table + '?id=eq.' + encodeURIComponent(id), {
+    method: 'DELETE',
+    headers: headers(session.access_token, { Prefer: 'return=minimal' }),
+  })
+  if (!response.ok) {
+    const data = await response.json()
+    throw new Error(data.message || data.details || 'Could not delete this record.')
+  }
+}
