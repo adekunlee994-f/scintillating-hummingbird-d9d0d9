@@ -286,3 +286,8 @@ html,body,#root{width:100%;min-width:320px;max-width:100%;margin:0}
  .lms-section-heading{flex-wrap:wrap}
  .lms-section-heading>.lms-primary-button{width:auto;max-width:100%}
 }
+
+
+.lms-auth-text-button{display:inline-flex;align-self:center;justify-content:center;min-height:40px;padding:.45rem .7rem;border:0;background:transparent;color:#1769e0;font:700 .8rem 'Inter',sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.lms-auth-text-button:hover{color:#0b2a6f}
+.lms-auth-text-button:focus-visible{outline:3px solid rgba(23,105,224,.3);outline-offset:3px;border-radius:7px}
