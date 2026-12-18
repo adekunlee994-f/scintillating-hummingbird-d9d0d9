@@ -80,3 +80,23 @@
 .lms-grade-pending{background:#f2f4f7;color:#667085}
 .lms-grade-feedback{white-space:pre-wrap;min-width:150px}
 @media(max-width:680px){.lms-gradebook-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.lms-gradebook-filters label{min-width:100%}}
+
+
+.lms-certificates{margin-top:1.25rem}
+.lms-certificate-eligibility{display:grid;gap:.7rem}
+.lms-certificate-eligibility article{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.9rem;border:1px solid #e4eaf2;border-radius:10px}
+.lms-certificate-eligibility article>div{display:grid;gap:.3rem}
+.lms-certificate-eligibility strong{font-size:.76rem;color:#172b52}
+.lms-certificate-eligibility small{font-size:.65rem;color:#667085}
+.lms-certificate-eligibility .lms-primary-button{white-space:nowrap}
+.lms-certificate-card{display:grid;justify-items:start;gap:1rem;margin:1rem 0}
+.lms-certificate-print{width:100%;max-width:760px;min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;padding:2.5rem;text-align:center;border:8px double #b58a36;background:#fffdf7;color:#172b52}
+.lms-certificate-print>span{font-size:.75rem;letter-spacing:.2em;font-weight:900;color:#9a742d}
+.lms-certificate-print svg{color:#b58a36}
+.lms-certificate-print h2{font:800 2rem Georgia,serif;margin:.3rem 0;color:#172b52}
+.lms-certificate-print h3{font:700 1.35rem Georgia,serif;margin:.15rem 0;color:#9a742d}
+.lms-certificate-print p{margin:.1rem 0;color:#475467;font-size:.82rem}
+.lms-certificate-print small{margin-top:1rem;color:#667085;font-size:.65rem}
+.lms-certificate-print>strong{margin-top:1.2rem;padding-top:.6rem;border-top:1px solid #b58a36;font-size:.62rem;letter-spacing:.12em}
+@media(max-width:600px){.lms-certificate-eligibility article{align-items:flex-start;flex-direction:column}.lms-certificate-print{min-height:340px;padding:1.2rem}.lms-certificate-print h2{font-size:1.5rem}.lms-certificate-print h3{font-size:1.1rem}}
+@media print{body *{visibility:hidden!important}.lms-certificate-print,.lms-certificate-print *{visibility:visible!important}.lms-certificate-print{position:absolute;left:0;top:0;width:100%;max-width:none;min-height:95vh;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}.lms-certificate-card>button{display:none!important}}
