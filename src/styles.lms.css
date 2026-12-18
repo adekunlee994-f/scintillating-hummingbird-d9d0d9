@@ -100,3 +100,12 @@
 .lms-certificate-print>strong{margin-top:1.2rem;padding-top:.6rem;border-top:1px solid #b58a36;font-size:.62rem;letter-spacing:.12em}
 @media(max-width:600px){.lms-certificate-eligibility article{align-items:flex-start;flex-direction:column}.lms-certificate-print{min-height:340px;padding:1.2rem}.lms-certificate-print h2{font-size:1.5rem}.lms-certificate-print h3{font-size:1.1rem}}
 @media print{body *{visibility:hidden!important}.lms-certificate-print,.lms-certificate-print *{visibility:visible!important}.lms-certificate-card{page-break-after:always;break-after:page}.lms-certificate-print{position:relative;left:auto;top:auto;width:100%;max-width:none;min-height:95vh;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}.lms-certificate-card>button{display:none!important}}
+
+
+/* Compact LMS section navigation */
+.lms-section-tabs{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0 1.2rem;padding:.45rem;border:1px solid #e5eaf1;border-radius:12px;background:#f8fafc}
+.lms-section-tab{appearance:none;border:1px solid transparent;border-radius:8px;padding:.65rem .95rem;background:transparent;color:#475467;font:600 .78rem inherit;cursor:pointer;transition:background .18s ease,color .18s ease,border-color .18s ease}
+.lms-section-tab:hover{background:#eef2f7;color:#172b52}
+.lms-section-tab.active{background:#172b52;color:#fff;border-color:#172b52;box-shadow:0 1px 2px rgba(16,24,40,.12)}
+.lms-section-tab:focus-visible{outline:3px solid rgba(59,130,246,.35);outline-offset:2px}
+@media(max-width:600px){.lms-section-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem}.lms-section-tab{padding:.7rem .45rem;text-align:center}}
