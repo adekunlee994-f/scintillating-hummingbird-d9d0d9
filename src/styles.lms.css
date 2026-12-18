@@ -104,7 +104,7 @@
 
 /* Compact LMS section navigation */
 .lms-section-tabs{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0 1.2rem;padding:.45rem;border:1px solid #e5eaf1;border-radius:12px;background:#f8fafc}
-.lms-section-tab{appearance:none;border:1px solid transparent;border-radius:8px;padding:.65rem .95rem;background:transparent;color:#475467;font:600 .78rem inherit;cursor:pointer;transition:background .18s ease,color .18s ease,border-color .18s ease}
+.lms-section-tab{appearance:none;border:1px solid transparent;border-radius:8px;padding:.65rem .95rem;background:transparent;color:#475467;font-family:inherit;font-size:.78rem;font-weight:600;cursor:pointer;transition:background .18s ease,color .18s ease,border-color .18s ease}
 .lms-section-tab:hover{background:#eef2f7;color:#172b52}
 .lms-section-tab.active{background:#172b52;color:#fff;border-color:#172b52;box-shadow:0 1px 2px rgba(16,24,40,.12)}
 .lms-section-tab:focus-visible{outline:3px solid rgba(59,130,246,.35);outline-offset:2px}
