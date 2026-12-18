@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Award, Download, ShieldCheck } from 'lucide-react'
 import { insertRow, queryTable } from '@/lib/lms'
 
@@ -35,7 +35,6 @@ export function LmsCertificates({session,isAdmin,courses,modules,enrollments}:{s
   setLessons(l);setProgress(p);setQuizzes(q);setAttempts(a);setAssignments(as);setSubmissions(s);setProfiles(pr);setCertificates(cert)
  }
  useEffect(()=>{let live=true;load().catch(e=>{if(live)setError(e instanceof Error?e.message:'Could not load certificates.')});return()=>{live=false}},[session.user.id,isAdmin,enrollments.map(e=>e.id+e.status).join('|')])
- const moduleMap=new Map(modules.map(m=>[m.id,m]))
  const activeEnrollments=enrollments.filter(e=>e.status==='active'&&(isAdmin||e.student_id===session.user.id))
  const rows=activeEnrollments.map(e=>{
   const courseModules=modules.filter(m=>m.course_id===e.course_id).map(m=>m.id)
