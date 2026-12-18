@@ -3,6 +3,7 @@ import type { FormEvent } from 'react'
 import { BookOpen, CheckCircle2, CirclePlay, FileText, Plus, Video, Pencil, Trash2, Upload, Users } from 'lucide-react'
 import { deleteLmsFile, deleteRow, insertRow, queryTable, signedLmsFileUrl, updateRow, uploadLmsFile } from '@/lib/lms'
 import { LmsQuizCenter } from '@/components/LmsQuizCenter'
+import { LmsAssignmentCenter } from '@/components/LmsAssignmentCenter'
 
 type Session = { access_token: string; refresh_token: string; expires_at?: number; user: { id: string; email?: string } }
 type Course = { id: string; slug: string; title: string; category: string }
@@ -313,5 +314,6 @@ export function LmsLearningHub({ session, isAdmin, enrollments, courses }: { ses
       {isAdmin && <section className="lms-progress-monitor"><div className="lms-learning-list-heading"><strong><Users size={16}/> Learner progress · {courseTitle}</strong><span>{activeCourseEnrollments.length} active learners</span></div>{progressByStudent.length ? progressByStudent.map((item) => <div className="lms-student-progress" key={item.id}><div><strong>{item.name}</strong><small>{item.done} / {item.total} lessons completed</small></div><b>{item.percent}%</b><div className="lms-progress-track"><span style={{ width: item.percent + '%' }}/></div></div>) : <p className="lms-muted">No active learners are enrolled in this course yet.</p>}</section>}
     </>}
     {selectedCourse && <LmsQuizCenter session={session} isAdmin={isAdmin} modules={modules} selectedCourse={selectedCourse}/>}
+    {selectedCourse && <LmsAssignmentCenter session={session} isAdmin={isAdmin} modules={modules} selectedCourse={selectedCourse}/>}
   </section>
 }
