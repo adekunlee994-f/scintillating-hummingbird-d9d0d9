@@ -25,6 +25,10 @@ export function LmsLiveClasses({ session, isAdmin, isTutor, enrollments, courses
   const manageableCourses = isAdmin || isTutor ? courses : []
   const activeEnrollments = useMemo(() => enrollments.filter((item) => item.status === 'active' && (!courseId || item.course_id === courseId)), [enrollments, courseId])
   const studentProfiles = profiles.filter((profile) => activeEnrollments.some((item) => item.student_id === profile.id))
+  const mySessions = sessions.filter((item) => (isAdmin || isTutor) ? true : item.student_id === session.user.id)
+  const completedSessions = mySessions.filter((item) => item.status === 'completed')
+  const upcomingSessions = mySessions.filter((item) => item.status === 'scheduled')
+  const completedMinutes = completedSessions.reduce((total, item) => total + item.duration_minutes, 0)
 
   async function loadSessions() {
     const rows = await queryTable<LiveSession[]>('lms_live_sessions', session, 'select=id,course_id,tutor_id,student_id,topic,meeting_url,scheduled_at,duration_minutes,status,created_at&order=scheduled_at.asc')
@@ -92,6 +96,12 @@ export function LmsLiveClasses({ session, isAdmin, isTutor, enrollments, courses
     <div className="lms-section-heading"><div><span className="lms-eyebrow">Live learning</span><h3>One-on-one classes</h3></div><Video/></div>
     {error && <div className="lms-alert lms-alert-error" role="alert">{error}</div>}
     {notice && <div className="lms-alert lms-alert-success" role="status">{notice}</div>}
+    <div className="lms-stat-grid" aria-label="Live training progress">
+      <div className="lms-stat"><Video/><strong>{completedSessions.length}</strong><span>Completed live classes</span></div>
+      <div className="lms-stat"><CalendarDays/><strong>{upcomingSessions.length}</strong><span>Upcoming live classes</span></div>
+      <div className="lms-stat"><Clock/><strong>{Math.floor(completedMinutes / 60)}h {completedMinutes % 60}m</strong><span>Live learning time completed</span></div>
+    </div>
+    <p className="lms-muted">Completed classes are saved in the student live-training record. Quizzes, assignments, tutor grading and the gradebook use the same course assessment system as recorded learning.</p>
     {(isAdmin || isTutor) && <form className="lms-content-form" onSubmit={scheduleSession} style={{marginBottom:'22px'}}>
       <h4><Plus size={16}/> Schedule a one-on-one class</h4>
       <p className="lms-muted">Create a Google Meet in your Google account, then paste its link below. The student will see the session in their dashboard.</p>
