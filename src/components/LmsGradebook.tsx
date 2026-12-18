@@ -9,7 +9,7 @@ type Quiz={id:string;module_id:string;title:string;pass_mark:number}
 type QuizAttempt={id:string;quiz_id:string;student_id:string;score:number;correct_count:number;total_questions:number;passed:boolean;submitted_at:string}
 type Assignment={id:string;module_id:string;title:string;max_score:number;due_at:string|null}
 type Submission={id:string;assignment_id:string;student_id:string;score:number|null;feedback:string;submitted_at:string;graded_at:string|null}
-type Profile={id:string;full_name:string;email?:string}
+type Profile={id:string;full_name:string}
 
 export function LmsGradebook({session,isAdmin,courses,modules}:{session:Session;isAdmin:boolean;courses:Course[];modules:Module[]}) {
  const [quizzes,setQuizzes]=useState<Quiz[]>([]),[quizAttempts,setQuizAttempts]=useState<QuizAttempt[]>([])
@@ -20,7 +20,7 @@ export function LmsGradebook({session,isAdmin,courses,modules}:{session:Session;
   queryTable<QuizAttempt[]>('quiz_attempts',session,'select=id,quiz_id,student_id,score,correct_count,total_questions,passed,submitted_at&order=submitted_at.desc'),
   queryTable<Assignment[]>('lms_assignments',session,'select=id,module_id,title,max_score,due_at'),
   queryTable<Submission[]>('lms_assignment_submissions',session,'select=id,assignment_id,student_id,score,feedback,submitted_at,graded_at&order=submitted_at.desc'),
-  isAdmin?queryTable<Profile[]>('profiles',session,'select=id,full_name,email'):Promise.resolve([] as Profile[]),
+  isAdmin?queryTable<Profile[]>('profiles',session,'select=id,full_name'):Promise.resolve([] as Profile[]),
  ]).then(([q,qa,a,s,p])=>{if(live){setQuizzes(q);setQuizAttempts(qa);setAssignments(a);setSubmissions(s);setProfiles(p)}}).catch(e=>{if(live)setError(e instanceof Error?e.message:'Could not load gradebook results.')});return()=>{live=false}},[session.user.id,isAdmin])
  const moduleMap=new Map(modules.map(m=>[m.id,m]))
  const quizMap=new Map(quizzes.map(q=>[q.id,q]))
