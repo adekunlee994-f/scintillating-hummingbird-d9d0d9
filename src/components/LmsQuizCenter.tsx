@@ -1,0 +1,161 @@
+import { useEffect, useMemo, useState } from 'react'
+import type { FormEvent } from 'react'
+import { CheckCircle2, ClipboardList, Plus, Send } from 'lucide-react'
+import { callLmsRpc, insertRow, queryTable, updateRow } from '@/lib/lms'
+
+type Session = { access_token: string; user: { id: string } }
+type Module = { id: string; course_id: string; title: string }
+type Quiz = { id: string; module_id: string; title: string; description: string; pass_mark: number; is_published: boolean }
+type Question = { id: string; quiz_id: string; question: string; options: string[]; sort_order: number }
+type Attempt = { id: string; quiz_id: string; student_id: string; score: number; correct_count: number; total_questions: number; passed: boolean; submitted_at: string }
+type Result = { attempt_id: string; score: number; correct_count: number; total_questions: number; passed: boolean; pass_mark: number }
+
+export function LmsQuizCenter({ session, isAdmin, modules, selectedCourse }: { session: Session; isAdmin: boolean; modules: Module[]; selectedCourse: string }) {
+  const [quizzes, setQuizzes] = useState<Quiz[]>([])
+  const [questions, setQuestions] = useState<Question[]>([])
+  const [attempts, setAttempts] = useState<Attempt[]>([])
+  const [selectedQuiz, setSelectedQuiz] = useState('')
+  const [answers, setAnswers] = useState<Record<string, number>>({})
+  const [quizTitle, setQuizTitle] = useState('')
+  const [quizDescription, setQuizDescription] = useState('')
+  const [quizModule, setQuizModule] = useState('')
+  const [passMark, setPassMark] = useState('50')
+  const [questionText, setQuestionText] = useState('')
+  const [optionsText, setOptionsText] = useState('')
+  const [correctOption, setCorrectOption] = useState('1')
+  const [result, setResult] = useState<Result | null>(null)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const [notice, setNotice] = useState('')
+
+  const courseModules = useMemo(() => modules.filter((module) => module.course_id === selectedCourse), [modules, selectedCourse])
+  const courseQuizzes = quizzes.filter((quiz) => courseModules.some((module) => module.id === quiz.module_id))
+  const visibleQuizzes = isAdmin ? courseQuizzes : courseQuizzes.filter((quiz) => quiz.is_published)
+  const activeQuiz = visibleQuizzes.find((quiz) => quiz.id === selectedQuiz) || null
+  const quizQuestions = questions.filter((question) => question.quiz_id === selectedQuiz).sort((a,b) => a.sort_order-b.sort_order)
+
+  async function load() {
+    const [quizRows, questionRows, attemptRows] = await Promise.all([
+      queryTable<Quiz[]>('quizzes', session, 'select=id,module_id,title,description,pass_mark,is_published&order=created_at.desc'),
+      queryTable<Question[]>('quiz_questions', session, 'select=id,quiz_id,question,options,sort_order&order=sort_order.asc'),
+      queryTable<Attempt[]>('quiz_attempts', session, isAdmin ? 'select=id,quiz_id,student_id,score,correct_count,total_questions,passed,submitted_at&order=submitted_at.desc' : 'select=id,quiz_id,student_id,score,correct_count,total_questions,passed,submitted_at&student_id=eq.' + session.user.id + '&order=submitted_at.desc'),
+    ])
+    setQuizzes(quizRows); setQuestions(questionRows); setAttempts(attemptRows)
+  }
+
+  useEffect(() => {
+    let mounted = true
+    Promise.all([
+      queryTable<Quiz[]>('quizzes', session, 'select=id,module_id,title,description,pass_mark,is_published&order=created_at.desc'),
+      queryTable<Question[]>('quiz_questions', session, 'select=id,quiz_id,question,options,sort_order&order=sort_order.asc'),
+      queryTable<Attempt[]>('quiz_attempts', session, isAdmin ? 'select=id,quiz_id,student_id,score,correct_count,total_questions,passed,submitted_at&order=submitted_at.desc' : 'select=id,quiz_id,student_id,score,correct_count,total_questions,passed,submitted_at&student_id=eq.' + session.user.id + '&order=submitted_at.desc'),
+    ]).then(([q,qs,a]) => {
+      if (!mounted) return
+      setQuizzes(q); setQuestions(qs); setAttempts(a)
+    }).catch((e) => { if (mounted) setError(e instanceof Error ? e.message : 'Could not load assessments.') })
+    return () => { mounted = false }
+  }, [session.user.id, isAdmin, selectedCourse])
+
+  async function createQuiz(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (!quizModule || !quizTitle.trim()) return
+    setBusy(true); setError(''); setNotice('')
+    try {
+      await insertRow('quizzes', session, { module_id: quizModule, title: quizTitle.trim(), description: quizDescription.trim(), pass_mark: Number(passMark), is_published: false })
+      setQuizTitle(''); setQuizDescription(''); setPassMark('50'); await load(); setNotice('Assessment created as a draft.')
+    } catch (e) { setError(e instanceof Error ? e.message : 'Could not create assessment.') }
+    finally { setBusy(false) }
+  }
+
+  async function addQuestion(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const options = optionsText.split('\n').map((option) => option.trim()).filter(Boolean)
+    const correct = Number(correctOption) - 1
+    if (!selectedQuiz || !questionText.trim() || options.length < 2 || correct < 0 || correct >= options.length) {
+      setError('Enter a question, at least two options, and a valid correct option number.')
+      return
+    }
+    setBusy(true); setError(''); setNotice('')
+    try {
+      const rows = await insertRow<Question[]>('quiz_questions', session, { quiz_id: selectedQuiz, question: questionText.trim(), options, sort_order: quizQuestions.length + 1 })
+      const saved = Array.isArray(rows) ? rows[0] : rows as unknown as Question
+      await insertRow('quiz_answer_keys', session, { question_id: saved.id, correct_option: correct })
+      setQuestionText(''); setOptionsText(''); setCorrectOption('1'); await load(); setNotice('Question added. Correct answers remain hidden from students.')
+    } catch (e) { setError(e instanceof Error ? e.message : 'Could not add question.') }
+    finally { setBusy(false) }
+  }
+
+  async function publishQuiz(quiz: Quiz) {
+    setBusy(true); setError(''); setNotice('')
+    try {
+      if (!quiz.is_published && questions.filter((q) => q.quiz_id === quiz.id).length === 0) throw new Error('Add at least one question before publishing.')
+      await updateRow('quizzes', session, quiz.id, { is_published: !quiz.is_published })
+      await load(); setNotice(quiz.is_published ? 'Assessment unpublished.' : 'Assessment published for enrolled learners.')
+    } catch (e) { setError(e instanceof Error ? e.message : 'Could not update assessment.') }
+    finally { setBusy(false) }
+  }
+
+  async function submitQuiz(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (!activeQuiz || quizQuestions.length === 0) return
+    if (Object.keys(answers).length !== quizQuestions.length) { setError('Please answer every question before submitting.'); return }
+    setBusy(true); setError(''); setNotice(''); setResult(null)
+    try {
+      const scored = await callLmsRpc<Result>('submit_lms_quiz', session, { p_quiz_id: activeQuiz.id, p_answers: answers })
+      setResult(scored); await load()
+    } catch (e) { setError(e instanceof Error ? e.message : 'Could not submit assessment.') }
+    finally { setBusy(false) }
+  }
+
+  const selectedAttempts = attempts.filter((attempt) => attempt.quiz_id === selectedQuiz)
+  return <section className="lms-panel lms-quiz-center">
+    <div className="lms-section-heading"><div><span className="lms-eyebrow">{isAdmin ? 'Assessment management' : 'Test your understanding'}</span><h3>{isAdmin ? 'Quizzes & assessments' : 'Course assessments'}</h3></div><ClipboardList className="lms-learning-heading-icon"/></div>
+    {error && <div className="lms-alert lms-alert-error" role="alert">{error}</div>}
+    {notice && <div className="lms-alert lms-alert-success" role="status">{notice}</div>}
+    {courseModules.length === 0 ? <p className="lms-muted">Add a course module before creating assessments.</p> : <>
+      {isAdmin && <form className="lms-content-form lms-quiz-create" onSubmit={createQuiz}>
+        <h4><Plus size={16}/> Create assessment</h4>
+        <label>Module<select required value={quizModule} onChange={(e) => setQuizModule(e.target.value)}><option value="">Select module</option>{courseModules.map((m) => <option key={m.id} value={m.id}>{m.title}</option>)}</select></label>
+        <label>Assessment title<input required value={quizTitle} onChange={(e) => setQuizTitle(e.target.value)} placeholder="e.g. Module 1 assessment"/></label>
+        <label>Instructions / description<textarea rows={2} value={quizDescription} onChange={(e) => setQuizDescription(e.target.value)} placeholder="Read each question carefully."/></label>
+        <label>Pass mark (%)<input type="number" min="1" max="100" required value={passMark} onChange={(e) => setPassMark(e.target.value)}/></label>
+        <button className="lms-primary-button" disabled={busy || !quizModule}>Create assessment</button>
+      </form>}
+      <div className="lms-quiz-layout">
+        <div className="lms-module-list">
+          <div className="lms-learning-list-heading"><strong>Assessments</strong><span>{visibleQuizzes.length} available</span></div>
+          {visibleQuizzes.length === 0 ? <p className="lms-muted">No {isAdmin ? 'assessments created' : 'published assessments'} for this course yet.</p> : visibleQuizzes.map((quiz) => <div className="lms-quiz-list-item" key={quiz.id}>
+            <button className={'lms-quiz-select ' + (selectedQuiz === quiz.id ? 'selected' : '')} onClick={() => { setSelectedQuiz(quiz.id); setAnswers({}); setResult(null) }}>
+              <ClipboardList size={16}/><span><strong>{quiz.title}</strong><small>{questions.filter((q) => q.quiz_id === quiz.id).length} questions · Pass mark {quiz.pass_mark}%{isAdmin && !quiz.is_published ? ' · Draft' : ''}</small></span>
+            </button>
+            {isAdmin && <button className="lms-publish-button" disabled={busy} onClick={() => publishQuiz(quiz)}>{quiz.is_published ? 'Unpublish' : 'Publish'}</button>}
+            {!isAdmin && attempts.filter((a) => a.quiz_id === quiz.id).length > 0 && <small className="lms-quiz-last-score">Latest: {attempts.filter((a) => a.quiz_id === quiz.id)[0].score}%</small>}
+          </div>)}
+        </div>
+        <div className="lms-lesson-viewer">
+          {!activeQuiz ? <div className="lms-lesson-placeholder"><ClipboardList size={28}/><strong>Select an assessment</strong><span>Questions and results will appear here.</span></div> : <>
+            <span className="lms-eyebrow">{isAdmin ? 'Assessment editor' : 'Assessment'}</span><h4 className="lms-quiz-heading">{activeQuiz.title}</h4>
+            {activeQuiz.description && <p className="lms-muted">{activeQuiz.description}</p>}
+            <p className="lms-quiz-meta">{quizQuestions.length} questions · Pass mark {activeQuiz.pass_mark}%</p>
+            {isAdmin ? <>
+              <form className="lms-content-form" onSubmit={addQuestion}>
+                <h4><Plus size={16}/> Add question</h4>
+                <label>Question<textarea required rows={2} value={questionText} onChange={(e) => setQuestionText(e.target.value)} placeholder="Type your question"/></label>
+                <label>Answer options (one per line)<textarea required rows={4} value={optionsText} onChange={(e) => setOptionsText(e.target.value)} placeholder={'Option A\nOption B\nOption C\nOption D'}/></label>
+                <label>Correct option number<input type="number" min="1" value={correctOption} onChange={(e) => setCorrectOption(e.target.value)}/></label>
+                <button className="lms-primary-button" disabled={busy}>Add question</button>
+              </form>
+              <div className="lms-quiz-question-list">{quizQuestions.map((q,i) => <div className="lms-quiz-question" key={q.id}><strong>{i+1}. {q.question}</strong><ol type="A">{q.options.map((option,j) => <li key={j}>{option}</li>)}</ol></div>)}</div>
+              <div className="lms-quiz-attempts"><strong>Student submissions</strong>{selectedAttempts.length ? selectedAttempts.map((a) => <div key={a.id}><span>{a.student_id.slice(0,8)}… · {new Date(a.submitted_at).toLocaleString()}</span><b>{a.score}% · {a.passed ? 'Passed' : 'Not passed'}</b></div>) : <p className="lms-muted">No submissions yet.</p>}</div>
+            </> : <>
+              {result ? <div className="lms-quiz-result"><CheckCircle2 size={28}/><strong>{result.passed ? 'Assessment passed!' : 'Keep practising'}</strong><b>{result.score}%</b><span>{result.correct_count} of {result.total_questions} correct. Pass mark: {result.pass_mark}%.</span></div> : <form onSubmit={submitQuiz} className="lms-take-quiz">
+                {quizQuestions.map((q,i) => <fieldset className="lms-quiz-question" key={q.id}><legend>{i+1}. {q.question}</legend>{q.options.map((option,j) => <label key={j}><input type="radio" name={q.id} checked={answers[q.id] === j} onChange={() => setAnswers((current) => ({ ...current, [q.id]: j }))}/><span>{option}</span></label>)}</fieldset>)}
+                {quizQuestions.length > 0 && <button className="lms-primary-button" disabled={busy}><Send size={15}/> {busy ? 'Submitting…' : 'Submit assessment'}</button>}
+              </form>}
+            </>}
+          </>}
+        </div>
+      </div>
+    </>}
+  </section>
+}
