@@ -244,14 +244,14 @@ export function LmsLearningHub({ session, isAdmin, enrollments, courses }: { ses
     <div className="lms-section-heading"><div><span className="lms-eyebrow">{isAdmin ? 'Course delivery' : 'Your classroom'}</span><h3>{isAdmin ? 'Manage course content' : 'My learning space'}</h3></div><BookOpen className="lms-learning-heading-icon"/></div>
     {error && <div className="lms-alert lms-alert-error" role="alert">{error}</div>}
     {notice && <div className="lms-alert lms-alert-success" role="status">{notice}</div>}
-    <nav className="lms-section-tabs" aria-label="LMS sections">
+    <nav aria-label="LMS sections" style={{display:'flex',flexWrap:'wrap',alignItems:'center',gap:'10px',margin:'18px 0 22px',padding:'12px',background:'#f5f7fb',border:'1px solid #dce3ee',borderRadius:'12px'}}>
       {([
         ['learning', 'Learning'],
         ['quizzes', 'Quizzes'],
         ['assignments', 'Assignments'],
         ['grades', 'Gradebook'],
         ['certificates', 'Certificates'],
-      ] as const).map(([key, label]) => <button key={key} type="button" className={activeLmsTab === key ? 'lms-section-tab active' : 'lms-section-tab'} aria-current={activeLmsTab === key ? 'page' : undefined} onClick={() => setActiveLmsTab(key)}>{label}</button>)}
+      ] as const).map(([key, label]) => <button key={key} type="button" aria-current={activeLmsTab === key ? 'page' : undefined} onClick={() => setActiveLmsTab(key)} style={{appearance:'none',display:'inline-flex',alignItems:'center',justifyContent:'center',minHeight:'42px',padding:'10px 18px',border:'1px solid '+(activeLmsTab===key?'#0b2a6f':'#d5deea'),borderRadius:'9px',background:activeLmsTab===key?'#0b2a6f':'#ffffff',color:activeLmsTab===key?'#ffffff':'#24334d',fontFamily:'inherit',fontSize:'14px',fontWeight:800,letterSpacing:'.01em',lineHeight:1.2,cursor:'pointer',boxShadow:activeLmsTab===key?'0 2px 5px rgba(11,42,111,.16)':'none'}}>{label}</button>)}
     </nav>
     {activeLmsTab === 'learning' && (availableCourses.length === 0 ? <p className="lms-muted">{isAdmin ? 'No published courses are available to manage.' : 'Your lessons will appear here after the academy activates your enrolment.'}</p> : <>
       {!isAdmin && <section className="lms-student-overview" aria-label="Learning overview">
