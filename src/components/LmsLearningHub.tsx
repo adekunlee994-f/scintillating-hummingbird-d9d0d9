@@ -167,12 +167,17 @@ export function LmsLearningHub({ session, isAdmin, enrollments, courses }: { ses
     setBusy(true); setError(''); setNotice('')
     try {
       const children = lessons.filter((lesson) => lesson.module_id === module.id)
+      await deleteRow('course_modules', session, module.id)
+      setModules((current) => current.filter((item) => item.id !== module.id))
+      setLessons((current) => current.filter((item) => item.module_id !== module.id))
+      if (selectedLesson && children.some((lesson) => lesson.id === selectedLesson)) setSelectedLesson('')
+      setEditingModule('')
+      await loadContent()
       for (const lesson of children) {
         if (lesson.video_url?.startsWith('storage://')) await deleteLmsFile(session, lesson.video_url)
         if (lesson.resource_url?.startsWith('storage://')) await deleteLmsFile(session, lesson.resource_url)
       }
-      await deleteRow('course_modules', session, module.id)
-      setSelectedLesson(''); await loadContent(); setNotice('Module and its lessons deleted.')
+      setNotice('Module and its lessons deleted successfully.')
     } catch (e) { setError(e instanceof Error ? e.message : 'Could not delete module.') }
     finally { setBusy(false) }
   }
