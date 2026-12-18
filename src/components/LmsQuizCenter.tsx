@@ -34,6 +34,16 @@ export function LmsQuizCenter({ session, isAdmin, modules, selectedCourse }: { s
   const activeQuiz = visibleQuizzes.find((quiz) => quiz.id === selectedQuiz) || null
   const quizQuestions = questions.filter((question) => question.quiz_id === selectedQuiz).sort((a,b) => a.sort_order-b.sort_order)
 
+  useEffect(() => {
+    if (courseModules.length === 0) {
+      setQuizModule('')
+      return
+    }
+    if (!courseModules.some((module) => module.id === quizModule)) {
+      setQuizModule(courseModules[0].id)
+    }
+  }, [courseModules, quizModule])
+
   async function load() {
     const [quizRows, questionRows, attemptRows] = await Promise.all([
       queryTable<Quiz[]>('quizzes', session, 'select=id,module_id,title,description,pass_mark,is_published&order=created_at.desc'),
@@ -119,7 +129,7 @@ export function LmsQuizCenter({ session, isAdmin, modules, selectedCourse }: { s
         <label>Assessment title<input required value={quizTitle} onChange={(e) => setQuizTitle(e.target.value)} placeholder="e.g. Module 1 assessment"/></label>
         <label>Instructions / description<textarea rows={2} value={quizDescription} onChange={(e) => setQuizDescription(e.target.value)} placeholder="Read each question carefully."/></label>
         <label>Pass mark (%)<input type="number" min="1" max="100" required value={passMark} onChange={(e) => setPassMark(e.target.value)}/></label>
-        <button className="lms-primary-button" disabled={busy || !quizModule}>Create assessment</button>
+        <button type="submit" className="lms-primary-button" disabled={busy || courseModules.length === 0}>{busy ? "Creating…" : "Create assessment"}</button>
       </form>}
       <div className="lms-quiz-layout">
         <div className="lms-module-list">
