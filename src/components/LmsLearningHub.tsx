@@ -62,6 +62,8 @@ export function LmsLearningHub({ session, isAdmin, enrollments, courses }: { ses
   const activeCourseIds = useMemo(() => new Set(enrollments.filter((item) => item.status === 'active').map((item) => item.course_id)), [enrollments])
   const availableCourses = isAdmin ? courses : courses.filter((course) => activeCourseIds.has(course.id))
   const selectedCourseModules = modules.filter((item) => item.course_id === selectedCourse)
+  const currentLesson = lessons.find((item) => item.id === selectedLesson) || null
+  const completedIds = useMemo(() => new Set(progress.filter((item) => item.student_id === session.user.id).map((item) => item.lesson_id)), [progress, session.user.id])
   const studentCourseStats = availableCourses.map((course) => {
     const courseModuleIds = new Set(modules.filter((item) => item.course_id === course.id).map((item) => item.id))
     const publishedLessons = lessons.filter((lesson) => courseModuleIds.has(lesson.module_id) && lesson.is_published)
@@ -79,8 +81,6 @@ export function LmsLearningHub({ session, isAdmin, enrollments, courses }: { ses
   const dashboardAverage = studentCourseStats.length
     ? Math.round(studentCourseStats.reduce((sum, item) => sum + item.percent, 0) / studentCourseStats.length)
     : 0
-  const currentLesson = lessons.find((item) => item.id === selectedLesson) || null
-  const completedIds = useMemo(() => new Set(progress.filter((item) => item.student_id === session.user.id).map((item) => item.lesson_id)), [progress, session.user.id])
   const selectedPublishedLessons = lessons.filter((lesson) => selectedCourseModules.some((module) => module.id === lesson.module_id) && lesson.is_published)
   const courseCompleted = selectedPublishedLessons.filter((lesson) => completedIds.has(lesson.id)).length
   const coursePercent = selectedPublishedLessons.length ? Math.round(courseCompleted / selectedPublishedLessons.length * 100) : 0
