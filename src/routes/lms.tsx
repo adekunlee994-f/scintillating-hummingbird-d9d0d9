@@ -4,7 +4,7 @@ import type { FormEvent } from 'react'
 import { ArrowLeft, BookOpen, CheckCircle2, GraduationCap, LogOut, ShieldCheck, UserRound, Users } from 'lucide-react'
 import { courses as academyCourses } from '@/data/academy'
 import { LmsLearningHub } from '@/components/LmsLearningHub'
-import { currentUser, getValidSession, insertRow, isLmsConfigured, queryTable, readSession, signIn, signOut, signUp, updateRow } from '@/lib/lms'
+import { currentUser, getValidSession, insertRow, isLmsConfigured, queryTable, readSession, requestPasswordReset, signIn, signOut, signUp, updateRow } from '@/lib/lms'
 
 export const Route = createFileRoute('/lms')({
   head: () => ({ meta: [{ title: 'Student Portal | ADEK Studio Academy' }, { name: 'description', content: 'Access your ADEK Studio Academy courses, enrolments and learning progress.' }] }),
@@ -21,7 +21,7 @@ type Enquiry = { id: string; full_name: string; phone: string; email: string; co
 
 function LmsPage() {
   const [session, setSession] = useState<Session | null>(null)
-  const [mode, setMode] = useState<'login' | 'signup'>('login')
+  const [mode, setMode] = useState<'login' | 'signup' | 'reset'>('login')
   const [loading, setLoading] = useState(true)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -99,6 +99,17 @@ function LmsPage() {
       await loadPortal(active)
       setNotice(mode === 'signup' ? 'Your student account is ready. You can now request course enrolment.' : 'Welcome back.')
     } catch (e) { setError(e instanceof Error ? e.message : 'Unable to continue.') }
+    finally { setBusy(false) }
+  }
+
+  async function submitPasswordReset(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setBusy(true); setError(''); setNotice('')
+    try {
+      await requestPasswordReset(email.trim())
+      setNotice('If an account exists for this email, a password reset link has been sent. Check your inbox and spam folder.')
+      setMode('login')
+    } catch (e) { setError(e instanceof Error ? e.message : 'Could not send the password reset email.') }
     finally { setBusy(false) }
   }
 
@@ -188,13 +199,14 @@ function LmsPage() {
       {notice && <div className="lms-alert lms-alert-success" role="status">{notice}</div>}
       {loading ? <div className="lms-panel lms-loading">Loading your learning portal…</div> : !session ? <div className="lms-auth-layout">
         <div className="lms-auth-intro"><GraduationCap size={34}/><h2>Your next skill starts here.</h2><p>Create your student account to request a course, or sign in to continue learning.</p><ul><li><CheckCircle2 size={17}/> Online and onsite course options</li><li><CheckCircle2 size={17}/> Enrolment and payment status</li><li><CheckCircle2 size={17}/> Course lessons and progress</li></ul></div>
-        <div className="lms-panel lms-auth-panel"><div className="lms-tabs"><button className={mode === 'login' ? 'active' : ''} onClick={() => {setMode('login');setError('')}}>Sign in</button><button className={mode === 'signup' ? 'active' : ''} onClick={() => {setMode('signup');setError('')}}>Create account</button></div>
-          <form onSubmit={submitAuth} className="lms-form">
+        <div className="lms-panel lms-auth-panel">{mode !== 'reset' && <div className="lms-tabs"><button className={mode === 'login' ? 'active' : ''} onClick={() => {setMode('login');setError('');setNotice('')}}>Sign in</button><button className={mode === 'signup' ? 'active' : ''} onClick={() => {setMode('signup');setError('');setNotice('')}}>Create account</button></div>}
+          {mode === 'reset' ? <><div className="lms-section-heading"><div><span className="lms-eyebrow">Account recovery</span><h3>Reset your password</h3></div></div><p className="lms-muted">Enter the email address linked to your student account. We’ll send you a secure password reset link.</p><form onSubmit={submitPasswordReset} className="lms-form"><label>Email address<input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" placeholder="you@example.com"/></label><button className="lms-primary-button" disabled={busy || !isLmsConfigured}>{busy ? 'Sending reset link…' : 'Send reset link'}</button><button type="button" className="lms-auth-text-button" onClick={() => {setMode('login');setError('');setNotice('')}}>Back to sign in</button></form></> : <form onSubmit={submitAuth} className="lms-form">
             {mode === 'signup' && <><label>Full name<input required value={fullName} onChange={(e) => setFullName(e.target.value)} autoComplete="name" placeholder="Your full name"/></label><label>Phone number<input value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel" placeholder="Your phone number"/></label><label>Preferred learning format<select value={learningFormat} onChange={(e) => setLearningFormat(e.target.value)}><option value="online">Online</option><option value="onsite">Onsite</option></select></label></>}
             <label>Email address<input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" placeholder="you@example.com"/></label>
             <label>Password<input type="password" required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} placeholder="At least 8 characters"/></label>
             <button className="lms-primary-button" disabled={busy || !isLmsConfigured}>{busy ? 'Please wait…' : mode === 'signup' ? 'Create student account' : 'Sign in to portal'}</button>
-          </form><p className="lms-fineprint">Your account is protected by Supabase authentication. Never share your password or verification code.</p>
+            {mode === 'login' && <button type="button" className="lms-auth-text-button" onClick={() => {setMode('reset');setError('');setNotice('')}}>Forgot password?</button>}
+          </form>}<p className="lms-fineprint">Your account is protected by Supabase authentication. Never share your password or verification code.</p>
         </div>
       </div> : <div className="lms-dashboard">
         <div className="lms-welcome"><div><span className="lms-eyebrow">{isAdmin ? 'Academy administration' : isTutor ? 'Tutor workspace' : 'Student dashboard'}</span><h2>Welcome{profile?.full_name ? `, ${profile.full_name.split(' ')[0]}` : ''}.</h2><p>{isAdmin ? 'Review enrolments and manage learner access.' : isTutor ? 'Manage learning for your assigned courses.' : 'Your learning journey is all in one place.'}</p></div><button className="lms-logout" onClick={handleLogout} disabled={busy}><LogOut size={16}/> Sign out</button></div>
