@@ -242,3 +242,40 @@ for update to authenticated using (
 grant select, insert, update, delete on public.course_tutors to authenticated;
 grant execute on function public.is_course_tutor(uuid) to authenticated;
 grant execute on function public.can_manage_course(uuid) to authenticated;
+
+-- Tutors may upload, replace and remove files only inside courses assigned to them.
+drop policy if exists "Assigned tutors upload course files" on storage.objects;
+create policy "Assigned tutors upload course files"
+on storage.objects for insert to authenticated
+with check (
+  bucket_id = 'lms-course-files'
+  and public.is_course_tutor(((storage.foldername(name))[1])::uuid)
+);
+
+drop policy if exists "Assigned tutors update course files" on storage.objects;
+create policy "Assigned tutors update course files"
+on storage.objects for update to authenticated
+using (
+  bucket_id = 'lms-course-files'
+  and public.is_course_tutor(((storage.foldername(name))[1])::uuid)
+)
+with check (
+  bucket_id = 'lms-course-files'
+  and public.is_course_tutor(((storage.foldername(name))[1])::uuid)
+);
+
+drop policy if exists "Assigned tutors delete course files" on storage.objects;
+create policy "Assigned tutors delete course files"
+on storage.objects for delete to authenticated
+using (
+  bucket_id = 'lms-course-files'
+  and public.is_course_tutor(((storage.foldername(name))[1])::uuid)
+);
+
+drop policy if exists "Assigned tutors read course files" on storage.objects;
+create policy "Assigned tutors read course files"
+on storage.objects for select to authenticated
+using (
+  bucket_id = 'lms-course-files'
+  and public.is_course_tutor(((storage.foldername(name))[1])::uuid)
+);
