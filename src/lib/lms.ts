@@ -71,6 +71,13 @@ export async function requestPasswordReset(email: string) {
   await authRequest(path, { email })
 }
 
+export async function updatePasswordFromRecovery(accessToken: string, password: string) {
+  if (!projectUrl) throw new Error('Supabase URL is missing.')
+  const response = await fetch(projectUrl + '/auth/v1/user', { method: 'PUT', headers: headers(accessToken), body: JSON.stringify({ password }) })
+  const data = await response.json().catch(() => ({}))
+  if (!response.ok) throw new Error(data.message || data.msg || data.error_description || 'Could not update your password.')
+}
+
 export async function signIn(email: string, password: string) {
   const data = await authRequest('token?grant_type=password', { email, password })
   saveSession(normalizedSession(data))
