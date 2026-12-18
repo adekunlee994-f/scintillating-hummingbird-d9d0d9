@@ -16,6 +16,7 @@ type Course = { id: string; slug: string; title: string; category: string; descr
 type Profile = { id: string; full_name: string; phone: string | null; learning_format: string | null }
 type Enrollment = { id: string; student_id: string; course_id: string; delivery_mode: string; status: string; payment_status: string; enrolled_at: string; activated_at: string | null; training_ends_at: string | null; courses?: { title: string; slug: string } }
 type Role = { role: string }
+type TutorAssignment = { course_id: string }
 
 function LmsPage() {
   const [session, setSession] = useState<Session | null>(null)
@@ -50,11 +51,15 @@ function LmsPage() {
     ])
     const admin = roles[0]?.role === 'admin'
     const tutor = roles[0]?.role === 'tutor'
+    const assignments = tutor
+      ? await queryTable<TutorAssignment[]>('course_tutors', activeSession, `select=course_id&tutor_id=eq.${user.id}`)
+      : []
+    const assignedCourseIds = new Set(assignments.map((assignment) => assignment.course_id))
     setProfile(profiles[0] || null)
     setIsAdmin(admin)
     setIsTutor(tutor)
-    setCourses(courseRows)
-    setEnrollments(admin || tutor ? enrollmentRows : enrollmentRows.filter((item) => item.student_id === user.id))
+    setCourses(admin ? courseRows : tutor ? courseRows.filter((course) => assignedCourseIds.has(course.id)) : courseRows)
+    setEnrollments(admin ? enrollmentRows : tutor ? enrollmentRows.filter((item) => assignedCourseIds.has(item.course_id)) : enrollmentRows.filter((item) => item.student_id === user.id))
   }
 
   useEffect(() => {
