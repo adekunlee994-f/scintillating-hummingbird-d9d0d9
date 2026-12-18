@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { FormEvent } from 'react'
-import { BookOpen, CheckCircle2, CirclePlay, FileText, Plus, Video } from 'lucide-react'
-import { insertRow, queryTable, updateRow } from '@/lib/lms'
+import { BookOpen, CheckCircle2, CirclePlay, FileText, Plus, Video, Pencil, Trash2, Upload, Users } from 'lucide-react'
+import { deleteLmsFile, insertRow, queryTable, signedLmsFileUrl, updateRow, uploadLmsFile } from '@/lib/lms'
 
 type Session = { access_token: string; refresh_token: string; expires_at?: number; user: { id: string; email?: string } }
 type Course = { id: string; slug: string; title: string; category: string }
@@ -9,6 +9,7 @@ type Enrollment = { id: string; student_id: string; course_id: string; status: s
 type Module = { id: string; course_id: string; title: string; description: string; sort_order: number }
 type Lesson = { id: string; module_id: string; title: string; content: string; video_url: string | null; resource_url: string | null; duration_minutes: number | null; sort_order: number; is_published: boolean }
 type Progress = { id: string; student_id: string; lesson_id: string; completed_at: string }
+type Profile = { id: string; full_name: string; phone: string | null }
 
 function videoEmbed(url: string) {
   try {
@@ -30,6 +31,7 @@ export function LmsLearningHub({ session, isAdmin, enrollments, courses }: { ses
   const [modules, setModules] = useState<Module[]>([])
   const [lessons, setLessons] = useState<Lesson[]>([])
   const [progress, setProgress] = useState<Progress[]>([])
+  const [profiles, setProfiles] = useState<Profile[]>([])
   const [selectedCourse, setSelectedCourse] = useState('')
   const [selectedLesson, setSelectedLesson] = useState('')
   const [moduleTitle, setModuleTitle] = useState('')
@@ -39,7 +41,19 @@ export function LmsLearningHub({ session, isAdmin, enrollments, courses }: { ses
   const [lessonContent, setLessonContent] = useState('')
   const [videoUrl, setVideoUrl] = useState('')
   const [resourceUrl, setResourceUrl] = useState('')
+  const [videoFile, setVideoFile] = useState<File | null>(null)
+  const [resourceFile, setResourceFile] = useState<File | null>(null)
   const [duration, setDuration] = useState('')
+  const [editingModule, setEditingModule] = useState('')
+  const [editingLesson, setEditingLesson] = useState('')
+  const [editTitle, setEditTitle] = useState('')
+  const [editDescription, setEditDescription] = useState('')
+  const [editContent, setEditContent] = useState('')
+  const [editVideo, setEditVideo] = useState('')
+  const [editResource, setEditResource] = useState('')
+  const [editDuration, setEditDuration] = useState('')
+  const [resolvedVideo, setResolvedVideo] = useState('')
+  const [resolvedResource, setResolvedResource] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
@@ -48,15 +62,19 @@ export function LmsLearningHub({ session, isAdmin, enrollments, courses }: { ses
   const availableCourses = isAdmin ? courses : courses.filter((course) => activeCourseIds.has(course.id))
   const selectedCourseModules = modules.filter((item) => item.course_id === selectedCourse)
   const currentLesson = lessons.find((item) => item.id === selectedLesson) || null
-  const completedIds = useMemo(() => new Set(progress.map((item) => item.lesson_id)), [progress])
+  const completedIds = useMemo(() => new Set(progress.filter((item) => item.student_id === session.user.id).map((item) => item.lesson_id)), [progress, session.user.id])
+  const selectedPublishedLessons = lessons.filter((lesson) => selectedCourseModules.some((module) => module.id === lesson.module_id) && lesson.is_published)
+  const courseCompleted = selectedPublishedLessons.filter((lesson) => completedIds.has(lesson.id)).length
+  const coursePercent = selectedPublishedLessons.length ? Math.round(courseCompleted / selectedPublishedLessons.length * 100) : 0
 
   async function loadContent() {
-    const results = await Promise.all([
+    const [moduleRows, lessonRows, progressRows, profileRows] = await Promise.all([
       queryTable<Module[]>('course_modules', session, 'select=id,course_id,title,description,sort_order&order=sort_order.asc'),
       queryTable<Lesson[]>('lessons', session, 'select=id,module_id,title,content,video_url,resource_url,duration_minutes,sort_order,is_published&order=sort_order.asc'),
       queryTable<Progress[]>('lesson_progress', session, isAdmin ? 'select=id,student_id,lesson_id,completed_at' : 'select=id,student_id,lesson_id,completed_at&student_id=eq.' + session.user.id),
+      isAdmin ? queryTable<Profile[]>('profiles', session, 'select=id,full_name,phone') : Promise.resolve([] as Profile[]),
     ])
-    setModules(results[0]); setLessons(results[1]); setProgress(results[2])
+    setModules(moduleRows); setLessons(lessonRows); setProgress(progressRows); setProfiles(profileRows)
   }
 
   useEffect(() => {
@@ -65,13 +83,31 @@ export function LmsLearningHub({ session, isAdmin, enrollments, courses }: { ses
       queryTable<Module[]>('course_modules', session, 'select=id,course_id,title,description,sort_order&order=sort_order.asc'),
       queryTable<Lesson[]>('lessons', session, 'select=id,module_id,title,content,video_url,resource_url,duration_minutes,sort_order,is_published&order=sort_order.asc'),
       queryTable<Progress[]>('lesson_progress', session, isAdmin ? 'select=id,student_id,lesson_id,completed_at' : 'select=id,student_id,lesson_id,completed_at&student_id=eq.' + session.user.id),
-    ]).then(([moduleRows, lessonRows, progressRows]) => {
+      isAdmin ? queryTable<Profile[]>('profiles', session, 'select=id,full_name,phone') : Promise.resolve([] as Profile[]),
+    ]).then(([moduleRows, lessonRows, progressRows, profileRows]) => {
       if (!mounted) return
-      setModules(moduleRows); setLessons(lessonRows); setProgress(progressRows)
+      setModules(moduleRows); setLessons(lessonRows); setProgress(progressRows); setProfiles(profileRows)
       if (!selectedCourse && availableCourses[0]) setSelectedCourse(availableCourses[0].id)
     }).catch((e) => { if (mounted) setError(e instanceof Error ? e.message : 'Could not load course lessons.') })
     return () => { mounted = false }
   }, [session.user.id, isAdmin, enrollments.map((item) => item.id + item.status).join('|'), courses.map((item) => item.id).join('|')])
+
+  useEffect(() => {
+    let active = true
+    async function resolveFiles() {
+      setResolvedVideo(''); setResolvedResource('')
+      if (!currentLesson) return
+      try {
+        const [video, resource] = await Promise.all([
+          currentLesson.video_url?.startsWith('storage://') ? signedLmsFileUrl(session, currentLesson.video_url) : Promise.resolve(currentLesson.video_url || ''),
+          currentLesson.resource_url?.startsWith('storage://') ? signedLmsFileUrl(session, currentLesson.resource_url) : Promise.resolve(currentLesson.resource_url || ''),
+        ])
+        if (active) { setResolvedVideo(video); setResolvedResource(resource) }
+      } catch (e) { if (active) setError(e instanceof Error ? e.message : 'Could not open course file.') }
+    }
+    resolveFiles()
+    return () => { active = false }
+  }, [selectedLesson, currentLesson?.video_url, currentLesson?.resource_url])
 
   async function addModule(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -89,37 +125,93 @@ export function LmsLearningHub({ session, isAdmin, enrollments, courses }: { ses
     event.preventDefault()
     if (!lessonModule || !lessonTitle.trim()) return
     setBusy(true); setError(''); setNotice('')
+    let uploadedVideo = ''; let uploadedResource = ''
     try {
+      const parentModule = modules.find((item) => item.id === lessonModule)
+      if (!parentModule) throw new Error('Choose a valid module.')
+      if (videoFile) uploadedVideo = await uploadLmsFile(session, videoFile, parentModule.course_id, lessonModule)
+      if (resourceFile) uploadedResource = await uploadLmsFile(session, resourceFile, parentModule.course_id, lessonModule)
       const order = lessons.filter((item) => item.module_id === lessonModule).reduce((max, item) => Math.max(max, item.sort_order), 0) + 1
-      await insertRow('lessons', session, { module_id: lessonModule, title: lessonTitle.trim(), content: lessonContent.trim(), video_url: videoUrl.trim() || null, resource_url: resourceUrl.trim() || null, duration_minutes: duration ? Number(duration) : null, sort_order: order, is_published: false })
-      setLessonTitle(''); setLessonContent(''); setVideoUrl(''); setResourceUrl(''); setDuration('')
-      await loadContent(); setNotice('Lesson created as a draft. Publish it when it is ready for students.')
+      await insertRow('lessons', session, { module_id: lessonModule, title: lessonTitle.trim(), content: lessonContent.trim(), video_url: uploadedVideo || videoUrl.trim() || null, resource_url: uploadedResource || resourceUrl.trim() || null, duration_minutes: duration ? Number(duration) : null, sort_order: order, is_published: false })
+      setLessonTitle(''); setLessonContent(''); setVideoUrl(''); setResourceUrl(''); setVideoFile(null); setResourceFile(null); setDuration('')
+      await loadContent(); setNotice('Lesson saved as a draft.')
     } catch (e) { setError(e instanceof Error ? e.message : 'Could not create the lesson.') }
     finally { setBusy(false) }
   }
 
   async function togglePublish(lesson: Lesson) {
     setBusy(true); setError(''); setNotice('')
+    try { await updateRow('lessons', session, lesson.id, { is_published: !lesson.is_published }); await loadContent(); setNotice(lesson.is_published ? 'Lesson moved back to draft.' : 'Lesson published for enrolled students.') }
+    catch (e) { setError(e instanceof Error ? e.message : 'Could not update lesson publication.') }
+    finally { setBusy(false) }
+  }
+
+  async function removeLesson(lesson: Lesson) {
+    if (!window.confirm('Delete this lesson and its completion records?')) return
+    setBusy(true); setError(''); setNotice('')
     try {
-      await updateRow('lessons', session, lesson.id, { is_published: !lesson.is_published })
-      await loadContent(); setNotice(lesson.is_published ? 'Lesson moved back to draft.' : 'Lesson published for enrolled students.')
-    } catch (e) { setError(e instanceof Error ? e.message : 'Could not update lesson publication.') }
+      if (lesson.video_url?.startsWith('storage://')) await deleteLmsFile(session, lesson.video_url)
+      if (lesson.resource_url?.startsWith('storage://')) await deleteLmsFile(session, lesson.resource_url)
+      await fetchLessonDelete(lesson.id)
+      setSelectedLesson(''); await loadContent(); setNotice('Lesson deleted.')
+    } catch (e) { setError(e instanceof Error ? e.message : 'Could not delete lesson.') }
+    finally { setBusy(false) }
+  }
+
+  async function fetchLessonDelete(id: string) {
+    await deleteRow('lessons', session, id)
+  }
+
+  async function removeModule(module: Module) {
+    if (!window.confirm('Delete this module and all its lessons?')) return
+    setBusy(true); setError(''); setNotice('')
+    try {
+      const children = lessons.filter((lesson) => lesson.module_id === module.id)
+      for (const lesson of children) {
+        if (lesson.video_url?.startsWith('storage://')) await deleteLmsFile(session, lesson.video_url)
+        if (lesson.resource_url?.startsWith('storage://')) await deleteLmsFile(session, lesson.resource_url)
+      }
+      await deleteRow('course_modules', session, module.id)
+      setSelectedLesson(''); await loadContent(); setNotice('Module and its lessons deleted.')
+    } catch (e) { setError(e instanceof Error ? e.message : 'Could not delete module.') }
+    finally { setBusy(false) }
+  }
+
+  function startEditModule(module: Module) {
+    setEditingModule(module.id); setEditTitle(module.title); setEditDescription(module.description)
+  }
+  async function saveModuleEdit(module: Module) {
+    setBusy(true); setError('')
+    try { await updateRow('course_modules', session, module.id, { title: editTitle.trim(), description: editDescription.trim() }); setEditingModule(''); await loadContent(); setNotice('Module updated.') }
+    catch (e) { setError(e instanceof Error ? e.message : 'Could not update module.') }
+    finally { setBusy(false) }
+  }
+  function startEditLesson(lesson: Lesson) {
+    setEditingLesson(lesson.id); setEditTitle(lesson.title); setEditContent(lesson.content); setEditVideo(lesson.video_url || ''); setEditResource(lesson.resource_url || ''); setEditDuration(lesson.duration_minutes?.toString() || '')
+  }
+  async function saveLessonEdit(lesson: Lesson) {
+    setBusy(true); setError('')
+    try { await updateRow('lessons', session, lesson.id, { title: editTitle.trim(), content: editContent.trim(), video_url: editVideo.trim() || null, resource_url: editResource.trim() || null, duration_minutes: editDuration ? Number(editDuration) : null }); setEditingLesson(''); await loadContent(); setNotice('Lesson updated.') }
+    catch (e) { setError(e instanceof Error ? e.message : 'Could not update lesson.') }
     finally { setBusy(false) }
   }
 
   async function markComplete(lesson: Lesson) {
     if (completedIds.has(lesson.id)) return
     setBusy(true); setError(''); setNotice('')
-    try {
-      await insertRow('lesson_progress', session, { student_id: session.user.id, lesson_id: lesson.id })
-      const rows = await queryTable<Progress[]>('lesson_progress', session, 'select=id,student_id,lesson_id,completed_at&student_id=eq.' + session.user.id)
-      setProgress(rows); setNotice('Lesson marked as complete.')
-    } catch (e) { setError(e instanceof Error ? e.message : 'Could not save lesson progress.') }
+    try { await insertRow('lesson_progress', session, { student_id: session.user.id, lesson_id: lesson.id }); await loadContent(); setNotice('Lesson marked as complete.') }
+    catch (e) { setError(e instanceof Error ? e.message : 'Could not save lesson progress.') }
     finally { setBusy(false) }
   }
 
   const courseTitle = courses.find((item) => item.id === selectedCourse)?.title || 'Course'
-  const embedUrl = currentLesson?.video_url ? videoEmbed(currentLesson.video_url) : null
+  const embedUrl = resolvedVideo ? videoEmbed(resolvedVideo) : null
+  const activeCourseEnrollments = enrollments.filter((item) => item.course_id === selectedCourse && item.status === 'active')
+  const progressByStudent = activeCourseEnrollments.map((enrollment) => {
+    const student = profiles.find((item) => item.id === enrollment.student_id)
+    const done = progress.filter((item) => item.student_id === enrollment.student_id && selectedPublishedLessons.some((lesson) => lesson.id === item.lesson_id)).length
+    return { id: enrollment.student_id, name: student?.full_name || 'Learner', done, total: selectedPublishedLessons.length, percent: selectedPublishedLessons.length ? Math.round(done / selectedPublishedLessons.length * 100) : 0 }
+  })
 
   return <section className="lms-panel lms-learning-hub">
     <div className="lms-section-heading"><div><span className="lms-eyebrow">{isAdmin ? 'Course delivery' : 'Your classroom'}</span><h3>{isAdmin ? 'Manage course content' : 'My learning space'}</h3></div><BookOpen className="lms-learning-heading-icon"/></div>
@@ -131,6 +223,7 @@ export function LmsLearningHub({ session, isAdmin, enrollments, courses }: { ses
           {availableCourses.map((course) => <option key={course.id} value={course.id}>{course.title}</option>)}
         </select>
       </label>
+      {!isAdmin && <div className="lms-progress-card"><div><strong>Your course progress</strong><span>{courseCompleted} of {selectedPublishedLessons.length} lessons completed</span></div><b>{coursePercent}%</b><div className="lms-progress-track"><span style={{ width: coursePercent + '%' }}/></div></div>}
       {isAdmin && <div className="lms-content-admin-grid">
         <form className="lms-content-form" onSubmit={addModule}>
           <h4><Plus size={16}/> Add course module</h4>
@@ -143,40 +236,40 @@ export function LmsLearningHub({ session, isAdmin, enrollments, courses }: { ses
           <label>Module<select required value={lessonModule} onChange={(e) => setLessonModule(e.target.value)}><option value="">Select module</option>{selectedCourseModules.map((item) => <option key={item.id} value={item.id}>{item.title}</option>)}</select></label>
           <label>Lesson title<input required value={lessonTitle} onChange={(e) => setLessonTitle(e.target.value)} placeholder="e.g. Understanding the basics"/></label>
           <label>Lesson notes / description<textarea value={lessonContent} onChange={(e) => setLessonContent(e.target.value)} rows={3} placeholder="Add lesson text, instructions or notes"/></label>
-          <label>Video URL<input type="url" value={videoUrl} onChange={(e) => setVideoUrl(e.target.value)} placeholder="YouTube, Vimeo or MP4 link"/></label>
-          <label>Resource URL<input type="url" value={resourceUrl} onChange={(e) => setResourceUrl(e.target.value)} placeholder="PDF, slides or downloadable material"/></label>
+          <label>Video URL (optional)<input type="url" value={videoUrl} onChange={(e) => setVideoUrl(e.target.value)} placeholder="YouTube, Vimeo or MP4 link"/></label>
+          <label>Upload video (optional)<input type="file" accept="video/mp4,video/webm,video/quicktime" onChange={(e) => setVideoFile(e.target.files?.[0] || null)}/></label>
+          <label>Resource URL (optional)<input type="url" value={resourceUrl} onChange={(e) => setResourceUrl(e.target.value)} placeholder="PDF or learning material link"/></label>
+          <label>Upload PDF / document (optional)<input type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,image/png,image/jpeg" onChange={(e) => setResourceFile(e.target.files?.[0] || null)}/></label>
           <label>Duration (minutes)<input type="number" min="0" value={duration} onChange={(e) => setDuration(e.target.value)} placeholder="e.g. 20"/></label>
-          <button className="lms-primary-button" disabled={busy || !lessonModule}>Save lesson as draft</button>
+          <button className="lms-primary-button" disabled={busy || !lessonModule}><Upload size={15}/> {busy ? 'Saving…' : 'Save lesson as draft'}</button>
         </form>
       </div>}
       <div className="lms-learning-layout">
         <div className="lms-module-list">
           <div className="lms-learning-list-heading"><strong>{courseTitle}</strong><span>{selectedCourseModules.length} modules</span></div>
-          {selectedCourseModules.length === 0 ? <p className="lms-muted">No modules have been added to this course yet.</p> : selectedCourseModules.map((module) => {
-            const moduleLessons = lessons.filter((lesson) => lesson.module_id === module.id && (isAdmin || lesson.is_published))
-            return <div className="lms-module" key={module.id}>
-              <div className="lms-module-title"><strong>{module.title}</strong>{module.description && <small>{module.description}</small>}</div>
-              {moduleLessons.length === 0 ? <p className="lms-muted lms-empty-lesson">No {isAdmin ? 'lessons' : 'published lessons'} in this module yet.</p> : moduleLessons.map((lesson) => <div className="lms-lesson-row" key={lesson.id}>
-                <button className={'lms-lesson-select ' + (selectedLesson === lesson.id ? 'selected' : '')} onClick={() => setSelectedLesson(lesson.id)}>
-                  {completedIds.has(lesson.id) ? <CheckCircle2 size={16}/> : <CirclePlay size={16}/>}
-                  <span>{lesson.title}<small>{lesson.duration_minutes ? lesson.duration_minutes + ' min' : 'Lesson'}{isAdmin && !lesson.is_published ? ' · Draft' : ''}{isAdmin ? ' · ' + progress.filter((item) => item.lesson_id === lesson.id).length + ' completions' : ''}</small></span>
-                </button>
-                {isAdmin && <button className="lms-publish-button" disabled={busy} onClick={() => togglePublish(lesson)}>{lesson.is_published ? 'Unpublish' : 'Publish'}</button>}
-              </div>)}
-            </div>
-          })}
+          {selectedCourseModules.length === 0 ? <p className="lms-muted">No modules have been added to this course yet.</p> : selectedCourseModules.map((module) => <div className="lms-module" key={module.id}>
+            {editingModule === module.id ? <div className="lms-inline-edit"><input value={editTitle} onChange={(e) => setEditTitle(e.target.value)}/><textarea value={editDescription} onChange={(e) => setEditDescription(e.target.value)}/><button onClick={() => saveModuleEdit(module)} disabled={busy}>Save</button><button onClick={() => setEditingModule('')}>Cancel</button></div> : <div className="lms-module-title"><strong>{module.title}</strong>{module.description && <small>{module.description}</small>}{isAdmin && <div className="lms-manage-actions"><button onClick={() => startEditModule(module)} aria-label="Edit module"><Pencil size={13}/> Edit</button><button onClick={() => removeModule(module)} aria-label="Delete module"><Trash2 size={13}/> Delete</button></div>}</div>}
+            {lessons.filter((lesson) => lesson.module_id === module.id && (isAdmin || lesson.is_published)).length === 0 ? <p className="lms-muted lms-empty-lesson">No {isAdmin ? 'lessons' : 'published lessons'} in this module yet.</p> : lessons.filter((lesson) => lesson.module_id === module.id && (isAdmin || lesson.is_published)).map((lesson) => <div className="lms-lesson-row" key={lesson.id}>
+              <button className={'lms-lesson-select ' + (selectedLesson === lesson.id ? 'selected' : '')} onClick={() => { setSelectedLesson(lesson.id); setEditingLesson('') }}>
+                {completedIds.has(lesson.id) ? <CheckCircle2 size={16}/> : <CirclePlay size={16}/>}
+                <span>{lesson.title}<small>{lesson.duration_minutes ? lesson.duration_minutes + ' min' : 'Lesson'}{isAdmin && !lesson.is_published ? ' · Draft' : ''}{isAdmin ? ' · ' + progress.filter((item) => item.lesson_id === lesson.id).length + ' completions' : ''}</small></span>
+              </button>
+              {isAdmin && <div className="lms-manage-actions"><button onClick={() => startEditLesson(lesson)} aria-label="Edit lesson"><Pencil size={13}/></button><button onClick={() => removeLesson(lesson)} aria-label="Delete lesson"><Trash2 size={13}/></button><button className="lms-publish-button" disabled={busy} onClick={() => togglePublish(lesson)}>{lesson.is_published ? 'Unpublish' : 'Publish'}</button></div>}
+            </div>)}
+          </div>)}
         </div>
         <div className="lms-lesson-viewer">
-          {!currentLesson || (!isAdmin && !currentLesson.is_published) ? <div className="lms-lesson-placeholder"><Video size={28}/><strong>Select a lesson</strong><span>Lesson content and learning resources will appear here.</span></div> : <>
+          {editingLesson && currentLesson?.id === editingLesson ? <div className="lms-inline-edit"><h4>Edit lesson</h4><label>Title<input value={editTitle} onChange={(e) => setEditTitle(e.target.value)}/></label><label>Notes<textarea value={editContent} onChange={(e) => setEditContent(e.target.value)}/></label><label>Video URL / stored file<input value={editVideo} onChange={(e) => setEditVideo(e.target.value)}/></label><label>Resource URL / stored file<input value={editResource} onChange={(e) => setEditResource(e.target.value)}/></label><label>Duration (minutes)<input type="number" min="0" value={editDuration} onChange={(e) => setEditDuration(e.target.value)}/></label><button className="lms-primary-button" onClick={() => saveLessonEdit(currentLesson)} disabled={busy}>Save changes</button><button onClick={() => setEditingLesson('')}>Cancel</button></div> : !currentLesson || (!isAdmin && !currentLesson.is_published) ? <div className="lms-lesson-placeholder"><Video size={28}/><strong>Select a lesson</strong><span>Lesson content and learning resources will appear here.</span></div> : <>
             <div className="lms-lesson-viewer-heading"><span className="lms-eyebrow">Lesson content</span><h4>{currentLesson.title}</h4>{currentLesson.duration_minutes ? <small>{currentLesson.duration_minutes} minutes</small> : null}</div>
             {embedUrl && <div className="lms-video-frame"><iframe src={embedUrl} title={currentLesson.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen loading="lazy"/></div>}
-            {currentLesson.video_url && !embedUrl && <a className="lms-resource-link" href={currentLesson.video_url} target="_blank" rel="noreferrer"><Video size={16}/> Open lesson video</a>}
+            {resolvedVideo && !embedUrl && <a className="lms-resource-link" href={resolvedVideo} target="_blank" rel="noreferrer"><Video size={16}/> Open lesson video</a>}
             {currentLesson.content && <div className="lms-lesson-notes">{currentLesson.content}</div>}
-            {currentLesson.resource_url && <a className="lms-resource-link" href={currentLesson.resource_url} target="_blank" rel="noreferrer"><FileText size={16}/> Open lesson resource</a>}
+            {resolvedResource && <a className="lms-resource-link" href={resolvedResource} target="_blank" rel="noreferrer"><FileText size={16}/> Open lesson resource</a>}
             {!isAdmin && <button className="lms-primary-button lms-complete-button" disabled={busy || completedIds.has(currentLesson.id)} onClick={() => markComplete(currentLesson)}>{completedIds.has(currentLesson.id) ? 'Lesson completed' : 'Mark lesson as complete'}</button>}
           </>}
         </div>
       </div>
+      {isAdmin && <section className="lms-progress-monitor"><div className="lms-learning-list-heading"><strong><Users size={16}/> Learner progress · {courseTitle}</strong><span>{activeCourseEnrollments.length} active learners</span></div>{progressByStudent.length ? progressByStudent.map((item) => <div className="lms-student-progress" key={item.id}><div><strong>{item.name}</strong><small>{item.done} / {item.total} lessons completed</small></div><b>{item.percent}%</b><div className="lms-progress-track"><span style={{ width: item.percent + '%' }}/></div></div>) : <p className="lms-muted">No active learners are enrolled in this course yet.</p>}</section>}
     </>}
   </section>
 }
