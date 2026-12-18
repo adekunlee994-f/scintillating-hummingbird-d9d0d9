@@ -4,6 +4,7 @@ import { BookOpen, CheckCircle2, CirclePlay, FileText, Plus, Video, Pencil, Tras
 import { deleteLmsFile, deleteRow, insertRow, queryTable, signedLmsFileUrl, updateRow, uploadLmsFile } from '@/lib/lms'
 import { LmsQuizCenter } from '@/components/LmsQuizCenter'
 import { LmsAssignmentCenter } from '@/components/LmsAssignmentCenter'
+import { LmsGradebook } from '@/components/LmsGradebook'
 
 type Session = { access_token: string; refresh_token: string; expires_at?: number; user: { id: string; email?: string } }
 type Course = { id: string; slug: string; title: string; category: string }
@@ -315,5 +316,6 @@ export function LmsLearningHub({ session, isAdmin, enrollments, courses }: { ses
     </>}
     {selectedCourse && <LmsQuizCenter session={session} isAdmin={isAdmin} modules={modules} selectedCourse={selectedCourse}/>}
     {selectedCourse && <LmsAssignmentCenter session={session} isAdmin={isAdmin} modules={modules} selectedCourse={selectedCourse}/>}
+    <LmsGradebook session={session} isAdmin={isAdmin} courses={availableCourses} modules={modules}/>
   </section>
 }
