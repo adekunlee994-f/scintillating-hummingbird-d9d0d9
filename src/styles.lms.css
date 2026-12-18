@@ -238,3 +238,35 @@
  .lms-learning-hub nav[aria-label="LMS sections"] button{padding:8px 10px!important;font-size:11px!important}
 }
 @media(prefers-reduced-motion:reduce){.lms-primary-button{transition:none}}
+
+
+/* Mobile layout correction: full-width shell, usable filters and admissions data */
+html,body,#root{width:100%;min-width:320px;max-width:100%;margin:0}
+.lms-page{display:block;width:100%;min-width:0;max-width:none;margin:0;overflow-x:clip}
+.lms-header{display:flex;width:100%;max-width:none;min-width:0;box-sizing:border-box}
+.lms-content{display:block;max-width:1160px;min-width:0}
+.lms-dashboard,.lms-panel,.lms-learning-hub,.lms-section-heading,.lms-gradebook-filters{min-width:0}
+.lms-gradebook-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:.8rem}
+.lms-gradebook-filters label{display:grid;width:100%;min-width:0;max-width:none;gap:.4rem}
+.lms-gradebook-filters input,.lms-gradebook-filters select{display:block;width:100%;min-width:0;max-width:100%;height:46px;box-sizing:border-box;padding:.7rem .8rem;border:1px solid #d7dfeb;border-radius:11px;background:#fff;color:#172b52;font:500 16px 'DM Sans',sans-serif}
+.lms-gradebook-table-wrap{width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch}
+.lms-gradebook-table{width:100%;min-width:760px;table-layout:auto}
+.lms-gradebook-table th,.lms-gradebook-table td{padding:.8rem .85rem;line-height:1.5;overflow-wrap:anywhere}
+.lms-gradebook-table td select{max-width:150px;min-height:40px;padding:.5rem;border:1px solid #d7dfeb;border-radius:9px;background:#fff;font-size:14px}
+@media(max-width:600px){
+ html,body,#root{width:100%;min-width:320px;overflow-x:hidden}
+ .lms-page{width:100%;min-width:0;max-width:none;overflow-x:hidden}
+ .lms-header{width:100%;height:64px;padding-inline:14px;justify-content:space-between;gap:8px}
+ .lms-brand{flex:1 1 auto;min-width:0}
+ .lms-back{flex:0 0 auto}
+ .lms-content{width:calc(100% - 24px);max-width:none;margin-inline:auto}
+ .lms-gradebook-filters{grid-template-columns:minmax(0,1fr);gap:.7rem}
+ .lms-gradebook-filters label{width:100%;min-width:0}
+ .lms-gradebook-filters input,.lms-gradebook-filters select{width:100%;height:48px;font-size:16px}
+ .lms-gradebook-table-wrap{margin:0;border-radius:12px}
+ .lms-gradebook-table{min-width:760px;font-size:.72rem}
+ .lms-gradebook-table th,.lms-gradebook-table td{padding:.75rem .7rem}
+ .lms-gradebook-table td select{min-width:120px}
+ .lms-section-heading{flex-wrap:wrap}
+ .lms-section-heading>.lms-primary-button{width:auto;max-width:100%}
+}
