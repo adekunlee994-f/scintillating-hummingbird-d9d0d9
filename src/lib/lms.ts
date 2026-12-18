@@ -193,3 +193,16 @@ export async function deleteRow(table: string, session: LmsSession, id: string) 
     throw new Error('No record was deleted. Check that you are signed in with the administrator account and that your admin role is active.')
   }
 }
+
+
+export async function callLmsRpc<T>(functionName: string, session: LmsSession, args: Record<string, unknown>): Promise<T> {
+  if (!projectUrl) throw new Error('Supabase URL is missing.')
+  const response = await fetch(projectUrl + '/rest/v1/rpc/' + functionName, {
+    method: 'POST',
+    headers: headers(session.access_token),
+    body: JSON.stringify(args),
+  })
+  const data = await response.json().catch(() => ({}))
+  if (!response.ok) throw new Error(data.message || data.details || 'The requested LMS action could not be completed.')
+  return data as T
+}
