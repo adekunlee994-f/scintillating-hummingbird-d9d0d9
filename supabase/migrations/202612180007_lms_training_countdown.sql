@@ -9,7 +9,12 @@ language plpgsql
 set search_path = public
 as $$
 begin
-  if new.status = 'active' and (tg_op = 'INSERT' or old.status is distinct from 'active') then
+  if tg_op = 'INSERT' then
+    if new.status = 'active' then
+      new.activated_at := now();
+      new.training_ends_at := now() + interval '4 months';
+    end if;
+  elsif new.status = 'active' and old.status is distinct from 'active' then
     new.activated_at := now();
     new.training_ends_at := now() + interval '4 months';
   elsif new.status <> 'active' then
