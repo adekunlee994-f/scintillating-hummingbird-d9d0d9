@@ -172,6 +172,7 @@ function LmsPage() {
     return (!enquiryDateFrom || submittedDate >= enquiryDateFrom) && (!enquiryDateTo || submittedDate <= enquiryDateTo)
   })
   const enquiryCounts = { total: dateFilteredEnquiries.length, new: dateFilteredEnquiries.filter((item) => item.status === 'new').length, contacted: dateFilteredEnquiries.filter((item) => item.status === 'contacted').length, registered: dateFilteredEnquiries.filter((item) => item.status === 'registered').length, rejected: dateFilteredEnquiries.filter((item) => item.status === 'rejected').length }
+  const enquiryConversionRate = enquiryCounts.total ? Math.round((enquiryCounts.registered / enquiryCounts.total) * 1000) / 10 : 0
   const filteredEnquiries = dateFilteredEnquiries.filter((item) => {
     const term = enquirySearch.trim().toLowerCase()
     const matchesSearch = !term || [item.full_name, item.phone, item.email, item.course].some((value) => value?.toLowerCase().includes(term))
@@ -205,6 +206,7 @@ function LmsPage() {
             <div className="lms-stat"><BookOpen/><strong>{enquiryCounts.new}</strong><span>New enquiries</span></div>
             <div className="lms-stat"><CheckCircle2/><strong>{enquiryCounts.contacted}</strong><span>Contacted</span></div>
             <div className="lms-stat"><GraduationCap/><strong>{enquiryCounts.registered}</strong><span>Registered</span></div>
+            <div className="lms-stat"><CheckCircle2/><strong>{enquiryConversionRate}%</strong><span>Enquiry conversion rate</span></div>
           </div>
           <p className="lms-muted">Rejected enquiries: {enquiryCounts.rejected}</p>
           <div className="lms-gradebook-filters">
