@@ -17,6 +17,7 @@ type Profile = { id: string; full_name: string; phone: string | null; learning_f
 type Enrollment = { id: string; student_id: string; course_id: string; delivery_mode: string; status: string; payment_status: string; enrolled_at: string; activated_at: string | null; training_ends_at: string | null; courses?: { title: string; slug: string } }
 type Role = { role: string }
 type TutorAssignment = { course_id: string }
+type Enquiry = { id: string; full_name: string; phone: string; email: string; course: string; learning_format: string; experience_level: string; goals: string | null; source_page: string | null; created_at: string; status: 'new' | 'contacted' | 'registered' | 'rejected' }
 
 function LmsPage() {
   const [session, setSession] = useState<Session | null>(null)
@@ -40,6 +41,10 @@ function LmsPage() {
   const [manualStudentId, setManualStudentId] = useState('')
   const [manualCourseId, setManualCourseId] = useState('')
   const [manualFormat, setManualFormat] = useState('online')
+  const [enquiries, setEnquiries] = useState<Enquiry[]>([])
+  const [enquirySearch, setEnquirySearch] = useState('')
+  const [enquiryStatus, setEnquiryStatus] = useState('all')
+  const [enquiryCourse, setEnquiryCourse] = useState('all')
 
   async function loadPortal(activeSession: Session) {
     const user = await currentUser(activeSession)
@@ -54,7 +59,9 @@ function LmsPage() {
     const assignments = tutor
       ? await queryTable<TutorAssignment[]>('course_tutors', activeSession, `select=course_id&tutor_id=eq.${user.id}`)
       : []
+    const enquiryRows = admin ? await queryTable<Enquiry[]>('academy_registration_enquiries', activeSession, 'select=*&order=created_at.desc') : []
     const assignedCourseIds = new Set(assignments.map((assignment) => assignment.course_id))
+    setEnquiries(enquiryRows)
     setProfile(profiles[0] || null)
     setIsAdmin(admin)
     setIsTutor(tutor)
@@ -116,6 +123,25 @@ function LmsPage() {
     finally { setBusy(false) }
   }
 
+  async function updateEnquiryStatus(id: string, status: Enquiry['status']) {
+    if (!session || !isAdmin) return
+    setBusy(true); setError(''); setNotice('')
+    try {
+      await updateRow('academy_registration_enquiries', session, id, { status })
+      setEnquiries((current) => current.map((item) => item.id === id ? { ...item, status } : item))
+      setNotice('Registration enquiry status updated.')
+    } catch (e) { setError(e instanceof Error ? e.message : 'Could not update enquiry status.') }
+    finally { setBusy(false) }
+  }
+
+  function exportEnquiries() {
+    const columns: (keyof Enquiry)[] = ['full_name','phone','email','course','learning_format','experience_level','goals','status','source_page','created_at']
+    const csvCell = (value: unknown) => '"' + String(value ?? '').replace(/"/g, '""') + '"'
+    const csv = [columns.join(','), ...filteredEnquiries.map((row) => columns.map((key) => csvCell(row[key])).join(','))].join('\r\n')
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }))
+    const anchor = document.createElement('a'); anchor.href = url; anchor.download = 'adek-studio-academy-registration-enquiries.csv'; anchor.click(); URL.revokeObjectURL(url)
+  }
+
   async function addManualEnrollment(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!session || !manualStudentId || !manualCourseId) return
@@ -138,6 +164,12 @@ function LmsPage() {
 
   const courseById = useMemo(() => new Map(courses.map((course) => [course.id, course])), [courses])
   const activeCount = enrollments.filter((item) => item.status === 'active').length
+  const enquiryCourses = [...new Set(enquiries.map((item) => item.course).filter(Boolean))].sort()
+  const filteredEnquiries = enquiries.filter((item) => {
+    const term = enquirySearch.trim().toLowerCase()
+    const matchesSearch = !term || [item.full_name, item.phone, item.email, item.course].some((value) => value?.toLowerCase().includes(term))
+    return matchesSearch && (enquiryStatus === 'all' || item.status === enquiryStatus) && (enquiryCourse === 'all' || item.course === enquiryCourse)
+  })
 
   return <main className="lms-page">
     <header className="lms-header"><Link to="/" className="lms-brand"><span className="lms-brand-mark">A</span><span><strong>ADEK Studio Academy</strong><small>Learning portal</small></span></Link><Link to="/" className="lms-back"><ArrowLeft size={16}/> Main website</Link></header>
@@ -159,6 +191,16 @@ function LmsPage() {
       </div> : <div className="lms-dashboard">
         <div className="lms-welcome"><div><span className="lms-eyebrow">{isAdmin ? 'Academy administration' : isTutor ? 'Tutor workspace' : 'Student dashboard'}</span><h2>Welcome{profile?.full_name ? `, ${profile.full_name.split(' ')[0]}` : ''}.</h2><p>{isAdmin ? 'Review enrolments and manage learner access.' : isTutor ? 'Manage learning for your assigned courses.' : 'Your learning journey is all in one place.'}</p></div><button className="lms-logout" onClick={handleLogout} disabled={busy}><LogOut size={16}/> Sign out</button></div>
         <div className="lms-stat-grid"><div className="lms-stat"><BookOpen/><strong>{enrollments.length}</strong><span>{isAdmin ? 'Enrolment records' : isTutor ? 'Assigned course enrolments' : 'My enrolments'}</span></div><div className="lms-stat"><CheckCircle2/><strong>{activeCount}</strong><span>Active enrolments</span></div><div className="lms-stat"><Users/><strong>{courses.length}</strong><span>Published courses</span></div></div>
+        {isAdmin && <section className="lms-panel">
+          <div className="lms-section-heading"><div><span className="lms-eyebrow">Admissions</span><h3>Registration enquiries</h3></div><button className="lms-primary-button" type="button" onClick={exportEnquiries} disabled={filteredEnquiries.length === 0}>Export CSV</button></div>
+          <div className="lms-gradebook-filters">
+            <label>Search applicants<input value={enquirySearch} onChange={(e) => setEnquirySearch(e.target.value)} placeholder="Name, phone, email or course"/></label>
+            <label>Filter by status<select value={enquiryStatus} onChange={(e) => setEnquiryStatus(e.target.value)}><option value="all">All statuses</option><option value="new">New</option><option value="contacted">Contacted</option><option value="registered">Registered</option><option value="rejected">Rejected</option></select></label>
+            <label>Filter by course<select value={enquiryCourse} onChange={(e) => setEnquiryCourse(e.target.value)}><option value="all">All courses</option>{enquiryCourses.map((course) => <option key={course} value={course}>{course}</option>)}</select></label>
+          </div>
+          <p className="lms-muted">Showing {filteredEnquiries.length} of {enquiries.length} enquiries.</p>
+          {filteredEnquiries.length === 0 ? <p className="lms-muted">No registration enquiries match these filters.</p> : <div className="lms-gradebook-table-wrap"><table className="lms-gradebook-table"><thead><tr><th>Applicant</th><th>Course & format</th><th>Experience / goals</th><th>Submitted</th><th>Status</th></tr></thead><tbody>{filteredEnquiries.map((item) => <tr key={item.id}><td><strong>{item.full_name}</strong><br/><a href={'tel:' + item.phone}>{item.phone}</a><br/><a href={'mailto:' + item.email}>{item.email}</a></td><td>{item.course}<br/><small>{item.learning_format}</small></td><td>{item.experience_level}<br/><small>{item.goals || 'No additional goals provided'}</small></td><td>{new Date(item.created_at).toLocaleDateString()}</td><td><select aria-label={'Status for ' + item.full_name} value={item.status} disabled={busy} onChange={(e) => updateEnquiryStatus(item.id, e.target.value as Enquiry['status'])}><option value="new">New</option><option value="contacted">Contacted</option><option value="registered">Registered</option><option value="rejected">Rejected</option></select></td></tr>)}</tbody></table></div>}
+        </section>}
         {!isAdmin && !isTutor && <section className="lms-panel"><div className="lms-section-heading"><div><span className="lms-eyebrow">Find your next course</span><h3>Request enrolment</h3></div></div><form className="lms-enrol-form" onSubmit={requestEnrollment}><label>Choose a course<select required value={selectedCourse} onChange={(e) => setSelectedCourse(e.target.value)}><option value="">Select a course</option>{courses.map((course) => <option key={course.id} value={course.id}>{course.title}</option>)}</select></label><label>Learning format<select value={selectedFormat} onChange={(e) => setSelectedFormat(e.target.value)}><option value="online">Online</option><option value="onsite">Onsite</option></select></label><button className="lms-primary-button" disabled={busy || !selectedCourse}>Send enrolment request</button></form>{courses.length === 0 && <p className="lms-muted">No courses have been published in the LMS yet. The academy administrator will add them shortly.</p>}</section>}
         <section className="lms-panel"><div className="lms-section-heading"><div><span className="lms-eyebrow">{isAdmin ? 'Learner management' : 'Your training'}</span><h3>{isAdmin ? 'Enrolment requests' : 'My courses'}</h3></div></div>{enrollments.length === 0 ? <p className="lms-muted">No enrolments yet. Choose a course above to get started.</p> : <div className="lms-enrol-list">{enrollments.map((item) => {const course = item.courses || courseById.get(item.course_id);return <article className="lms-enrol-row" key={item.id}><div className="lms-course-icon"><BookOpen/></div><div className="lms-enrol-main"><strong>{course?.title || 'Course enrolment'}</strong><span>{item.delivery_mode} learning · Requested {new Date(item.enrolled_at).toLocaleDateString()}</span>{isAdmin && <small>Student ID: {item.student_id}</small>}</div><div className="lms-statuses"><span className={`lms-status status-${item.status}`}>{item.status}</span><span className={`lms-status status-${item.payment_status}`}>{item.payment_status}</span></div>{!isAdmin && item.status === 'active' && item.training_ends_at && <div className="lms-training-countdown" style={{display:"flex",flexDirection:"column",gap:"3px",minWidth:"112px",padding:"10px 14px",borderRadius:"10px",background:"#eef4ff",border:"1px solid #cbdaf5",textAlign:"center"}}><strong style={{fontSize:"1.5rem",lineHeight:1.2,color:"#123b78"}}>{Math.max(0, Math.ceil((new Date(item.training_ends_at).getTime() - Date.now()) / 86400000))}</strong><span style={{fontSize:".78rem",fontWeight:700,color:"#243b60"}}>days remaining</span><small style={{fontSize:".7rem",color:"#52627a"}}>Ends {new Date(item.training_ends_at).toLocaleDateString()}</small></div>}{isAdmin && item.status === 'active' && item.training_ends_at && <small className="lms-training-admin-date">Training ends {new Date(item.training_ends_at).toLocaleDateString()}</small>}{isAdmin && <div className="lms-admin-actions">{item.status !== 'active' && <button disabled={busy} onClick={() => updateEnrollment(item.id,{status:'active'})}>Activate</button>}{item.payment_status !== 'paid' && <button disabled={busy} onClick={() => updateEnrollment(item.id,{payment_status:'paid'})}>Mark paid</button>}</div>}</article>})}</div>}</section>
         {isAdmin && <section className="lms-panel"><div className="lms-section-heading"><div><span className="lms-eyebrow">Assisted admission</span><h3>Manually enrol a student</h3></div><ShieldCheck/></div><p className="lms-muted">Use the student's Supabase user ID. This is intended for admissions staff creating an enrolment after verifying the learner's account.</p><form className="lms-enrol-form lms-manual-form" onSubmit={addManualEnrollment}><label>Student user ID<input required value={manualStudentId} onChange={(e) => setManualStudentId(e.target.value)} placeholder="Paste the student's UUID"/></label><label>Course<select required value={manualCourseId} onChange={(e) => setManualCourseId(e.target.value)}><option value="">Select a course</option>{courses.map((course) => <option key={course.id} value={course.id}>{course.title}</option>)}</select></label><label>Learning format<select value={manualFormat} onChange={(e) => setManualFormat(e.target.value)}><option value="online">Online</option><option value="onsite">Onsite</option></select></label><button className="lms-primary-button" disabled={busy}>Create manual enrolment</button></form></section>}
