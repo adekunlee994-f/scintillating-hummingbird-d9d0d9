@@ -55,7 +55,9 @@ async function authRequest(path: string, body?: unknown) {
 }
 
 export async function signUp(email: string, password: string, fullName: string, phone: string, learningFormat: string) {
-  const data = await authRequest('signup', {
+  const redirectTo = typeof window !== 'undefined' ? `${window.location.origin}/lms` : undefined
+  const signupPath = redirectTo ? `signup?redirect_to=${encodeURIComponent(redirectTo)}` : 'signup'
+  const data = await authRequest(signupPath, {
     email, password,
     data: { full_name: fullName, phone, learning_format: learningFormat },
   })
