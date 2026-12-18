@@ -180,12 +180,16 @@ export async function deleteLmsFile(session: LmsSession, storedPath: string) {
 
 export async function deleteRow(table: string, session: LmsSession, id: string) {
   if (!projectUrl) throw new Error('Supabase URL is missing.')
-  const response = await fetch(projectUrl + '/rest/v1/' + table + '?id=eq.' + encodeURIComponent(id), {
+  const response = await fetch(projectUrl + '/rest/v1/' + table + '?id=eq.' + encodeURIComponent(id) + '&select=id', {
     method: 'DELETE',
-    headers: headers(session.access_token, { Prefer: 'return=minimal' }),
+    headers: headers(session.access_token, { Prefer: 'return=representation' }),
   })
   if (!response.ok) {
-    const data = await response.json()
+    const data = await response.json().catch(() => ({}))
     throw new Error(data.message || data.details || 'Could not delete this record.')
+  }
+  const deleted = await response.json().catch(() => [])
+  if (!Array.isArray(deleted) || deleted.length === 0) {
+    throw new Error('No record was deleted. Check that you are signed in with the administrator account and that your admin role is active.')
   }
 }
