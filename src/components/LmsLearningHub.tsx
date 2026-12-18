@@ -6,6 +6,7 @@ import { LmsQuizCenter } from '@/components/LmsQuizCenter'
 import { LmsAssignmentCenter } from '@/components/LmsAssignmentCenter'
 import { LmsGradebook } from '@/components/LmsGradebook'
 import { LmsCertificates } from '@/components/LmsCertificates'
+import { LmsLiveClasses } from '@/components/LmsLiveClasses'
 
 type Session = { access_token: string; refresh_token: string; expires_at?: number; user: { id: string; email?: string } }
 type Course = { id: string; slug: string; title: string; category: string }
@@ -61,7 +62,7 @@ export function LmsLearningHub({ session, isAdmin, isTutor = false, enrollments,
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
-  const [activeLmsTab, setActiveLmsTab] = useState<'learning' | 'quizzes' | 'assignments' | 'grades' | 'certificates'>('learning')
+  const [activeLmsTab, setActiveLmsTab] = useState<'learning' | 'live-classes' | 'quizzes' | 'assignments' | 'grades' | 'certificates'>('learning')
 
   const activeCourseIds = useMemo(() => new Set(enrollments.filter((item) => item.status === 'active').map((item) => item.course_id)), [enrollments])
   const availableCourses = isAdmin ? courses : courses.filter((course) => activeCourseIds.has(course.id))
@@ -247,6 +248,7 @@ export function LmsLearningHub({ session, isAdmin, isTutor = false, enrollments,
     <nav aria-label="LMS sections" style={{display:'flex',flexWrap:'wrap',alignItems:'center',gap:'10px',margin:'18px 0 22px',padding:'12px',background:'#f5f7fb',border:'1px solid #dce3ee',borderRadius:'12px'}}>
       {([
         ['learning', 'Learning'],
+        ['live-classes', 'One-on-One Classes'],
         ['quizzes', 'Quizzes'],
         ['assignments', 'Assignments'],
         ['grades', 'Gradebook'],
@@ -325,6 +327,7 @@ export function LmsLearningHub({ session, isAdmin, isTutor = false, enrollments,
       </div>
       {isAdmin && <section className="lms-progress-monitor"><div className="lms-learning-list-heading"><strong><Users size={16}/> Learner progress · {courseTitle}</strong><span>{activeCourseEnrollments.length} active learners</span></div>{progressByStudent.length ? progressByStudent.map((item) => <div className="lms-student-progress" key={item.id}><div><strong>{item.name}</strong><small>{item.done} / {item.total} lessons completed</small></div><b>{item.percent}%</b><div className="lms-progress-track"><span style={{ width: item.percent + '%' }}/></div></div>) : <p className="lms-muted">No active learners are enrolled in this course yet.</p>}</section>}
     </>)}
+    {activeLmsTab === 'live-classes' && <LmsLiveClasses session={session} isAdmin={isAdmin} isTutor={isTutor} enrollments={enrollments} courses={availableCourses}/>}
     {activeLmsTab === 'quizzes' && selectedCourse && <LmsQuizCenter session={session} isAdmin={isAdmin} modules={modules} selectedCourse={selectedCourse}/>}
     {activeLmsTab === 'assignments' && selectedCourse && <LmsAssignmentCenter session={session} isAdmin={isAdmin} modules={modules} selectedCourse={selectedCourse}/>}
     {activeLmsTab === 'grades' && <LmsGradebook session={session} isAdmin={isAdmin} courses={availableCourses} modules={modules}/>}
