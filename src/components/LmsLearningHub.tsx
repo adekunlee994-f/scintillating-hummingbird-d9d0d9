@@ -8,7 +8,7 @@ type Course = { id: string; slug: string; title: string; category: string }
 type Enrollment = { id: string; student_id: string; course_id: string; status: string; payment_status: string }
 type Module = { id: string; course_id: string; title: string; description: string; sort_order: number }
 type Lesson = { id: string; module_id: string; title: string; content: string; video_url: string | null; resource_url: string | null; duration_minutes: number | null; sort_order: number; is_published: boolean }
-type Progress = { id: string; lesson_id: string; completed_at: string }
+type Progress = { id: string; student_id: string; lesson_id: string; completed_at: string }
 
 function videoEmbed(url: string) {
   try {
@@ -54,7 +54,7 @@ export function LmsLearningHub({ session, isAdmin, enrollments, courses }: { ses
     const results = await Promise.all([
       queryTable<Module[]>('course_modules', session, 'select=id,course_id,title,description,sort_order&order=sort_order.asc'),
       queryTable<Lesson[]>('lessons', session, 'select=id,module_id,title,content,video_url,resource_url,duration_minutes,sort_order,is_published&order=sort_order.asc'),
-      isAdmin ? Promise.resolve([] as Progress[]) : queryTable<Progress[]>('lesson_progress', session, 'select=id,lesson_id,completed_at&student_id=eq.' + session.user.id),
+      queryTable<Progress[]>('lesson_progress', session, isAdmin ? 'select=id,student_id,lesson_id,completed_at' : 'select=id,student_id,lesson_id,completed_at&student_id=eq.' + session.user.id),
     ])
     setModules(results[0]); setLessons(results[1]); setProgress(results[2])
   }
@@ -64,7 +64,7 @@ export function LmsLearningHub({ session, isAdmin, enrollments, courses }: { ses
     Promise.all([
       queryTable<Module[]>('course_modules', session, 'select=id,course_id,title,description,sort_order&order=sort_order.asc'),
       queryTable<Lesson[]>('lessons', session, 'select=id,module_id,title,content,video_url,resource_url,duration_minutes,sort_order,is_published&order=sort_order.asc'),
-      isAdmin ? Promise.resolve([] as Progress[]) : queryTable<Progress[]>('lesson_progress', session, 'select=id,lesson_id,completed_at&student_id=eq.' + session.user.id),
+      isAdmin ? Promise.resolve([] as Progress[]) : queryTable<Progress[]>('lesson_progress', session, 'select=id,student_id,lesson_id,completed_at&student_id=eq.' + session.user.id),
     ]).then(([moduleRows, lessonRows, progressRows]) => {
       if (!mounted) return
       setModules(moduleRows); setLessons(lessonRows); setProgress(progressRows)
@@ -127,7 +127,7 @@ export function LmsLearningHub({ session, isAdmin, enrollments, courses }: { ses
     {notice && <div className="lms-alert lms-alert-success" role="status">{notice}</div>}
     {availableCourses.length === 0 ? <p className="lms-muted">{isAdmin ? 'No published courses are available to manage.' : 'Your lessons will appear here after the academy activates your enrolment.'}</p> : <>
       <label className="lms-course-picker">{isAdmin ? 'Choose a course to manage' : 'Choose an active course'}
-        <select value={selectedCourse} onChange={(e) => { setSelectedCourse(e.target.value); setSelectedLesson('') }}>
+        <select value={selectedCourse} onChange={(e) => { setSelectedCourse(e.target.value); setSelectedLesson(''); setLessonModule('') }}>
           {availableCourses.map((course) => <option key={course.id} value={course.id}>{course.title}</option>)}
         </select>
       </label>
@@ -159,7 +159,7 @@ export function LmsLearningHub({ session, isAdmin, enrollments, courses }: { ses
               {moduleLessons.length === 0 ? <p className="lms-muted lms-empty-lesson">No {isAdmin ? 'lessons' : 'published lessons'} in this module yet.</p> : moduleLessons.map((lesson) => <div className="lms-lesson-row" key={lesson.id}>
                 <button className={'lms-lesson-select ' + (selectedLesson === lesson.id ? 'selected' : '')} onClick={() => setSelectedLesson(lesson.id)}>
                   {completedIds.has(lesson.id) ? <CheckCircle2 size={16}/> : <CirclePlay size={16}/>}
-                  <span>{lesson.title}<small>{lesson.duration_minutes ? lesson.duration_minutes + ' min' : 'Lesson'}{isAdmin && !lesson.is_published ? ' · Draft' : ''}</small></span>
+                  <span>{lesson.title}<small>{lesson.duration_minutes ? lesson.duration_minutes + ' min' : 'Lesson'}{isAdmin && !lesson.is_published ? ' · Draft' : ''}{isAdmin ? ' · ' + progress.filter((item) => item.lesson_id === lesson.id).length + ' completions' : ''}</small></span>
                 </button>
                 {isAdmin && <button className="lms-publish-button" disabled={busy} onClick={() => togglePublish(lesson)}>{lesson.is_published ? 'Unpublish' : 'Publish'}</button>}
               </div>)}
