@@ -65,6 +65,12 @@ export async function signUp(email: string, password: string, fullName: string, 
   return data as LmsSession
 }
 
+export async function requestPasswordReset(email: string) {
+  const redirectTo = typeof window !== 'undefined' ? window.location.origin + '/lms?reset-password=true' : undefined
+  const path = redirectTo ? 'recover?redirect_to=' + encodeURIComponent(redirectTo) : 'recover'
+  await authRequest(path, { email })
+}
+
 export async function signIn(email: string, password: string) {
   const data = await authRequest('token?grant_type=password', { email, password })
   saveSession(normalizedSession(data))
