@@ -64,7 +64,7 @@ export function LmsLearningHub({ session, isAdmin, enrollments, courses }: { ses
     Promise.all([
       queryTable<Module[]>('course_modules', session, 'select=id,course_id,title,description,sort_order&order=sort_order.asc'),
       queryTable<Lesson[]>('lessons', session, 'select=id,module_id,title,content,video_url,resource_url,duration_minutes,sort_order,is_published&order=sort_order.asc'),
-      isAdmin ? Promise.resolve([] as Progress[]) : queryTable<Progress[]>('lesson_progress', session, 'select=id,student_id,lesson_id,completed_at&student_id=eq.' + session.user.id),
+      queryTable<Progress[]>('lesson_progress', session, isAdmin ? 'select=id,student_id,lesson_id,completed_at' : 'select=id,student_id,lesson_id,completed_at&student_id=eq.' + session.user.id),
     ]).then(([moduleRows, lessonRows, progressRows]) => {
       if (!mounted) return
       setModules(moduleRows); setLessons(lessonRows); setProgress(progressRows)
@@ -112,7 +112,7 @@ export function LmsLearningHub({ session, isAdmin, enrollments, courses }: { ses
     setBusy(true); setError(''); setNotice('')
     try {
       await insertRow('lesson_progress', session, { student_id: session.user.id, lesson_id: lesson.id })
-      const rows = await queryTable<Progress[]>('lesson_progress', session, 'select=id,lesson_id,completed_at&student_id=eq.' + session.user.id)
+      const rows = await queryTable<Progress[]>('lesson_progress', session, 'select=id,student_id,lesson_id,completed_at&student_id=eq.' + session.user.id)
       setProgress(rows); setNotice('Lesson marked as complete.')
     } catch (e) { setError(e instanceof Error ? e.message : 'Could not save lesson progress.') }
     finally { setBusy(false) }
