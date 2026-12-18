@@ -15,8 +15,8 @@ export function LmsAssignmentCenter({session,isAdmin,modules,selectedCourse}:{se
  const [busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState('')
  const [fileUrls,setFileUrls]=useState<Record<string,string>>({})
  const courseModules=useMemo(()=>modules.filter(m=>m.course_id===selectedCourse),[modules,selectedCourse])
- const courseAssignments=assignments.filter(a=>courseModules.some(m=>m.id===a.module_id))
- const visible=isAdmin?courseAssignments:courseAssignments.filter(a=>a.is_published)
+ const courseAssignments=useMemo(()=>assignments.filter(a=>courseModules.some(m=>m.id===a.module_id)),[assignments,courseModules])
+ const visible=useMemo(()=>isAdmin?courseAssignments:courseAssignments.filter(a=>a.is_published),[isAdmin,courseAssignments])
  const active=visible.find(a=>a.id===selected)||null
  const mine=submissions.find(s=>s.assignment_id===selected&&s.student_id===session.user.id)||null
  const due=Boolean(active?.due_at&&new Date(active.due_at).getTime()<Date.now())
