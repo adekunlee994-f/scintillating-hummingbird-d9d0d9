@@ -19,7 +19,7 @@ create policy "Admins manage tutor onboarding" on public.tutor_onboarding for al
 grant select,insert,update on public.tutor_onboarding to authenticated;
 create or replace function public.protect_tutor_onboarding_review_fields() returns trigger language plpgsql security definer set search_path=public as $$
 begin
- if not public.is_admin() then
+ if not public.is_admin() and current_setting('app.tutor_onboarding_submit', true) is distinct from 'true' then
   if new.status in('submitted','cleared') or (new.status is distinct from old.status and new.status not in('in_progress','needs_changes')) then raise exception 'Only an administrator can change onboarding review status'; end if;
   new.admin_notes:=old.admin_notes; new.cleared_by:=old.cleared_by; new.cleared_at:=old.cleared_at; new.submitted_at:=old.submitted_at;
  end if;
@@ -36,6 +36,7 @@ begin
  if length(trim(v.qualifications_summary))<5 then raise exception 'Please provide your qualifications'; end if;
  if v.credential_file_path is null then raise exception 'Upload at least one qualification or certificate'; end if;
  if v.handbook_ack_at is null or v.conduct_ack_at is null or v.orientation_ack_at is null then raise exception 'Complete all handbook, conduct and orientation acknowledgements'; end if;
+ perform set_config('app.tutor_onboarding_submit','true',true);
  update public.tutor_onboarding set status='submitted',submitted_at=now(),updated_at=now() where tutor_id=auth.uid();
 end; $$;
 grant execute on function public.submit_tutor_onboarding() to authenticated;
