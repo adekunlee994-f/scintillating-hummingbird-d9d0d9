@@ -633,3 +633,5 @@ h2{font-size:clamp(2.35rem,4.2vw,4.25rem);letter-spacing:-.04em;line-height:1.08
 .lms-tutor-invite>p{max-width:760px;color:#586a83;line-height:1.75}
 .lms-tutor-apply-link{display:inline-flex;align-items:center;justify-content:center;width:max-content;text-decoration:none;margin-top:.5rem}
 @media(max-width:600px){.lms-tutor-apply-link{width:100%}}
+
+.lms-onboarding{display:grid;gap:1rem}.lms-onboarding-field{display:grid;gap:.45rem;font-size:.82rem;font-weight:700;color:#24436e}.lms-onboarding-field input,.lms-onboarding-field textarea{width:100%;padding:.8rem;border:1px solid #d7dfeb;border-radius:9px;font:inherit;color:#172b4d}.lms-onboarding-field textarea{min-height:105px}.lms-onboarding-field small{font-weight:500;color:#68778d}.lms-handbook{padding:1rem;border:1px solid #dce5f2;border-radius:12px;background:#f8faff}.lms-handbook h4{margin:0 0 .7rem;color:#163b70}.lms-handbook p,.lms-handbook li{font-size:.82rem;line-height:1.7;color:#52627a}.lms-handbook ol{padding-left:1.3rem}.lms-handbook label{display:flex;align-items:flex-start;gap:.6rem;margin-top:.8rem;font-size:.82rem;font-weight:700;color:#24436e}.lms-handbook input{margin-top:.2rem;flex:none}
