@@ -616,17 +616,7 @@ h2{font-size:clamp(2.35rem,4.2vw,4.25rem);letter-spacing:-.04em;line-height:1.08
 @media(max-width:700px){.premium-one-hero{padding:1.3rem 6vw 3.5rem}.premium-one-hero .breadcrumbs{margin-bottom:2.2rem}.premium-one-hero-grid{grid-template-columns:1fr;gap:2rem}.premium-one-copy h1{font-size:clamp(3rem,13vw,4.4rem)}.premium-one-copy>p{font-size:.88rem}.premium-one-actions{align-items:stretch;flex-direction:column;gap:1rem}.premium-one-cta{width:100%;padding:.95rem 1rem}.premium-one-secondary{text-align:center}.premium-one-trust{gap:.75rem;font-size:.63rem}.premium-one-price-card{padding:1.4rem;border-radius:17px}.premium-one-price{font-size:3rem}.premium-one-how{padding:4rem 6vw}.premium-one-section-head{text-align:left;margin-bottom:2rem}.premium-one-section-head h2{font-size:2.55rem}.premium-one-section-head p{margin-left:0;font-size:.85rem}.premium-one-steps{grid-template-columns:1fr;gap:.75rem}.premium-one-step{padding:1.2rem}.premium-one-step-top{margin-bottom:1rem}.premium-one-step p{font-size:.8rem}.premium-one-value{padding:4rem 6vw}.premium-one-value-inner{grid-template-columns:1fr;gap:1.5rem}.premium-one-value h2{font-size:3rem}.premium-one-final{align-items:stretch;flex-direction:column;padding:4rem 6vw}.premium-one-final h2{font-size:2.65rem}.premium-one-final-actions{min-width:0}.premium-one-orbit{right:-330px}.premium-one-orbit-b{right:-270px}}
 @media(prefers-reduced-motion:reduce){.premium-one-cta,.premium-one-step{transition:none}}
 
-/* Tutor-facing public site: conceal price presentation for approved tutors. */
-.adek-tutor-view .fee-lines,
-.adek-tutor-view .course-fee-label,
-.adek-tutor-view .course-currency-toolbar,
-.adek-tutor-view .course-currency-detail,
-.adek-tutor-view .premium-one-price-card,
-.adek-tutor-view .premium-one-price,
-.adek-tutor-view .premium-one-price-label { display:none !important; }
-.adek-tutor-view .course-card-bottom { grid-template-columns:1fr auto; }
-.adek-tutor-view .detail-card > small { display:none !important; }
-.adek-tutor-view .detail-card .fee-lines-detail { display:none !important; }
+/* Course pricing remains public for every visitor and account role. */
 .lms-tutor-app-list{display:grid;gap:1rem}
 .lms-tutor-app{padding:1.1rem;border:1px solid #dce5f2;border-radius:14px;background:#fff;display:grid;gap:.9rem}
 .lms-tutor-app h4{margin:0;font-size:1rem}
@@ -638,3 +628,8 @@ h2{font-size:clamp(2.35rem,4.2vw,4.25rem);letter-spacing:-.04em;line-height:1.08
 .lms-tutor-admin-note{display:grid;gap:.4rem;font-size:.78rem;font-weight:700}
 .lms-tutor-admin-note textarea{min-height:75px;padding:.7rem;border:1px solid #d7dfeb;border-radius:9px}
 @media(max-width:600px){.lms-tutor-app-grid{grid-template-columns:1fr}}
+
+.lms-tutor-invite{border:1px solid #cbdcf4;background:linear-gradient(135deg,#f7faff,#fff)}
+.lms-tutor-invite>p{max-width:760px;color:#586a83;line-height:1.75}
+.lms-tutor-apply-link{display:inline-flex;align-items:center;justify-content:center;width:max-content;text-decoration:none;margin-top:.5rem}
+@media(max-width:600px){.lms-tutor-apply-link{width:100%}}
