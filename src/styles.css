@@ -635,3 +635,48 @@ h2{font-size:clamp(2.35rem,4.2vw,4.25rem);letter-spacing:-.04em;line-height:1.08
 @media(max-width:600px){.lms-tutor-apply-link{width:100%}}
 
 .lms-onboarding{display:grid;gap:1rem}.lms-onboarding-field{display:grid;gap:.45rem;font-size:.82rem;font-weight:700;color:#24436e}.lms-onboarding-field input,.lms-onboarding-field textarea{width:100%;padding:.8rem;border:1px solid #d7dfeb;border-radius:9px;font:inherit;color:#172b4d}.lms-onboarding-field textarea{min-height:105px}.lms-onboarding-field small{font-weight:500;color:#68778d}.lms-handbook{padding:1rem;border:1px solid #dce5f2;border-radius:12px;background:#f8faff}.lms-handbook h4{margin:0 0 .7rem;color:#163b70}.lms-handbook p,.lms-handbook li{font-size:.82rem;line-height:1.7;color:#52627a}.lms-handbook ol{padding-left:1.3rem}.lms-handbook label{display:flex;align-items:flex-start;gap:.6rem;margin-top:.8rem;font-size:.82rem;font-weight:700;color:#24436e}.lms-handbook input{margin-top:.2rem;flex:none}
+
+
+/* Premium tutor application experience */
+.tutor-application-premium{gap:0;padding:clamp(1.2rem,3vw,2.5rem);border:1px solid #e1e8f2;border-radius:22px;box-shadow:0 18px 55px rgba(15,39,79,.08);background:#fff}
+.tutor-application-premium .form-heading{padding-bottom:1.5rem;border-bottom:1px solid #e9eef5;margin-bottom:.4rem}
+.tutor-application-premium .form-heading h2{font-size:clamp(1.6rem,3vw,2.1rem);margin:.45rem 0}
+.tutor-application-premium .form-heading p,.tutor-form-section-heading p,.tutor-subheading p{color:#718096;font-size:.84rem;line-height:1.6;margin:.25rem 0 0}
+.tutor-form-section{padding:1.55rem 0;border-bottom:1px solid #edf1f6;display:grid;gap:1rem}
+.tutor-form-section:last-child{border-bottom:0;padding-bottom:.2rem}
+.tutor-form-section-heading{display:flex;align-items:flex-start;gap:.9rem;margin-bottom:.15rem}
+.tutor-form-section-heading>span{display:grid;place-items:center;flex:none;width:2.25rem;height:2.25rem;border-radius:11px;background:#edf4ff;color:#1764c0;font-size:.82rem;font-weight:850}
+.tutor-form-section-heading h3{font-size:1.08rem;margin:.1rem 0;color:#102b54}
+.tutor-application-premium .form-grid{gap:1rem}
+.tutor-application-premium label{font-size:.82rem;font-weight:700;color:#33445f}
+.tutor-application-premium input:not([type=checkbox]),.tutor-application-premium select,.tutor-application-premium textarea{width:100%;margin-top:.45rem;min-height:46px;padding:.75rem .85rem;border:1px solid #dce4ef;border-radius:10px;background:#fbfcfe;color:#172b4d;font:inherit;font-weight:500;outline:none;transition:border-color .18s,box-shadow .18s}
+.tutor-application-premium textarea{min-height:100px;resize:vertical}
+.tutor-application-premium input:focus,.tutor-application-premium select:focus,.tutor-application-premium textarea:focus{border-color:#2c73d2;box-shadow:0 0 0 3px rgba(44,115,210,.12);background:#fff}
+.tutor-course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.tutor-select-card{position:relative;display:flex;align-items:center;gap:.65rem;min-height:54px;padding:.75rem .85rem;border:1px solid #e0e7f0;border-radius:12px;background:#fff;cursor:pointer;transition:.18s}
+.tutor-select-card:hover,.tutor-format-card:hover,.tutor-day-chip:hover{border-color:#8bb5eb;background:#f8fbff}
+.tutor-select-card.is-selected,.tutor-format-card.is-selected,.tutor-day-chip.is-selected{border-color:#2c73d2;background:#eff6ff;color:#164f9b}
+.tutor-select-card input,.tutor-format-card input,.tutor-day-chip input{position:absolute;opacity:0;pointer-events:none}
+.tutor-select-indicator{display:grid;place-items:center;flex:none;width:21px;height:21px;border:1.5px solid #bdc9d9;border-radius:6px;color:#fff;font-size:.75rem}
+.tutor-select-card.is-selected .tutor-select-indicator{background:#1764c0;border-color:#1764c0}
+.tutor-selection-note{margin:0;color:#6c7b91;font-size:.78rem}
+.tutor-inline-select,.tutor-conditional-field{display:block;max-width:100%}
+.tutor-subheading{margin-top:.2rem}
+.tutor-subheading h4{margin:0;color:#203b60;font-size:.9rem}
+.tutor-format-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+.tutor-format-card{position:relative;display:grid;gap:.3rem;padding:1rem;border:1px solid #e0e7f0;border-radius:13px;background:#fff;cursor:pointer;transition:.18s}
+.tutor-format-card strong{font-size:.88rem}
+.tutor-format-card small{font-size:.76rem;font-weight:500;color:#748198;line-height:1.45}
+.tutor-format-check{position:absolute;right:.8rem;top:.8rem;display:grid;place-items:center;width:19px;height:19px;border:1px solid #bdc9d9;border-radius:50%;font-size:.7rem}
+.tutor-format-card.is-selected .tutor-format-check{background:#1764c0;border-color:#1764c0;color:#fff}
+.tutor-day-grid{display:flex;flex-wrap:wrap;gap:.55rem}
+.tutor-day-chip{position:relative;display:grid;place-items:center;min-width:58px;padding:.7rem .8rem;border:1px solid #dfe6f0;border-radius:10px;background:#fff;cursor:pointer;font-weight:750!important;text-align:center;transition:.18s}
+.tutor-day-chip.is-selected{border-color:#2c73d2;background:#eff6ff;color:#164f9b}
+.tutor-apply-points{display:grid;gap:.65rem;margin:1.5rem 0}
+.tutor-apply-points p{display:flex;align-items:center;gap:.8rem;margin:0;padding:.8rem;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.06);color:#e8f0ff;font-size:.82rem}
+.tutor-apply-points strong{color:#9fc7ff;font-size:.78rem}
+.tutor-privacy-note{color:#718096;font-size:.78rem;line-height:1.6}
+.tutor-submit-button{min-height:50px;padding-inline:1.5rem}
+.tutor-declaration-section .consent{display:flex;align-items:flex-start;gap:.65rem;line-height:1.6}
+.tutor-declaration-section .consent input{margin-top:.2rem;flex:none}
+@media(max-width:640px){.tutor-application-premium{padding:1.15rem;border-radius:16px}.tutor-form-section{padding:1.2rem 0}.tutor-course-grid,.tutor-format-grid{grid-template-columns:1fr}.tutor-select-card{min-height:50px}.tutor-day-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.tutor-day-chip{min-width:0;padding:.7rem .35rem}.tutor-application-premium .form-grid{grid-template-columns:1fr}.tutor-application-premium .form-wide{grid-column:auto}.tutor-submit-button{width:100%}}
