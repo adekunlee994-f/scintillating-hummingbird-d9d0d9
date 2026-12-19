@@ -710,3 +710,19 @@ h2{font-size:clamp(2.35rem,4.2vw,4.25rem);letter-spacing:-.04em;line-height:1.08
 .tutor-submit-button{min-width:230px;justify-self:start}
 @media(max-width:760px){.tutor-application-layout{gap:1.5rem}.tutor-application-premium{max-width:none}.tutor-day-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:520px){.tutor-form-section{padding:1.45rem 0;gap:1rem}.tutor-application-premium .form-grid,.tutor-course-grid,.tutor-format-grid{grid-template-columns:1fr}.tutor-select-card{min-height:56px}.tutor-format-card{min-height:82px}.tutor-day-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.tutor-submit-button{width:100%;min-width:0}.tutor-form-section-heading>span{width:2rem;height:2rem}}
+
+
+/* Mobile-first tutor form polish: clearer rhythm and touch-friendly choices */
+@media(max-width:640px){
+  .tutor-application-premium{padding:1.35rem 1.1rem}
+  .tutor-form-section{gap:1.15rem;padding:1.6rem 0}
+  .tutor-application-premium .form-grid{row-gap:1rem}
+  .tutor-application-premium input:not([type=checkbox]),
+  .tutor-application-premium select{min-height:50px}
+  .tutor-application-premium textarea{min-height:110px}
+  .tutor-course-grid,.tutor-format-grid{grid-template-columns:minmax(0,1fr);gap:.7rem}
+  .tutor-select-card{min-height:58px;padding:.9rem 1rem}
+  .tutor-format-card{min-height:84px;padding:1rem 1.1rem}
+  .tutor-day-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:.55rem}
+  .tutor-day-chip{min-height:48px}
+}
