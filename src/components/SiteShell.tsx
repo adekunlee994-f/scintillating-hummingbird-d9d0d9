@@ -2,14 +2,11 @@ import { useEffect, useState } from 'react'
 import { Link, useLocation } from '@tanstack/react-router'
 import { ArrowUpRight, Facebook, Menu, X } from 'lucide-react'
 import { academy } from '@/data/academy'
-import { getValidSession, queryTable } from '@/lib/lms'
 
 const links = [{ label:'Home', to:'/' },{ label:'About', to:'/about' },{ label:'Online Courses', to:'/online-courses' },{ label:'Onsite Courses', to:'/onsite-courses' },{ label:'Premium One-on-One', to:'/premium-one-on-one' },{ label:'ADEK Marketplace', to:'/marketplace' },{ label:'Blog', to:'/blog' },{ label:'Training', to:'/training' },{ label:'Testimonials', to:'/testimonials' },{ label:'Contact', to:'/contact' },{ label:'Student Portal', to:'/lms' },{ label:'Teach with ADEK', to:'/tutor-apply' }]
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false)
-  const [isTutor, setIsTutor] = useState(false)
-  useEffect(() => { let active = true; getValidSession().then(async session => { if (!session) return; try { const roles = await queryTable<{role:string}[]>('user_roles', session, 'select=role&user_id=eq.' + session.user.id + '&limit=1'); if (active) { setIsTutor(roles[0]?.role === 'tutor'); document.body.classList.toggle('adek-tutor-view', roles[0]?.role === 'tutor') } } catch { if (active) document.body.classList.remove('adek-tutor-view') } }); return () => { active = false; document.body.classList.remove('adek-tutor-view') } }, [])
   const location = useLocation({ select: (location) => location.href })
   useEffect(() => {
     const gtag = (window as Window & { gtag?: (...args: any[]) => void }).gtag
