@@ -680,3 +680,33 @@ h2{font-size:clamp(2.35rem,4.2vw,4.25rem);letter-spacing:-.04em;line-height:1.08
 .tutor-declaration-section .consent{display:flex;align-items:flex-start;gap:.65rem;line-height:1.6}
 .tutor-declaration-section .consent input{margin-top:.2rem;flex:none}
 @media(max-width:640px){.tutor-application-premium{padding:1.15rem;border-radius:16px}.tutor-form-section{padding:1.2rem 0}.tutor-course-grid,.tutor-format-grid{grid-template-columns:1fr}.tutor-select-card{min-height:50px}.tutor-day-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.tutor-day-chip{min-width:0;padding:.7rem .35rem}.tutor-application-premium .form-grid{grid-template-columns:1fr}.tutor-application-premium .form-wide{grid-column:auto}.tutor-submit-button{width:100%}}
+
+
+/* Final spacing and clarity pass for tutor application */
+.tutor-application-layout{align-items:start;gap:clamp(2rem,4vw,4.5rem)}
+.tutor-application-premium{gap:0;max-width:900px;margin-inline:auto;padding:clamp(1.25rem,3.2vw,2.75rem)}
+.tutor-application-premium .form-heading{margin-bottom:.75rem;padding-bottom:1.75rem}
+.tutor-form-section{gap:1.35rem;padding:2rem 0}
+.tutor-form-section-heading{gap:1rem;margin-bottom:.25rem}
+.tutor-form-section-heading>div{min-width:0}
+.tutor-form-section-heading h3{line-height:1.35}
+.tutor-form-section-heading p{margin-top:.35rem}
+.tutor-application-premium .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.25rem;row-gap:1.2rem}
+.tutor-application-premium .form-grid>label{min-width:0}
+.tutor-application-premium input:not([type=checkbox]),.tutor-application-premium select,.tutor-application-premium textarea{box-sizing:border-box;display:block;margin-top:.55rem}
+.tutor-course-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}
+.tutor-select-card{min-height:64px;padding:.9rem 1rem;gap:.8rem;line-height:1.45}
+.tutor-select-card>span:last-child{padding-right:.25rem}
+.tutor-format-grid{gap:.85rem}
+.tutor-format-card{min-height:100px;padding:1.1rem 1.15rem;align-content:center;gap:.45rem}
+.tutor-subheading{margin-top:.4rem;margin-bottom:.15rem}
+.tutor-day-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.65rem}
+.tutor-day-chip{min-width:0;min-height:50px;padding:.75rem .35rem}
+.tutor-inline-select{max-width:100%;margin-top:.35rem}
+.tutor-conditional-field{margin-top:.3rem}
+.tutor-declaration-section{padding-top:2.2rem}
+.tutor-declaration-section .consent{gap:.8rem;padding:1rem 1.1rem;border:1px solid #e1e8f1;border-radius:12px;background:#f8faff}
+.tutor-privacy-note{margin:.1rem 0}
+.tutor-submit-button{min-width:230px;justify-self:start}
+@media(max-width:760px){.tutor-application-layout{gap:1.5rem}.tutor-application-premium{max-width:none}.tutor-day-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:520px){.tutor-form-section{padding:1.45rem 0;gap:1rem}.tutor-application-premium .form-grid,.tutor-course-grid,.tutor-format-grid{grid-template-columns:1fr}.tutor-select-card{min-height:56px}.tutor-format-card{min-height:82px}.tutor-day-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.tutor-submit-button{width:100%;min-width:0}.tutor-form-section-heading>span{width:2rem;height:2rem}}
