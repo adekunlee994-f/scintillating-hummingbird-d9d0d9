@@ -726,3 +726,27 @@ h2{font-size:clamp(2.35rem,4.2vw,4.25rem);letter-spacing:-.04em;line-height:1.08
   .tutor-day-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:.55rem}
   .tutor-day-chip{min-height:48px}
 }
+
+
+/* Tutor application intro: restore contrast, tighten the lead-in and clarify the steps */
+.tutor-application-layout{padding-top:clamp(1.5rem,3vw,2.5rem)!important;padding-bottom:clamp(2rem,4vw,3rem)!important}
+.tutor-application-aside{align-self:start;max-width:860px;margin:0 auto 1.25rem}
+.tutor-application-aside>.eyebrow{display:inline-block;margin-bottom:.65rem;color:#2871c8!important;font-weight:800;letter-spacing:.16em}
+.tutor-application-aside h2{max-width:780px;margin:.15rem 0 .85rem;color:#102b54;font-size:clamp(1.65rem,4vw,2.45rem);line-height:1.12;letter-spacing:-.035em}
+.tutor-application-aside>p{max-width:760px;margin:.5rem 0;color:#53647b;font-size:.96rem;line-height:1.7}
+.tutor-apply-points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin:1.15rem 0 1.25rem}
+.tutor-apply-points p{display:flex;align-items:center;gap:.7rem;min-height:64px;padding:.8rem .9rem;border:1px solid #dce6f3;border-radius:13px;background:linear-gradient(145deg,#f3f7fd,#fff);color:#29415f;font-size:.8rem;font-weight:650;line-height:1.4;box-shadow:0 5px 16px rgba(16,43,84,.04)}
+.tutor-apply-points strong{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:9px;background:#e1edff;color:#1764c0;font-size:.76rem;font-weight:850}
+.tutor-application-aside>p:last-child{padding:.85rem 1rem;border-left:3px solid #2b72c8;border-radius:0 10px 10px 0;background:#f5f8fd;color:#53647b;font-size:.88rem;line-height:1.6}
+.tutor-application-aside>p:last-child strong{color:#17365f}
+.tutor-application-aside a{color:#1764c0;font-weight:750;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){
+ .tutor-application-layout{padding-top:1.15rem!important;gap:.8rem!important}
+ .tutor-application-aside{margin:0 auto .45rem}
+ .tutor-application-aside h2{font-size:1.8rem;line-height:1.14;margin-bottom:.65rem}
+ .tutor-application-aside>p{font-size:.9rem;line-height:1.58}
+ .tutor-apply-points{grid-template-columns:1fr;gap:.5rem;margin:.85rem 0}
+ .tutor-apply-points p{min-height:48px;padding:.6rem .75rem;font-size:.82rem}
+ .tutor-apply-points strong{width:27px;height:27px}
+ .tutor-application-aside>p:last-child{margin-top:.75rem;padding:.75rem .85rem}
+}
