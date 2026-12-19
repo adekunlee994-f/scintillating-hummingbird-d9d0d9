@@ -221,3 +221,17 @@ export async function callLmsRpc<T>(functionName: string, session: LmsSession, a
   if (!response.ok) throw new Error(data.message || data.details || 'The requested LMS action could not be completed.')
   return data as T
 }
+
+const tutorCredentialBucket = 'tutor-credentials'
+export async function uploadTutorCredential(session: LmsSession, file: File) {
+ if (!projectUrl || !publishableKey) throw new Error('Supabase is not configured.')
+ const path=session.user.id+'/'+crypto.randomUUID()+'-'+file.name.replace(/[^a-zA-Z0-9._-]/g,'-')
+ const r=await fetch(projectUrl+'/storage/v1/object/'+tutorCredentialBucket+'/'+path,{method:'POST',headers:{apikey:publishableKey,Authorization:'Bearer '+session.access_token,'Content-Type':file.type||'application/octet-stream','x-upsert':'false'},body:file})
+ if(!r.ok){const d=await r.json().catch(()=>({}));throw new Error(d.message||d.error||'Credential upload failed.')} return path
+}
+export async function signedTutorCredentialUrl(session:LmsSession,path:string){
+ if(!projectUrl||!publishableKey)throw new Error('Supabase is not configured.')
+ const r=await fetch(projectUrl+'/storage/v1/object/sign/'+tutorCredentialBucket+'/'+path,{method:'POST',headers:{apikey:publishableKey,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},body:JSON.stringify({expiresIn:3600})})
+ const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.message||d.error||'Could not open credential.')
+ return projectUrl+'/storage/v1'+d.signedURL
+}
