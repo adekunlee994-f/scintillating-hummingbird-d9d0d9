@@ -12,16 +12,16 @@ function Home() {
     <main id="top">
       <section className="hero hero-premium">
         <div className="hero-copy">
-          <span className="hero-kicker"><span className="hero-kicker-dot"/> ADEK STUDIO ACADEMY <span className="hero-kicker-divider"/> LAGOS · ONLINE</span>
+          <span className="hero-kicker"><span className="hero-kicker-dot"/> ADEK STUDIO ACADEMY <span className="hero-kicker-divider"/> LAGOS · ONLINE LEARNING</span>
           <h1>Make your next move <span className="serif">a skilled one.</span></h1>
           <p className="hero-lead">Build practical digital, creative and technology skills through guided training, real projects and learning experiences designed around your goals.</p>
           <div className="hero-actions"><Link className="button" to="/courses">Explore learning paths <ArrowRight size={17}/></Link><Link className="button-outline" to="/about">Discover ADEK <ArrowUpRight size={16}/></Link></div>
-          <div className="hero-proofline"><span><BookOpen size={16}/> Practical, guided learning</span><span><GraduationCap size={17}/> Online & onsite options</span></div>
+          <div className="hero-proofline"><span><BookOpen size={16}/> Practical, instructor-guided training</span><span><GraduationCap size={17}/> Flexible online & onsite learning</span></div>
         </div>
         <div className="hero-media hero-media-premium">
           <img src={classImage} alt="Students learning together in an instructor-led classroom" fetchPriority="high"/>
         </div>
-        <div className="hero-bottom-note"><span>01 / BUILD YOUR SKILLS</span><span>SCROLL TO EXPLORE ↓</span></div>
+        <div className="hero-bottom-note"><span>01 / PRACTICAL SKILL DEVELOPMENT</span><span>EXPLORE THE ACADEMY ↓</span></div>
       </section>
       <div className="trust-row trust-row-premium"><span><i/> Practical learning</span><span><i/> Project-based training</span><span><i/> Mentorship & guidance</span><span><i/> Flexible learning formats</span></div>
       <section className="section learning-choice-section">
