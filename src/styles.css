@@ -1210,3 +1210,25 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
     border-radius:12px!important;
   }
 }
+
+
+/* Match both homepage learning-card images to the same landscape dimensions */
+.learning-choice-card .learning-choice-image{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  aspect-ratio:16 / 9!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  margin:0 0 1.2rem!important;
+  padding:0!important;
+  background:transparent!important;
+}
+@media(max-width:760px){
+  .learning-choice-card .learning-choice-image{
+    width:100%!important;
+    height:auto!important;
+    aspect-ratio:16 / 9!important;
+    object-fit:cover!important;
+  }
+}
