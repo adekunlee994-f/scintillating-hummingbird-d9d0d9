@@ -22,7 +22,6 @@ function Home() {
         <div className="hero-media hero-media-premium">
           <img src={heroImage} alt="Student learning digital skills with technology"/>
           <div className="hero-image-wash"/>
-          <div className="hero-stamp"><span className="hero-stamp-label">YOUR NEXT CHAPTER</span><b>Learn. Create. Grow.</b><span>Turn what you learn into work you can show.</span></div>
           <div className="hero-floating-note"><Sparkles size={16}/><span><strong>Learn by doing</strong><small>Projects · Practice · Progress</small></span></div>
         </div>
         <div className="hero-bottom-note"><span>01 / BUILD YOUR SKILLS</span><span>SCROLL TO EXPLORE ↓</span></div>
