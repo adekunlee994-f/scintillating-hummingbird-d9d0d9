@@ -18,6 +18,11 @@ export function PremiumOneOnOne({ session, isAdmin, courses }: { session: Sessio
   const [busy,setBusy]=useState(false)
   const [error,setError]=useState('')
   const [notice,setNotice]=useState('')
+  const [schedulingId,setSchedulingId]=useState('')
+  const [meetingTopic,setMeetingTopic]=useState('')
+  const [meetingUrl,setMeetingUrl]=useState('')
+  const [meetingAt,setMeetingAt]=useState('')
+  const [meetingDuration,setMeetingDuration]=useState('60')
 
   async function load() {
     const rows=await queryTable<Request[]>('premium_session_requests',session,'select=*&order=created_at.desc')
@@ -51,6 +56,26 @@ export function PremiumOneOnOne({ session, isAdmin, courses }: { session: Sessio
     catch(e){setError(e instanceof Error?e.message:'Could not update request.')}
     finally{setBusy(false)}
   }
+  async function schedulePremiumSession(item:Request) {
+    if(!item.assigned_tutor_id||item.payment_status!=='paid'||!item.proposed_fee) return
+    let parsed:URL
+    try { parsed=new URL(meetingUrl.trim()) } catch { setError('Enter a valid Google Meet URL.'); return }
+    if(parsed.protocol!=='https:'||parsed.hostname!=='meet.google.com') { setError('Use a Google Meet link beginning with https://meet.google.com/.'); return }
+    if(!meetingAt||new Date(meetingAt).getTime()<=Date.now()) { setError('Choose a future date and time.'); return }
+    setBusy(true);setError('');setNotice('')
+    try {
+      await insertRow('lms_live_sessions',session,{
+        course_id:item.course_id,tutor_id:item.assigned_tutor_id,student_id:item.learner_id,
+        topic:meetingTopic.trim()||'Premium One-on-One training',
+        meeting_url:parsed.toString(),scheduled_at:new Date(meetingAt).toISOString(),
+        duration_minutes:Number(meetingDuration),status:'scheduled',premium_request_id:item.id
+      })
+      await updateRow('premium_session_requests',session,item.id,{status:'confirmed'})
+      setSchedulingId('');setMeetingTopic('');setMeetingUrl('');setMeetingAt('');setMeetingDuration('60')
+      await load();setNotice('Premium One-on-One session scheduled. The learner and assigned tutor can now see the Google Meet session in their LMS.')
+    } catch(e) { setError(e instanceof Error?e.message:'Could not schedule the private session.') }
+    finally { setBusy(false) }
+  }
   const person=(id:string)=>people.find(p=>p.id===id)?.full_name||'Learner'
   const course=(id:string)=>courses.find(c=>c.id===id)?.title||'Course'
   const mine=isAdmin?requests:requests.filter(r=>r.learner_id===session.user.id)
@@ -70,11 +95,21 @@ export function PremiumOneOnOne({ session, isAdmin, courses }: { session: Sessio
       <div className="lms-course-icon"><CalendarClock/></div><div className="lms-enrol-main"><strong>{course(item.course_id)}</strong><span>{isAdmin?'Learner: '+person(item.learner_id):'Your request'} · {new Date(item.created_at).toLocaleDateString()}</span><small>Goals: {item.learning_goals}</small><small>Preferred schedule: {item.preferred_schedule} ({item.learner_timezone})</small><span className={'lms-status status-'+item.status}>{item.status.replaceAll('_',' ')}</span><small>Payment: {item.payment_status}{item.proposed_fee!=null?' · '+item.currency+' '+Number(item.proposed_fee).toLocaleString():''}</small>{item.admin_notes&&<small>Academy note: {item.admin_notes}</small>}</div>
       {isAdmin&&<div className="lms-content-form" style={{minWidth:220}}>
         <label>Assign cleared tutor<select value={item.assigned_tutor_id||''} onChange={e=>update(item,{assigned_tutor_id:e.target.value||null,status:e.target.value?'matching':'requested'})}><option value="">Not assigned</option>{tutors.map(t=><option key={t.tutor_id} value={t.tutor_id}>{t.profile?.full_name||t.tutor_id}</option>)}</select></label>
-        <label>Agreed fee (NGN)<input type="number" min="0" value={item.proposed_fee??''} onChange={e=>update(item,{proposed_fee:e.target.value===''?null:Number(e.target.value)})}/></label>
+        <label>Agreed fee (NGN)<input type="number" min="1" value={item.proposed_fee??''} onChange={e=>update(item,{proposed_fee:e.target.value===''?null:Number(e.target.value)})}/></label>
         <label>Request status<select value={item.status} onChange={e=>update(item,{status:e.target.value})}>{['requested','matching','awaiting_payment','confirmed','completed','cancelled'].map(s=><option key={s} value={s}>{s.replaceAll('_',' ')}</option>)}</select></label>
         <label>Payment status<select value={item.payment_status} onChange={e=>update(item,{payment_status:e.target.value,status:e.target.value==='paid'?'confirmed':item.status})}>{['unpaid','pending','paid','refunded'].map(s=><option key={s} value={s}>{s}</option>)}</select></label>
         <label>Payment reference<input value={item.payment_reference||''} onChange={e=>update(item,{payment_reference:e.target.value||null})}/></label>
         <label>Admin notes<textarea value={item.admin_notes||''} onChange={e=>update(item,{admin_notes:e.target.value||null})}/></label>
+        {item.payment_status==='paid'&&item.assigned_tutor_id&&<div className="lms-content-form">
+          <button type="button" className="lms-primary-button" disabled={busy} onClick={()=>{setSchedulingId(schedulingId===item.id?'':item.id);setError('')}}>{schedulingId===item.id?'Close scheduler':'Schedule Google Meet session'}</button>
+          {schedulingId===item.id&&<form onSubmit={e=>{e.preventDefault();schedulePremiumSession(item)}}>
+            <label>Session topic<input value={meetingTopic} onChange={e=>setMeetingTopic(e.target.value)} placeholder="Premium One-on-One training"/></label>
+            <label>Google Meet URL<input required type="url" value={meetingUrl} onChange={e=>setMeetingUrl(e.target.value)} placeholder="https://meet.google.com/xxx-xxxx-xxx"/></label>
+            <label>Date and time<input required type="datetime-local" value={meetingAt} onChange={e=>setMeetingAt(e.target.value)}/></label>
+            <label>Duration<select value={meetingDuration} onChange={e=>setMeetingDuration(e.target.value)}>{['30','45','60','90','120'].map(v=><option key={v} value={v}>{v} minutes</option>)}</select></label>
+            <button className="lms-primary-button" disabled={busy}>{busy?'Scheduling…':'Confirm and schedule session'}</button>
+          </form>}
+        </div>}
       </div>}
     </article>)}</div>}
     {isAdmin&&<p className="lms-muted"><BadgeCheck size={14}/> Only tutors with approved applications and cleared onboarding appear in the assignment list. Payment is manually verified by an administrator. Once confirmed, schedule the actual meeting in One-on-One Classes.</p>}
