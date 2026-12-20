@@ -944,3 +944,23 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
   .featured-course-details{padding:1.5rem!important}
   .featured-module-list li{font-size:.9rem}
 }
+
+
+/* Final mobile hero-stamp anchor: keep the entire callout inside the image frame */
+@media(max-width:600px){
+  .hero-media.hero-media-premium{position:relative!important;overflow:hidden!important;border-radius:34px}
+  .hero-media.hero-media-premium .hero-stamp{
+    position:absolute!important;
+    left:12px!important;
+    right:auto!important;
+    bottom:12px!important;
+    width:min(205px,calc(100% - 24px))!important;
+    max-width:calc(100% - 24px)!important;
+    padding:.9rem .95rem!important;
+    box-sizing:border-box!important;
+    transform:none!important;
+    z-index:3!important;
+  }
+  .hero-media.hero-media-premium .hero-stamp b{font-size:1.05rem!important;line-height:1.15!important}
+  .hero-media.hero-media-premium .hero-stamp>span:last-child{font-size:.62rem!important;line-height:1.4!important}
+}
