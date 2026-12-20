@@ -203,10 +203,17 @@ function LmsPage() {
     if (!session || !manualStudentId || !manualCourseId) return
     setBusy(true); setError(''); setNotice('')
     try {
-      await insertRow('enrollments', session, { student_id: manualStudentId.trim(), course_id: manualCourseId, delivery_mode: manualFormat, status: 'active', payment_status: 'pending' })
+      const created = await insertRow<Array<{ id: string }>>('enrollments', session, { student_id: manualStudentId.trim(), course_id: manualCourseId, delivery_mode: manualFormat, status: 'active', payment_status: 'pending' })
       await loadPortal(session)
       setManualStudentId('')
-      setNotice('Manual enrolment created. Confirm payment separately before marking it paid.')
+      if (created[0]?.id) {
+        try {
+          await sendStudentEnrollmentEmail(session, created[0].id, 'account_activated')
+          setNotice('Manual enrolment created and student welcome email sent. Confirm payment separately before marking it paid.')
+        } catch (emailError) {
+          setNotice('Manual enrolment created, but the welcome email could not be sent: ' + (emailError instanceof Error ? emailError.message : 'Email notification failed.'))
+        }
+      } else setNotice('Manual enrolment created. Confirm payment separately before marking it paid.')
     } catch (e) { setError(e instanceof Error ? e.message : 'Could not create manual enrolment.') }
     finally { setBusy(false) }
   }
