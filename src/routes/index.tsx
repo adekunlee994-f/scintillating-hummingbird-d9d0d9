@@ -5,7 +5,7 @@ import { faqs } from '@/data/academy'
 
 export const Route = createFileRoute('/')({ head: () => ({ meta: [{ title: "ADEK Studio Academy | Digital Skills Training in Lagos & Online" }, { name: 'description', content: "Learn practical digital, technology, creative and AI skills with ADEK Studio Academy. Explore hands-on courses, mentorship and onsite training in Ikeja, Lagos or online." }] }),
   component: Home })
-const heroImage = '/Smiling%20Student%20with%20Tech%20Icons.png'
+const heroImage = 'https://images.unsplash.com/photo-1655720348616-184ae7fad7e3?auto=format&fit=crop&w=1800&q=88'
 const classImage = '/Smiling%20Campus%20Study%20Session.png'
 
 function Home() {
@@ -20,7 +20,7 @@ function Home() {
           <div className="hero-proofline"><span><BookOpen size={16}/> Practical, guided learning</span><span><GraduationCap size={17}/> Online & onsite options</span></div>
         </div>
         <div className="hero-media hero-media-premium">
-          <img src={heroImage} alt="Student learning digital skills with technology"/>
+          <img src={heroImage} alt="African student studying on a laptop outdoors in a natural campus setting"/>
           <div className="hero-image-wash"/>
         </div>
         <div className="hero-bottom-note"><span>01 / BUILD YOUR SKILLS</span><span>SCROLL TO EXPLORE ↓</span></div>
