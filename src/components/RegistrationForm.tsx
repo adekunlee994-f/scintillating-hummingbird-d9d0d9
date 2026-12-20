@@ -29,6 +29,7 @@ export function RegistrationForm() {
       phone: String(data.get('phone') || '').trim(),
       email: String(data.get('email') || '').trim(),
       course: String(data.get('course') || ''),
+      learning_path: String(data.get('learningPath') || 'standard'),
       learning_format: String(data.get('format') || ''),
       experience_level: String(data.get('experience') || ''),
       goals: String(data.get('goals') || '').trim() || null,
@@ -43,6 +44,7 @@ export function RegistrationForm() {
       `Phone / WhatsApp: ${enquiry.phone}`,
       `Email: ${enquiry.email}`,
       `Course of interest: ${enquiry.course}`,
+      `Learning path: ${enquiry.learning_path === 'premium_one_on_one' ? 'Premium One-on-One (₦165,000)' : 'Standard training'}`,
       `Preferred learning format: ${enquiry.learning_format}`,
       `Experience level: ${enquiry.experience_level}`,
       `What I would like to achieve: ${enquiry.goals || 'Not specified'}`,
@@ -73,6 +75,7 @@ export function RegistrationForm() {
         content_name: 'Academy registration enquiry',
         content_category: 'Registration',
         course: enquiry.course,
+        learning_path: enquiry.learning_path,
         learning_format: enquiry.learning_format,
       })
       const gtag = (window as Window & { gtag?: (...args: any[]) => void }).gtag
@@ -101,6 +104,7 @@ export function RegistrationForm() {
       <label>Phone / WhatsApp<input name="phone" type="tel" autoComplete="tel" placeholder="+234..." required/></label>
       <label>Email address<input name="email" type="email" autoComplete="email" placeholder="you@example.com" required/></label>
       <label>Course of interest<select name="course" required defaultValue=""><option value="" disabled>Select a course</option>{courses.map(course=><option key={course.slug} value={course.title}>{course.title}</option>)}</select></label>
+      <label>Learning path<select name="learningPath" required defaultValue="standard"><option value="standard">Standard training</option><option value="premium_one_on_one">Premium One-on-One — ₦165,000 (private online training)</option></select></label>
       <label>Preferred learning format<select name="format" required defaultValue=""><option value="" disabled>Choose one</option><option>Onsite</option><option>Online</option><option>Need guidance</option></select></label>
       <label>Experience level<select name="experience" required defaultValue=""><option value="" disabled>Choose one</option><option>Beginner</option><option>Some experience</option><option>Experienced</option></select></label>
       <label className="form-wide">What would you like to achieve?<textarea name="goals" rows={4} placeholder="Tell us briefly about your goals (optional)"/></label>
