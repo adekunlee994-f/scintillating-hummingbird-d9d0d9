@@ -1,5 +1,4 @@
-import { corsHeaders } from "https://deno.land/x/cors@v1.2.2/mod.ts"
-
+const corsHeaders = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, apikey, content-type", "Access-Control-Allow-Methods": "POST, OPTIONS" }
 const jsonHeaders = { ...corsHeaders, "Content-Type": "application/json" }
 
 Deno.serve(async (req: Request) => {
