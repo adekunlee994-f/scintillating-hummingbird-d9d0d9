@@ -921,3 +921,26 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
  .learning-choice-card{padding:1.1rem}
  .section-intro{margin-bottom:1.8rem}
 }
+
+
+/* Preview refinements: keep hero callout inside the image and restore featured-course contrast */
+@media(max-width:600px){
+  .hero-media-premium{overflow:visible;padding-inline:0}
+  .hero-premium .hero-stamp{left:0;right:auto;width:min(205px,72%);max-width:72%;box-sizing:border-box;overflow-wrap:anywhere}
+  .hero-premium .hero-stamp-label{white-space:normal}
+  .hero-premium .hero-stamp b{font-size:1.08rem;line-height:1.15}
+  .hero-premium .hero-stamp>span:last-child{font-size:.63rem;line-height:1.4}
+}
+.featured-course-details{
+  background:rgba(3,19,52,.34)!important;
+  border-color:rgba(255,255,255,.22);
+  color:#f4f7ff;
+}
+.featured-course-details>.eyebrow{color:#c5dcff!important}
+.featured-course-details .featured-module-list li{color:#f4f7ff}
+.featured-course-details>p{color:#e0eaff}
+.featured-course-details .featured-details-link{color:#fff}
+@media(max-width:900px){
+  .featured-course-details{padding:1.5rem!important}
+  .featured-module-list li{font-size:.9rem}
+}
