@@ -1147,3 +1147,19 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
   .course-visual{height:132px}
   .course-card h3{font-size:1.3rem}
 }
+
+
+/* Mobile reading comfort: prevent the sticky header from covering section headings */
+@media (max-width: 760px){
+  .site-header{
+    position:relative!important;
+    top:auto!important;
+  }
+  .learning-choice-section,
+  .learning-choice-section .section-intro{
+    scroll-margin-top:1rem;
+  }
+  .learning-choice-section{
+    padding-top:3.75rem;
+  }
+}
