@@ -37,16 +37,7 @@ begin
     select 1 from public.tutor_applications a
     join public.tutor_onboarding o on o.tutor_id=a.user_id
     where a.user_id=new.assigned_tutor_id and a.status='approved' and o.status='cleared'
-      and new.course_id = any(a.courses::uuid[])
-  ) then
-    -- Course expertise is stored as text labels in applications, so clearance is
-    -- the enforceable criterion here; course matching is confirmed by the admin.
-    if not exists (
-      select 1 from public.tutor_applications a
-      join public.tutor_onboarding o on o.tutor_id=a.user_id
-      where a.user_id=new.assigned_tutor_id and a.status='approved' and o.status='cleared'
-    ) then raise exception 'Only approved and cleared tutors can be assigned'; end if;
-  end if;
+  ) then raise exception 'Only approved and cleared tutors can be assigned'; end if;
   if new.payment_status='paid' and not public.is_admin() then
     raise exception 'Only an administrator can confirm payment';
   end if;
