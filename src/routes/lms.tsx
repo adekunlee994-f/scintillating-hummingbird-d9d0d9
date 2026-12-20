@@ -7,6 +7,7 @@ import { LmsLearningHub } from '@/components/LmsLearningHub'
 import { TutorApplicationsAdmin } from '@/components/TutorApplicationsAdmin'
 import { TutorOnboarding } from '@/components/TutorOnboarding'
 import { TutorTeachingWorkspace } from '@/components/TutorTeachingWorkspace'
+import { PremiumOneOnOne } from '@/components/PremiumOneOnOne'
 import { currentUser, getValidSession, insertRow, isLmsConfigured, queryTable, readSession, requestPasswordReset, updatePasswordFromRecovery, signIn, signOut, signUp, updateRow } from '@/lib/lms'
 
 export const Route = createFileRoute('/lms')({
@@ -247,6 +248,7 @@ function LmsPage() {
         {isAdmin && <TutorApplicationsAdmin session={session} />}
         {(isAdmin || isTutor) && <TutorOnboarding session={session} isAdmin={isAdmin} />}
         {isTutor && <TutorTeachingWorkspace session={session} courses={courses} />}
+        {(isAdmin || !isTutor) && <PremiumOneOnOne session={session} isAdmin={isAdmin} courses={courses} />}
         {isAdmin && <section className="lms-panel">
           <div className="lms-section-heading"><div><span className="lms-eyebrow">Admissions</span><h3>Registration enquiries</h3></div><button className="lms-primary-button" type="button" onClick={exportEnquiries} disabled={filteredEnquiries.length === 0}>Export CSV</button></div>
           <div className="lms-stat-grid" aria-label="Admissions overview">
