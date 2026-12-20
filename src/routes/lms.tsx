@@ -8,7 +8,7 @@ import { TutorApplicationsAdmin } from '@/components/TutorApplicationsAdmin'
 import { TutorOnboarding } from '@/components/TutorOnboarding'
 import { TutorTeachingWorkspace } from '@/components/TutorTeachingWorkspace'
 import { PremiumOneOnOne } from '@/components/PremiumOneOnOne'
-import { currentUser, getValidSession, insertRow, isLmsConfigured, queryTable, readSession, requestPasswordReset, updatePasswordFromRecovery, signIn, signOut, signUp, updateRow } from '@/lib/lms'
+import { currentUser, getValidSession, insertRow, isLmsConfigured, queryTable, readSession, requestPasswordReset, updatePasswordFromRecovery, signIn, signOut, signUp, updateRow, sendStudentEnrollmentEmail } from '@/lib/lms'
 
 export const Route = createFileRoute('/lms')({
   head: () => ({ meta: [{ title: 'Student Portal | ADEK Studio Academy' }, { name: 'description', content: 'Access your ADEK Studio Academy courses, enrolments and learning progress.' }] }),
@@ -161,11 +161,20 @@ function LmsPage() {
 
   async function updateEnrollment(id: string, values: Record<string, unknown>) {
     if (!session) return
+    const previous = enrollments.find((item) => item.id === id)
     setBusy(true); setError(''); setNotice('')
     try {
       await updateRow('enrollments', session, id, values)
       await loadPortal(session)
-      setNotice('Enrolment record updated.')
+      const notifications: Array<'payment_confirmed' | 'account_activated'> = []
+      if (values.payment_status === 'paid' && previous?.payment_status !== 'paid') notifications.push('payment_confirmed')
+      if (values.status === 'active' && previous?.status !== 'active') notifications.push('account_activated')
+      const emailErrors: string[] = []
+      for (const eventType of notifications) {
+        try { await sendStudentEnrollmentEmail(session, id, eventType) }
+        catch (emailError) { emailErrors.push(emailError instanceof Error ? emailError.message : 'Email notification failed.') }
+      }
+      setNotice(emailErrors.length ? 'Enrolment updated, but a student email could not be sent: ' + emailErrors.join(' ') : notifications.length ? 'Enrolment updated and student notification email sent.' : 'Enrolment record updated.')
     } catch (e) { setError(e instanceof Error ? e.message : 'Could not update enrolment.') }
     finally { setBusy(false) }
   }
