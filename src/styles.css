@@ -964,3 +964,27 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
   .hero-media.hero-media-premium .hero-stamp b{font-size:1.05rem!important;line-height:1.15!important}
   .hero-media.hero-media-premium .hero-stamp>span:last-child{font-size:.62rem!important;line-height:1.4!important}
 }
+
+
+/* Keep the hero's lower information card fully visible at every viewport width */
+.hero-media.hero-media-premium{position:relative}
+.hero-media.hero-media-premium .hero-stamp{
+  left:16px!important;
+  right:auto!important;
+  bottom:16px!important;
+  width:min(245px,calc(100% - 32px))!important;
+  max-width:calc(100% - 32px)!important;
+  box-sizing:border-box!important;
+  overflow-wrap:anywhere;
+  transform:none!important;
+  z-index:4!important;
+}
+@media(max-width:600px){
+  .hero-media.hero-media-premium .hero-stamp{
+    left:12px!important;
+    bottom:12px!important;
+    width:min(215px,calc(100% - 24px))!important;
+    max-width:calc(100% - 24px)!important;
+    padding:.9rem .95rem!important;
+  }
+}
