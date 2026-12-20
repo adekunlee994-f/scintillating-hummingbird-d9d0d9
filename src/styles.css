@@ -988,3 +988,26 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
     padding:.9rem .95rem!important;
   }
 }
+
+
+/* Editorial, image-led hero refinement inspired by leading university homepages */
+.hero-premium{align-items:center;min-height:700px;gap:4vw}
+.hero-media-premium{min-height:590px;max-width:680px;overflow:hidden;border-radius:28px!important;isolation:isolate}
+.hero-media-premium>img{height:590px!important;border-radius:28px!important;object-fit:cover;object-position:center 38%;box-shadow:0 30px 90px #020d2b44}
+.hero-image-wash{border-radius:28px!important;background:linear-gradient(135deg,#0b2a6f10,transparent 55%,#071b4a22)!important}
+.hero-floating-note,.hero-stamp{display:none!important}
+.hero-premium h1{max-width:680px}
+@media(max-width:900px){
+ .hero-premium{min-height:0;gap:2rem}
+ .hero-media-premium{width:100%;max-width:none;min-height:0}
+ .hero-media-premium>img{height:clamp(340px,72vw,520px)!important;border-radius:24px!important;object-position:center 34%}
+ .hero-image-wash{border-radius:24px!important}
+}
+@media(max-width:600px){
+ .hero-premium{padding-top:3rem;padding-bottom:4.5rem;gap:1.7rem}
+ .hero-premium .hero-actions{flex-direction:column;align-items:stretch}
+ .hero-media-premium{margin-inline:-1vw;width:102%;border-radius:22px!important}
+ .hero-media-premium>img{height:390px!important;border-radius:22px!important;object-position:center 32%}
+ .hero-image-wash{border-radius:22px!important}
+ .hero-bottom-note{bottom:1rem}
+}
