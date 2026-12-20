@@ -1232,3 +1232,26 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
     object-fit:cover!important;
   }
 }
+
+
+/* Restore focused landscape crop for homepage online/onsite learning cards */
+.learning-choice-card .learning-choice-image{
+  display:block!important;
+  width:100%!important;
+  height:190px!important;
+  aspect-ratio:auto!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  margin:0 0 1.2rem!important;
+  padding:0!important;
+  background:transparent!important;
+}
+@media(max-width:760px){
+  .learning-choice-card .learning-choice-image{
+    width:100%!important;
+    height:190px!important;
+    aspect-ratio:auto!important;
+    object-fit:cover!important;
+    object-position:center!important;
+  }
+}
