@@ -235,3 +235,16 @@ export async function signedTutorCredentialUrl(session:LmsSession,path:string){
  const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.message||d.error||'Could not open credential.')
  return projectUrl+'/storage/v1'+d.signedURL
 }
+
+
+export async function sendTutorApprovalEmail(session: LmsSession, applicationId: string) {
+  if (!projectUrl || !publishableKey) throw new Error('Supabase is not configured.')
+  const response = await fetch(projectUrl + '/functions/v1/send-tutor-approval-email', {
+    method: 'POST',
+    headers: headers(session.access_token),
+    body: JSON.stringify({ application_id: applicationId }),
+  })
+  const data = await response.json().catch(() => ({}))
+  if (!response.ok) throw new Error(data.error || 'Could not send the tutor approval email.')
+  return data as { success: boolean; message: string; messageId?: string }
+}
