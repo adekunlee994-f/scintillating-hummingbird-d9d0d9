@@ -9,7 +9,7 @@ Deno.serve(async (req: Request) => {
   const anonKey = Deno.env.get("SUPABASE_ANON_KEY")
   const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")
   const brevoApiKey = Deno.env.get("BREVO_API_KEY")
-  const senderEmail = Deno.env.get("BREVO_SENDER_EMAIL")
+  const senderEmail = Deno.env.get("BREVO_SENDER_EMAIL") || "adekunlee994@gmail.com"
   const senderName = Deno.env.get("BREVO_SENDER_NAME") || "ADEK Studio Academy"
 
   if (!supabaseUrl || !anonKey || !serviceRoleKey || !brevoApiKey || !senderEmail) {
