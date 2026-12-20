@@ -1109,3 +1109,41 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
   .hero-media.hero-media-premium{width:100%!important;max-width:none!important;aspect-ratio:16/10!important;border-radius:16px!important}
   .hero-media.hero-media-premium>img{object-position:center 40%!important;border-radius:16px!important}
 }
+
+
+/* Course catalogue responsive layout: single-column phones, two-column tablets, three-column desktop */
+.course-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  align-items:stretch;
+}
+.course-grid>.course-card{min-width:0;width:100%}
+@media (min-width:761px) and (max-width:1000px){
+  .course-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+}
+@media (max-width:760px){
+  .course-grid{grid-template-columns:minmax(0,1fr);gap:1.15rem}
+  .course-card{width:100%;min-width:0;border-radius:18px}
+  .course-visual{height:150px}
+  .course-card-content{padding:1.25rem}
+  .course-card-top{align-items:flex-start;flex-wrap:wrap;gap:.55rem}
+  .course-tag{max-width:65%;white-space:normal}
+  .course-format-label{font-size:.62rem}
+  .course-card h3{font-size:1.45rem;line-height:1.2}
+  .course-card p{font-size:.9rem;line-height:1.7}
+  .course-fee-block{width:100%}
+  .course-explore-link{width:100%;min-height:48px}
+  .course-currency-toolbar{gap:1rem;padding:1rem}
+  .course-currency-toolbar>div{min-width:0}
+  .page-hero{padding:2.75rem 6vw 3rem}
+  .page-hero h1{font-size:clamp(2.25rem,9vw,3.4rem);line-height:1.08}
+  .page-hero p{font-size:.92rem;line-height:1.7}
+  .section{padding:3.5rem 6vw}
+  .section-intro{margin-bottom:1.75rem}
+  .section-intro h2{font-size:clamp(2rem,8vw,3rem)}
+}
+@media (max-width:380px){
+  .course-card-content{padding:1.05rem}
+  .course-visual{height:132px}
+  .course-card h3{font-size:1.3rem}
+}
