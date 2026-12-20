@@ -1255,3 +1255,55 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
     object-position:center!important;
   }
 }
+
+
+/* Training page: stack online and onsite option cards on all phone-sized viewports */
+@media(max-width:760px){
+  .training-options{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:1.25rem!important;
+    width:100%!important;
+  }
+  .training-options>.training-card{
+    width:100%!important;
+    min-width:0!important;
+    padding:1.35rem!important;
+    border-radius:20px!important;
+  }
+  .training-card h2{
+    font-size:clamp(1.8rem,7vw,2.5rem)!important;
+    line-height:1.12!important;
+    max-width:14ch;
+    overflow-wrap:normal;
+  }
+  .training-card p,.training-card li{
+    font-size:.95rem!important;
+    line-height:1.7!important;
+  }
+  .training-image-pair{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:.7rem!important;
+    width:100%!important;
+    margin:1rem 0!important;
+  }
+  .training-image-pair img,
+  .training-card-image{
+    display:block!important;
+    width:100%!important;
+    height:190px!important;
+    min-width:0!important;
+    object-fit:cover!important;
+    object-position:center!important;
+    border-radius:14px!important;
+  }
+  .training-card .arrow-link{
+    display:inline-flex;
+    margin-top:.5rem;
+  }
+}
+@media(max-width:380px){
+  .training-options>.training-card{padding:1.1rem!important}
+  .training-image-pair img,.training-card-image{height:165px!important}
+}
