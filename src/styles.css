@@ -1061,3 +1061,31 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
  .hero-bottom-note{font-size:.48rem;bottom:1rem}
 }
 @media(prefers-reduced-motion:reduce){.hero-media-premium{animation:none}}
+
+
+/* Mobile hero image: make the photo fill its frame without exposed backdrop */
+@media(max-width:600px){
+  .hero-media.hero-media-premium{
+    position:relative!important;
+    width:100%!important;
+    max-width:none!important;
+    min-height:0!important;
+    aspect-ratio:16/10!important;
+    padding:0!important;
+    overflow:hidden!important;
+    border-radius:18px!important;
+    background:transparent!important;
+  }
+  .hero-media.hero-media-premium>img{
+    position:absolute!important;
+    inset:0!important;
+    display:block!important;
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+    aspect-ratio:auto!important;
+    object-fit:cover!important;
+    object-position:center 38%!important;
+    border-radius:18px!important;
+  }
+}
