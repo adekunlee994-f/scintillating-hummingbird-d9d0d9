@@ -54,12 +54,12 @@ async function authRequest(path: string, body?: unknown) {
   return data
 }
 
-export async function signUp(email: string, password: string, fullName: string, phone: string, learningFormat: string) {
+export async function signUp(email: string, password: string, fullName: string, phone: string, learningFormat: string, learningPath: string) {
   const redirectTo = typeof window !== 'undefined' ? `${window.location.origin}/lms` : undefined
   const signupPath = redirectTo ? `signup?redirect_to=${encodeURIComponent(redirectTo)}` : 'signup'
   const data = await authRequest(signupPath, {
     email, password,
-    data: { full_name: fullName, phone, learning_format: learningFormat },
+    data: { full_name: fullName, phone, learning_format: learningFormat, learning_path: learningPath },
   })
   if (data.access_token) saveSession(normalizedSession(data))
   return data as LmsSession
