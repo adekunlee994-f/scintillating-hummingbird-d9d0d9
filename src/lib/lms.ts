@@ -248,3 +248,15 @@ export async function sendTutorApprovalEmail(session: LmsSession, applicationId:
   if (!response.ok) throw new Error(data.error || 'Could not send the tutor approval email.')
   return data as { success: boolean; message: string; messageId?: string }
 }
+
+export async function sendStudentEnrollmentEmail(session: LmsSession, enrollmentId: string, eventType: 'payment_confirmed' | 'account_activated') {
+  if (!projectUrl || !publishableKey) throw new Error('Supabase is not configured.')
+  const response = await fetch(projectUrl + '/functions/v1/send-student-enrollment-email', {
+    method: 'POST',
+    headers: headers(session.access_token),
+    body: JSON.stringify({ enrollment_id: enrollmentId, event_type: eventType }),
+  })
+  const data = await response.json().catch(() => ({}))
+  if (!response.ok) throw new Error(data.error || 'Could not send the student notification email.')
+  return data as { success: boolean; message?: string; already_sent?: boolean; messageId?: string }
+}
