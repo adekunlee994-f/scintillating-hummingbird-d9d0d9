@@ -1163,3 +1163,26 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
     padding-top:3.75rem;
   }
 }
+
+
+/* Correct learning-format photos: show the full photograph instead of a shallow crop */
+.learning-choice-image{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  aspect-ratio:16 / 9!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  background:#eef3fa;
+}
+@media(max-width:760px){
+  .learning-choice-image{
+    height:auto!important;
+    aspect-ratio:16 / 9!important;
+    object-fit:contain!important;
+    border-radius:12px!important;
+    margin-bottom:1.2rem!important;
+  }
+  /* Keep the mobile navigation behavior unchanged; this fix is image-only. */
+  .site-header{position:sticky!important;top:0!important}
+}
