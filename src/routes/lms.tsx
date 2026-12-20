@@ -6,6 +6,7 @@ import { courses as academyCourses } from '@/data/academy'
 import { LmsLearningHub } from '@/components/LmsLearningHub'
 import { TutorApplicationsAdmin } from '@/components/TutorApplicationsAdmin'
 import { TutorOnboarding } from '@/components/TutorOnboarding'
+import { TutorTeachingWorkspace } from '@/components/TutorTeachingWorkspace'
 import { currentUser, getValidSession, insertRow, isLmsConfigured, queryTable, readSession, requestPasswordReset, updatePasswordFromRecovery, signIn, signOut, signUp, updateRow } from '@/lib/lms'
 
 export const Route = createFileRoute('/lms')({
@@ -243,6 +244,7 @@ function LmsPage() {
         <div className="lms-stat-grid"><div className="lms-stat"><BookOpen/><strong>{enrollments.length}</strong><span>{isAdmin ? 'Enrolment records' : isTutor ? 'Assigned course enrolments' : 'My enrolments'}</span></div><div className="lms-stat"><CheckCircle2/><strong>{activeCount}</strong><span>Active enrolments</span></div><div className="lms-stat"><Users/><strong>{courses.length}</strong><span>Published courses</span></div></div>
         {isAdmin && <TutorApplicationsAdmin session={session} />}
         {(isAdmin || isTutor) && <TutorOnboarding session={session} isAdmin={isAdmin} />}
+        {isTutor && <TutorTeachingWorkspace session={session} courses={courses} />}
         {isAdmin && <section className="lms-panel">
           <div className="lms-section-heading"><div><span className="lms-eyebrow">Admissions</span><h3>Registration enquiries</h3></div><button className="lms-primary-button" type="button" onClick={exportEnquiries} disabled={filteredEnquiries.length === 0}>Export CSV</button></div>
           <div className="lms-stat-grid" aria-label="Admissions overview">
