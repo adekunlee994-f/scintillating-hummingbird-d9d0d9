@@ -3,10 +3,15 @@ import { Link, useLocation } from '@tanstack/react-router'
 import { ArrowUpRight, ChevronDown, Facebook, Menu, X } from 'lucide-react'
 import { academy } from '@/data/academy'
 
-const menuGroups = [\n  { label:'Study at ADEK', items:[{label:'Online courses',to:'/online-courses',description:'Learn from anywhere'},{label:'Onsite courses',to:'/onsite-courses',description:'Practical training in Ikeja'},{label:'Premium One-on-One',to:'/premium-one-on-one',description:'Private, tutor-led learning'},{label:'Training options',to:'/training',description:'Compare learning formats'}] },\n  { label:'Explore', items:[{label:'ADEK Marketplace',to:'/marketplace',description:'Discover services and opportunities'},{label:'Blog & insights',to:'/blog',description:'Ideas, guides and industry updates'},{label:'Student testimonials',to:'/testimonials',description:'Hear from our learners'}] },\n  { label:'Student & Tutor Hub', items:[{label:'Student portal',to:'/lms',description:'Access courses and your learning dashboard'},{label:'Teach with ADEK',to:'/tutor-apply',description:'Apply to become an academy tutor'}] },\n]
+const menuGroups = [
+  { label:'Study at ADEK', items:[{label:'Online courses',to:'/online-courses',description:'Learn from anywhere'},{label:'Onsite courses',to:'/onsite-courses',description:'Practical training in Ikeja'},{label:'Premium One-on-One',to:'/premium-one-on-one',description:'Private, tutor-led learning'},{label:'Training options',to:'/training',description:'Compare learning formats'}] },
+  { label:'Explore', items:[{label:'ADEK Marketplace',to:'/marketplace',description:'Discover services and opportunities'},{label:'Blog & insights',to:'/blog',description:'Ideas, guides and industry updates'},{label:'Student testimonials',to:'/testimonials',description:'Hear from our learners'}] },
+  { label:'Student & Tutor Hub', items:[{label:'Student portal',to:'/lms',description:'Access courses and your learning dashboard'},{label:'Teach with ADEK',to:'/tutor-apply',description:'Apply to become an academy tutor'}] },
+]
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
-  const [open, setOpen] = useState(false)\n  const [activeMenu, setActiveMenu] = useState<string | null>(null)
+  const [open, setOpen] = useState(false)
+  const [activeMenu, setActiveMenu] = useState<string | null>(null)
   const location = useLocation({ select: (location) => location.href })
   useEffect(() => {
     const gtag = (window as Window & { gtag?: (...args: any[]) => void }).gtag
