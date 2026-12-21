@@ -47,7 +47,6 @@ export function AdminStudentRecords({session}:{session:Session}) {
  const courseForModule=(id:string)=>courses.find(c=>c.id===modules.find(m=>m.id===id)?.course_id)?.title||'Course'
  const quizFor=(id:string)=>quizzes.find(q=>q.id===id)
  const assignmentFor=(id:string)=>assignments.find(a=>a.id===id)
- const lessonFor=(id:string)=>lessons.find(l=>l.id===id)
  async function saveRecording(item:LiveSession){setBusy(item.id);setError('');setNotice('');try{await updateRow('lms_live_sessions',session,item.id,{recording_url:recordingEdits[item.id]?.trim()||null});setLive(rows=>rows.map(x=>x.id===item.id?{...x,recording_url:recordingEdits[item.id]?.trim()||null}:x));setNotice('Recording link saved for this session.')}catch(e){setError(e instanceof Error?e.message:'Could not save recording link.')}finally{setBusy('')}}
  useEffect(()=>{let alive=true;const rows=submissions.filter(s=>s.student_id===selected&&s.file_path);Promise.all(rows.map(async s=>{try{return [s.id,await signedLmsFileUrl(session,s.file_path!)] as const}catch{return [s.id,''] as const}})).then(items=>{if(alive)setSubmissionUrls(Object.fromEntries(items.filter(x=>x[1])))});return()=>{alive=false}},[selected,submissions,session.access_token])
  return <section className="lms-panel">
