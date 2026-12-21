@@ -4,6 +4,7 @@ import type { FormEvent } from 'react'
 import { ArrowLeft, BookOpen, CheckCircle2, Eye, EyeOff, GraduationCap, LogOut, ShieldCheck, UserRound, Users } from 'lucide-react'
 import { courses as academyCourses } from '@/data/academy'
 import { LmsLearningHub } from '@/components/LmsLearningHub'
+import { AdminStudentRecords } from '@/components/AdminStudentRecords'
 import { TutorApplicationsAdmin } from '@/components/TutorApplicationsAdmin'
 import { TutorOnboarding } from '@/components/TutorOnboarding'
 import { TutorTeachingWorkspace } from '@/components/TutorTeachingWorkspace'
@@ -261,7 +262,8 @@ function LmsPage() {
       </div> : <div className="lms-dashboard">
         <div className="lms-welcome"><div><span className="lms-eyebrow">{isAdmin ? 'Academy administration' : isTutor ? 'Tutor workspace' : 'Student dashboard'}</span><h2>Welcome{profile?.full_name ? `, ${profile.full_name.split(' ')[0]}` : ''}.</h2><p>{isAdmin ? 'Review enrolments and manage learner access.' : isTutor ? 'Manage learning for your assigned courses.' : 'Your learning journey is all in one place.'}</p></div><button className="lms-logout" onClick={handleLogout} disabled={busy}><LogOut size={16}/> Sign out</button></div>
         <div className="lms-stat-grid"><div className="lms-stat"><BookOpen/><strong>{enrollments.length}</strong><span>{isAdmin ? 'Enrolment records' : isTutor ? 'Assigned course enrolments' : 'My enrolments'}</span></div><div className="lms-stat"><CheckCircle2/><strong>{activeCount}</strong><span>Active enrolments</span></div><div className="lms-stat"><Users/><strong>{courses.length}</strong><span>Published courses</span></div></div>
-        {isAdmin && <TutorApplicationsAdmin session={session} />}
+        {isAdmin && <AdminStudentRecords session={session} />}
+        {isAdmin && <TutorApplicationsAdmin session={session} />
         {(isAdmin || isTutor) && <TutorOnboarding session={session} isAdmin={isAdmin} />}
         {isTutor && <TutorTeachingWorkspace session={session} courses={courses} />}
         {(isAdmin || !isTutor) && <PremiumOneOnOne session={session} isAdmin={isAdmin} courses={courses} />}
