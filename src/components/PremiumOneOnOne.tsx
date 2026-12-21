@@ -59,8 +59,8 @@ export function PremiumOneOnOne({ session, isAdmin, courses }: { session: Sessio
   async function schedulePremiumSession(item:Request) {
     if(!item.assigned_tutor_id||item.payment_status!=='paid'||!item.proposed_fee) return
     let parsed:URL
-    try { parsed=new URL(meetingUrl.trim()) } catch { setError('Enter a valid Google Meet URL.'); return }
-    if(parsed.protocol!=='https:'||parsed.hostname!=='meet.google.com') { setError('Use a Google Meet link beginning with https://meet.google.com/.'); return }
+    try { parsed=new URL(meetingUrl.trim()) } catch { setError('Enter a valid Google Meet or Jitsi Meet URL.'); return }
+    if(parsed.protocol!=='https:'||!['meet.google.com','meet.jit.si'].includes(parsed.hostname)) { setError('Use an HTTPS Google Meet (meet.google.com) or Jitsi Meet (meet.jit.si) link.'); return }
     if(!meetingAt||new Date(meetingAt).getTime()<=Date.now()) { setError('Choose a future date and time.'); return }
     if(!Number.isInteger(Number(meetingDuration))||Number(meetingDuration)<15||Number(meetingDuration)>480||Number(meetingDuration)%15!==0){setError('Choose a duration between 15 minutes and 8 hours, in 15-minute increments.');return}
     setBusy(true);setError('');setNotice('')
@@ -102,10 +102,10 @@ export function PremiumOneOnOne({ session, isAdmin, courses }: { session: Sessio
         <label>Payment reference<input value={item.payment_reference||''} onChange={e=>update(item,{payment_reference:e.target.value||null})}/></label>
         <label>Admin notes<textarea value={item.admin_notes||''} onChange={e=>update(item,{admin_notes:e.target.value||null})}/></label>
         {item.payment_status==='paid'&&item.assigned_tutor_id&&<div className="lms-content-form">
-          <button type="button" className="lms-primary-button" disabled={busy} onClick={()=>{setSchedulingId(schedulingId===item.id?'':item.id);setError('')}}>{schedulingId===item.id?'Close scheduler':'Schedule Google Meet session'}</button>
+          <button type="button" className="lms-primary-button" disabled={busy} onClick={()=>{setSchedulingId(schedulingId===item.id?'':item.id);setError('')}}>{schedulingId===item.id?'Close scheduler':'Schedule meeting session'}</button>
           {schedulingId===item.id&&<form onSubmit={e=>{e.preventDefault();schedulePremiumSession(item)}}>
             <label>Session topic<input value={meetingTopic} onChange={e=>setMeetingTopic(e.target.value)} placeholder="Premium One-on-One training"/></label>
-            <label>Google Meet URL<input required type="url" value={meetingUrl} onChange={e=>setMeetingUrl(e.target.value)} placeholder="https://meet.google.com/xxx-xxxx-xxx"/></label>
+            <label>Meeting URL (Google Meet or Jitsi)<input required type="url" value={meetingUrl} onChange={e=>setMeetingUrl(e.target.value)} placeholder="https://meet.jit.si/YourRoomName"/></label>
             <label>Date and time<input required type="datetime-local" value={meetingAt} onChange={e=>setMeetingAt(e.target.value)}/></label>
             <label>Duration (minutes)<input type="number" min="15" max="480" step="15" required value={meetingDuration} onChange={e=>setMeetingDuration(e.target.value)} placeholder="e.g. 180 for 3 hours"/><small>Choose any duration from 15 minutes up to 8 hours, in 15-minute increments.</small></label>
             <button className="lms-primary-button" disabled={busy}>{busy?'Scheduling…':'Confirm and schedule session'}</button>
