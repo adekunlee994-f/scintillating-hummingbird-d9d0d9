@@ -51,12 +51,12 @@ export function LmsLiveClasses({ session, isAdmin, isTutor, enrollments, courses
 
   async function scheduleSession(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (!courseId || !studentId || !topic.trim() || !meetingUrl.trim() || !scheduledAt) { setError('Please complete the course, student, class topic, Google Meet link, date and time, and duration fields.'); return }
+    if (!courseId || !studentId || !topic.trim() || !meetingUrl.trim() || !scheduledAt) { setError('Please complete the course, student, class topic, Google Meet or Jitsi Meet link, date and time, and duration fields.'); return }
     if (!Number.isInteger(Number(duration)) || Number(duration) < 15 || Number(duration) > 480 || Number(duration) % 15 !== 0) { setError('Choose a duration between 15 minutes and 8 hours, in 15-minute increments.'); return }
     let parsed: URL
-    try { parsed = new URL(meetingUrl.trim()) } catch { setError('Enter a valid Google Meet URL.'); return }
-    if (parsed.protocol !== 'https:' || parsed.hostname !== 'meet.google.com') {
-      setError('Use a Google Meet link beginning with https://meet.google.com/.')
+    try { parsed = new URL(meetingUrl.trim()) } catch { setError('Enter a valid Google Meet or Jitsi Meet URL.'); return }
+    if (parsed.protocol !== 'https:' || !['meet.google.com', 'meet.jit.si'].includes(parsed.hostname)) {
+      setError('Use an HTTPS Google Meet (meet.google.com) or Jitsi Meet (meet.jit.si) link.')
       return
     }
     if (new Date(scheduledAt).getTime() <= Date.now()) { setError('Choose a future date and time.'); return }
@@ -105,11 +105,11 @@ export function LmsLiveClasses({ session, isAdmin, isTutor, enrollments, courses
     <p className="lms-muted">Completed classes are saved in the student live-training record. Quizzes, assignments, tutor grading and the gradebook use the same course assessment system as recorded learning.</p>
     {(isAdmin || isTutor) && <form className="lms-content-form" onSubmit={scheduleSession} style={{marginBottom:'22px'}}>
       <h4><Plus size={16}/> Schedule a one-on-one class</h4>
-      <p className="lms-muted">Create a Google Meet in your Google account, then paste its link below. The student will see the session in their dashboard.</p>
+      <p className="lms-muted">Create a meeting in Google Meet or Jitsi Meet, then paste its link below. The student will see the session in their dashboard.</p>
       <label>Course<select required value={courseId} onChange={(e) => { setCourseId(e.target.value); setStudentId('') }}><option value="">Choose course</option>{manageableCourses.map((course) => <option key={course.id} value={course.id}>{course.title}</option>)}</select></label>
       <label>Student<select required value={studentId} onChange={(e) => setStudentId(e.target.value)}><option value="">Choose an active student</option>{studentProfiles.map((person) => <option key={person.id} value={person.id}>{person.full_name}{person.phone ? ' · ' + person.phone : ''}</option>)}</select></label>
       <label>Class topic<input required maxLength={160} value={topic} onChange={(e) => setTopic(e.target.value)} placeholder="e.g. Private portfolio review"/></label>
-      <label>Google Meet link<input required type="url" value={meetingUrl} onChange={(e) => setMeetingUrl(e.target.value)} placeholder="https://meet.google.com/xxx-xxxx-xxx"/></label>
+      <label>Meeting link (Google Meet or Jitsi)<input required type="url" value={meetingUrl} onChange={(e) => setMeetingUrl(e.target.value)} placeholder="https://meet.jit.si/YourRoomName"/></label>
       <label>Date and time<input required type="datetime-local" value={scheduledAt} onChange={(e) => setScheduledAt(e.target.value)}/></label>
       <label>Duration (minutes)<input type="number" min="15" max="480" step="15" required value={duration} onChange={(e) => setDuration(e.target.value)} placeholder="e.g. 180 for 3 hours"/><small>Choose any duration from 15 minutes up to 8 hours, in 15-minute increments.</small></label>
       <button type="submit" className="lms-primary-button" disabled={busy}>{busy ? 'Saving…' : 'Schedule class'}</button>
