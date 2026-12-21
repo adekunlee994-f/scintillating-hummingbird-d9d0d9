@@ -9,7 +9,7 @@ type Quiz={id:string;module_id:string;title:string;pass_mark:number}
 type QuizAttempt={id:string;quiz_id:string;student_id:string;score:number;correct_count:number;total_questions:number;passed:boolean;submitted_at:string}
 type Assignment={id:string;module_id:string;title:string;max_score:number;due_at:string|null}
 type Submission={id:string;assignment_id:string;student_id:string;score:number|null;feedback:string;submitted_at:string;graded_at:string|null}
-type Profile={id:string;full_name:string}
+type Profile={id:string;full_name:string;phone?:string|null}
 
 export function LmsGradebook({session,isAdmin,isTutor=false,courses,modules}:{session:Session;isAdmin:boolean;isTutor?:boolean;courses:Course[];modules:Module[]}) {
  const canReviewLearners=isAdmin||isTutor
@@ -22,12 +22,12 @@ export function LmsGradebook({session,isAdmin,isTutor=false,courses,modules}:{se
   queryTable<Assignment[]>('lms_assignments',session,'select=id,module_id,title,max_score,due_at'),
   queryTable<Submission[]>('lms_assignment_submissions',session,'select=id,assignment_id,student_id,score,feedback,submitted_at,graded_at&order=submitted_at.desc'),
   canReviewLearners?queryTable<Profile[]>('profiles',session,'select=id,full_name'):Promise.resolve([] as Profile[]),
- ]).then(([q,qa,a,s,p])=>{if(live){setQuizzes(q);setQuizAttempts(qa);setAssignments(a);setSubmissions(s);setProfiles(p)}}).catch(e=>{if(live)setError(e instanceof Error?e.message:'Could not load gradebook results.')});return()=>{live=false}},[session.user.id,isAdmin])
+ ]).then(([q,qa,a,s,p])=>{if(live){setQuizzes(q);setQuizAttempts(qa);setAssignments(a);setSubmissions(s);setProfiles(p)}}).catch(e=>{if(live)setError(e instanceof Error?e.message:'Could not load gradebook results.')});return()=>{live=false}},[session.user.id,canReviewLearners])
  const moduleMap=new Map(modules.map(m=>[m.id,m]))
  const quizMap=new Map(quizzes.map(q=>[q.id,q]))
  const assignmentMap=new Map(assignments.map(a=>[a.id,a]))
  const studentIds=Array.from(new Set([...quizAttempts.map(a=>a.student_id),...submissions.map(s=>s.student_id)]))
- const students=studentIds.map(id=>({id,name:profiles.find(p=>p.id===id)?.full_name||profiles.find(p=>p.id===id)?.email||('Student '+id.slice(0,8))}))
+ const students=studentIds.map(id=>({id,name:profiles.find(p=>p.id===id)?.full_name||('Student '+id.slice(0,8))}))
  const relevantQuizAttempts=quizAttempts.filter(a=>canReviewLearners||a.student_id===session.user.id)
  const relevantSubmissions=submissions.filter(s=>canReviewLearners||s.student_id===session.user.id)
  const matchesCourse=(moduleId:string)=>{const courseId=moduleMap.get(moduleId)?.course_id;return courseFilter==='all'||courseId===courseFilter}
