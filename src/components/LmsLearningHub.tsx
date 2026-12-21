@@ -328,7 +328,7 @@ export function LmsLearningHub({ session, isAdmin, isTutor = false, enrollments,
       {isAdmin && <section className="lms-progress-monitor"><div className="lms-learning-list-heading"><strong><Users size={16}/> Learner progress · {courseTitle}</strong><span>{activeCourseEnrollments.length} active learners</span></div>{progressByStudent.length ? progressByStudent.map((item) => <div className="lms-student-progress" key={item.id}><div><strong>{item.name}</strong><small>{item.done} / {item.total} lessons completed</small></div><b>{item.percent}%</b><div className="lms-progress-track"><span style={{ width: item.percent + '%' }}/></div></div>) : <p className="lms-muted">No active learners are enrolled in this course yet.</p>}</section>}
     </>)}
     {activeLmsTab === 'live-classes' && <LmsLiveClasses session={session} isAdmin={isAdmin} isTutor={isTutor} enrollments={enrollments} courses={availableCourses}/>}
-    {activeLmsTab === 'quizzes' && selectedCourse && <LmsQuizCenter session={session} isAdmin={isAdmin} modules={modules} selectedCourse={selectedCourse}/>}
+    {activeLmsTab === 'quizzes' && selectedCourse && <LmsQuizCenter session={session} isAdmin={isAdmin} isTutor={isTutor} modules={modules} selectedCourse={selectedCourse}/>}
     {activeLmsTab === 'assignments' && selectedCourse && <LmsAssignmentCenter session={session} isAdmin={isAdmin} modules={modules} selectedCourse={selectedCourse}/>}
     {activeLmsTab === 'grades' && <LmsGradebook session={session} isAdmin={isAdmin} courses={availableCourses} modules={modules}/>}
     {!isTutor && activeLmsTab === 'certificates' && <LmsCertificates session={session} isAdmin={isAdmin} courses={availableCourses} modules={modules} enrollments={enrollments}/>}
