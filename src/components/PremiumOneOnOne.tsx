@@ -62,6 +62,7 @@ export function PremiumOneOnOne({ session, isAdmin, courses }: { session: Sessio
     try { parsed=new URL(meetingUrl.trim()) } catch { setError('Enter a valid Google Meet URL.'); return }
     if(parsed.protocol!=='https:'||parsed.hostname!=='meet.google.com') { setError('Use a Google Meet link beginning with https://meet.google.com/.'); return }
     if(!meetingAt||new Date(meetingAt).getTime()<=Date.now()) { setError('Choose a future date and time.'); return }
+    if(!Number.isInteger(Number(meetingDuration))||Number(meetingDuration)<15||Number(meetingDuration)>480||Number(meetingDuration)%15!==0){setError('Choose a duration between 15 minutes and 8 hours, in 15-minute increments.');return}
     setBusy(true);setError('');setNotice('')
     try {
       await insertRow('lms_live_sessions',session,{
@@ -106,7 +107,7 @@ export function PremiumOneOnOne({ session, isAdmin, courses }: { session: Sessio
             <label>Session topic<input value={meetingTopic} onChange={e=>setMeetingTopic(e.target.value)} placeholder="Premium One-on-One training"/></label>
             <label>Google Meet URL<input required type="url" value={meetingUrl} onChange={e=>setMeetingUrl(e.target.value)} placeholder="https://meet.google.com/xxx-xxxx-xxx"/></label>
             <label>Date and time<input required type="datetime-local" value={meetingAt} onChange={e=>setMeetingAt(e.target.value)}/></label>
-            <label>Duration<select value={meetingDuration} onChange={e=>setMeetingDuration(e.target.value)}>{['30','45','60','90','120'].map(v=><option key={v} value={v}>{v} minutes</option>)}</select></label>
+            <label>Duration (minutes)<input type="number" min="15" max="480" step="15" required value={meetingDuration} onChange={e=>setMeetingDuration(e.target.value)} placeholder="e.g. 180 for 3 hours"/><small>Choose any duration from 15 minutes up to 8 hours, in 15-minute increments.</small></label>
             <button className="lms-primary-button" disabled={busy}>{busy?'Scheduling…':'Confirm and schedule session'}</button>
           </form>}
         </div>}
