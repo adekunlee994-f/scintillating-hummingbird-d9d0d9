@@ -52,6 +52,7 @@ export function LmsLiveClasses({ session, isAdmin, isTutor, enrollments, courses
   async function scheduleSession(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!courseId || !studentId || !topic.trim() || !meetingUrl.trim() || !scheduledAt) return
+    if (!Number.isInteger(Number(duration)) || Number(duration) < 15 || Number(duration) > 480 || Number(duration) % 15 !== 0) { setError('Choose a duration between 15 minutes and 8 hours, in 15-minute increments.'); return }
     let parsed: URL
     try { parsed = new URL(meetingUrl.trim()) } catch { setError('Enter a valid Google Meet URL.'); return }
     if (parsed.protocol !== 'https:' || parsed.hostname !== 'meet.google.com') {
@@ -110,7 +111,7 @@ export function LmsLiveClasses({ session, isAdmin, isTutor, enrollments, courses
       <label>Class topic<input required maxLength={160} value={topic} onChange={(e) => setTopic(e.target.value)} placeholder="e.g. Private portfolio review"/></label>
       <label>Google Meet link<input required type="url" value={meetingUrl} onChange={(e) => setMeetingUrl(e.target.value)} placeholder="https://meet.google.com/xxx-xxxx-xxx"/></label>
       <label>Date and time<input required type="datetime-local" value={scheduledAt} onChange={(e) => setScheduledAt(e.target.value)}/></label>
-      <label>Duration<select value={duration} onChange={(e) => setDuration(e.target.value)}><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option><option value="90">90 minutes</option><option value="120">2 hours</option></select></label>
+      <label>Duration (minutes)<input type="number" min="15" max="480" step="15" required value={duration} onChange={(e) => setDuration(e.target.value)} placeholder="e.g. 180 for 3 hours"/><small>Choose any duration from 15 minutes up to 8 hours, in 15-minute increments.</small></label>
       <button className="lms-primary-button" disabled={busy || !courseId || !studentId}>{busy ? 'Saving…' : 'Schedule class'}</button>
       {studentProfiles.length === 0 && courseId && <p className="lms-muted">No active students are currently enrolled in this course.</p>}
     </form>}
