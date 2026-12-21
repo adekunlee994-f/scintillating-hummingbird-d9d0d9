@@ -50,7 +50,7 @@ export function LmsQuizCenter({ session, isAdmin, isTutor = false, modules, sele
     const [quizRows, questionRows, attemptRows] = await Promise.all([
       queryTable<Quiz[]>('quizzes', session, 'select=id,module_id,title,description,pass_mark,max_attempts,is_published&order=created_at.desc'),
       queryTable<Question[]>('quiz_questions', session, 'select=id,quiz_id,question,options,sort_order&order=sort_order.asc'),
-      queryTable<Attempt[]>('quiz_attempts', session, isAdmin ? 'select=id,quiz_id,student_id,score,correct_count,total_questions,passed,submitted_at&order=submitted_at.desc' : 'select=id,quiz_id,student_id,score,correct_count,total_questions,passed,submitted_at&student_id=eq.' + session.user.id + '&order=submitted_at.desc'),
+      queryTable<Attempt[]>('quiz_attempts', session, canReviewLearners ? 'select=id,quiz_id,student_id,score,correct_count,total_questions,passed,submitted_at&order=submitted_at.desc' : 'select=id,quiz_id,student_id,score,correct_count,total_questions,passed,submitted_at&student_id=eq.' + session.user.id + '&order=submitted_at.desc'),
     ])
     setQuizzes(quizRows); setQuestions(questionRows); setAttempts(attemptRows)
   }
@@ -60,7 +60,7 @@ export function LmsQuizCenter({ session, isAdmin, isTutor = false, modules, sele
     Promise.all([
       queryTable<Quiz[]>('quizzes', session, 'select=id,module_id,title,description,pass_mark,max_attempts,is_published&order=created_at.desc'),
       queryTable<Question[]>('quiz_questions', session, 'select=id,quiz_id,question,options,sort_order&order=sort_order.asc'),
-      queryTable<Attempt[]>('quiz_attempts', session, isAdmin ? 'select=id,quiz_id,student_id,score,correct_count,total_questions,passed,submitted_at&order=submitted_at.desc' : 'select=id,quiz_id,student_id,score,correct_count,total_questions,passed,submitted_at&student_id=eq.' + session.user.id + '&order=submitted_at.desc'),
+      queryTable<Attempt[]>('quiz_attempts', session, canReviewLearners ? 'select=id,quiz_id,student_id,score,correct_count,total_questions,passed,submitted_at&order=submitted_at.desc' : 'select=id,quiz_id,student_id,score,correct_count,total_questions,passed,submitted_at&student_id=eq.' + session.user.id + '&order=submitted_at.desc'),
     ]).then(([q,qs,a]) => {
       if (!mounted) return
       setQuizzes(q); setQuestions(qs); setAttempts(a)
