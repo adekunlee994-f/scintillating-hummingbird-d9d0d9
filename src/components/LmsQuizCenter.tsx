@@ -10,7 +10,8 @@ type Question = { id: string; quiz_id: string; question: string; options: string
 type Attempt = { id: string; quiz_id: string; student_id: string; score: number; correct_count: number; total_questions: number; passed: boolean; submitted_at: string }
 type Result = { attempt_id: string; score: number; correct_count: number; total_questions: number; passed: boolean; pass_mark: number }
 
-export function LmsQuizCenter({ session, isAdmin, modules, selectedCourse }: { session: Session; isAdmin: boolean; modules: Module[]; selectedCourse: string }) {
+export function LmsQuizCenter({ session, isAdmin, isTutor = false, modules, selectedCourse }: { session: Session; isAdmin: boolean; isTutor?: boolean; modules: Module[]; selectedCourse: string }) {
+  const canReviewLearners = isAdmin || isTutor
   const [quizzes, setQuizzes] = useState<Quiz[]>([])
   const [questions, setQuestions] = useState<Question[]>([])
   const [attempts, setAttempts] = useState<Attempt[]>([])
@@ -124,7 +125,7 @@ export function LmsQuizCenter({ session, isAdmin, modules, selectedCourse }: { s
   const attemptsRemaining = activeQuiz ? Math.max(0, configuredMaxAttempts - mySelectedAttempts.length) : 0
   const attemptLimitReached = !isAdmin && Boolean(activeQuiz) && attemptsRemaining <= 0
   return <section className="lms-panel lms-quiz-center">
-    <div className="lms-section-heading"><div><span className="lms-eyebrow">{isAdmin ? 'Assessment management' : 'Test your understanding'}</span><h3>{isAdmin ? 'Quizzes & assessments' : 'Course assessments'}</h3></div><ClipboardList className="lms-learning-heading-icon"/></div>
+    <div className="lms-section-heading"><div><span className="lms-eyebrow">{isAdmin ? 'Assessment management' : isTutor ? 'Assigned learner assessment results' : 'Test your understanding'}</span><h3>{canReviewLearners ? 'Quizzes & assessments' : 'Course assessments'}</h3></div><ClipboardList className="lms-learning-heading-icon"/></div>
     {error && <div className="lms-alert lms-alert-error" role="alert">{error}</div>}
     {notice && <div className="lms-alert lms-alert-success" role="status">{notice}</div>}
     {courseModules.length === 0 ? <p className="lms-muted">Add a course module before creating assessments.</p> : <>
@@ -150,11 +151,11 @@ export function LmsQuizCenter({ session, isAdmin, modules, selectedCourse }: { s
         </div>
         <div className="lms-lesson-viewer">
           {!activeQuiz ? <div className="lms-lesson-placeholder"><ClipboardList size={28}/><strong>Select an assessment</strong><span>Questions and results will appear here.</span></div> : <>
-            <span className="lms-eyebrow">{isAdmin ? 'Assessment editor' : 'Assessment'}</span><h4 className="lms-quiz-heading">{activeQuiz.title}</h4>
+            <span className="lms-eyebrow">{isAdmin ? 'Assessment editor' : isTutor ? 'Assigned learner assessment' : 'Assessment'}</span><h4 className="lms-quiz-heading">{activeQuiz.title}</h4>
             {activeQuiz.description && <p className="lms-muted">{activeQuiz.description}</p>}
             {!isAdmin && mySelectedAttempts.length > 0 && <div className="lms-quiz-score-summary"><div><span>Latest score</span><strong>{mySelectedAttempts[0].score}%</strong></div><div><span>Result</span><strong className={mySelectedAttempts[0].passed ? 'lms-score-pass' : 'lms-score-fail'}>{mySelectedAttempts[0].passed ? 'Passed' : 'Not passed'}</strong></div><div><span>Correct answers</span><strong>{mySelectedAttempts[0].correct_count}/{mySelectedAttempts[0].total_questions}</strong></div></div>}
             <p className="lms-quiz-meta">{quizQuestions.length} questions · Pass mark {activeQuiz.pass_mark}% · {configuredMaxAttempts} allowed attempt{configuredMaxAttempts === 1 ? '' : 's'}</p>
-            {isAdmin ? <>
+            {canReviewLearners ? <>
               <form className="lms-content-form" onSubmit={addQuestion}>
                 <h4><Plus size={16}/> Add question</h4>
                 <label>Question<textarea required rows={2} value={questionText} onChange={(e) => setQuestionText(e.target.value)} placeholder="Type your question"/></label>
