@@ -1380,3 +1380,91 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
   .testimonials-section .testimonial-video-card{padding:1rem}
   .testimonials-section .testimonial-video-frame{max-height:none}
 }
+
+
+/* Mobile navigation: clear sections, larger type and a scrollable full-height panel. */
+@media (max-width:900px){
+  .site-header{z-index:100}
+  .nav-inner{position:relative}
+  .main-nav{
+    display:none;
+    position:absolute;
+    top:100%;
+    left:0;
+    right:0;
+    max-height:calc(100dvh - 72px);
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    padding:1.1rem 6vw 1.6rem;
+    gap:.15rem;
+    align-items:stretch;
+    background:#f7f8fb;
+    border-top:1px solid #e3e9f2;
+    border-bottom:1px solid #dce4ef;
+    box-shadow:0 18px 35px rgba(15,35,75,.12);
+    font-size:1rem;
+    line-height:1.4;
+  }
+  .main-nav.is-open{display:flex}
+  .main-nav>a{
+    display:flex;
+    align-items:center;
+    min-height:48px;
+    padding:.72rem .25rem;
+    font-size:1rem;
+    font-weight:650;
+    letter-spacing:0;
+    border-bottom:1px solid rgba(30,55,90,.07);
+  }
+  .main-nav>a:nth-child(3),
+  .main-nav>a:nth-child(6),
+  .main-nav>a:nth-child(11){
+    margin-top:.65rem;
+    padding-top:1.15rem;
+    border-top:1px solid #dce5f1;
+  }
+  .main-nav>a:nth-child(3)::before,
+  .main-nav>a:nth-child(6)::before,
+  .main-nav>a:nth-child(11)::before{
+    display:block;
+    position:absolute;
+    transform:translateY(-1.25rem);
+    color:#58708f;
+    font-size:.68rem;
+    font-weight:800;
+    letter-spacing:.12em;
+  }
+  .main-nav>a:nth-child(3)::before{content:"LEARNING OPTIONS"}
+  .main-nav>a:nth-child(6)::before{content:"EXPLORE ADEK"}
+  .main-nav>a:nth-child(11)::before{content:"STUDENT & TUTOR ACCESS"}
+  .main-nav>a.nav-cta{
+    justify-content:center;
+    min-height:52px;
+    margin-top:1rem;
+    padding:.85rem 1.2rem;
+    border:0;
+    border-radius:999px;
+    background:#1769e0;
+    color:#fff;
+    font-size:1rem;
+    font-weight:800;
+  }
+  .menu-toggle{
+    display:grid;
+    place-items:center;
+    width:46px;
+    height:46px;
+    border-radius:12px;
+    color:#142b50;
+  }
+  .menu-toggle svg{width:26px;height:26px}
+}
+@media (max-width:600px){
+  .main-nav{
+    max-height:calc(100dvh - 72px);
+    padding:1rem 6vw 1.4rem;
+    gap:.1rem;
+  }
+  .main-nav>a{font-size:1.04rem;min-height:50px;padding:.78rem .25rem}
+  .main-nav>a.nav-cta{font-size:1.02rem;min-height:54px}
+}
