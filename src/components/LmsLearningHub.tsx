@@ -65,7 +65,7 @@ export function LmsLearningHub({ session, isAdmin, isTutor = false, enrollments,
   const [activeLmsTab, setActiveLmsTab] = useState<'learning' | 'live-classes' | 'quizzes' | 'assignments' | 'grades' | 'certificates'>('learning')
 
   const activeCourseIds = useMemo(() => new Set(enrollments.filter((item) => item.status === 'active').map((item) => item.course_id)), [enrollments])
-  const availableCourses = isAdmin ? courses : courses.filter((course) => activeCourseIds.has(course.id))
+  const availableCourses = isAdmin ? courses : isTutor ? courses.filter((course) => modules.some((module) => module.course_id === course.id)) : courses.filter((course) => activeCourseIds.has(course.id))
   const selectedCourseModules = modules.filter((item) => item.course_id === selectedCourse)
   const currentLesson = lessons.find((item) => item.id === selectedLesson) || null
   const completedIds = useMemo(() => new Set(progress.filter((item) => item.student_id === session.user.id).map((item) => item.lesson_id)), [progress, session.user.id])
@@ -242,7 +242,7 @@ export function LmsLearningHub({ session, isAdmin, isTutor = false, enrollments,
   })
 
   return <section className="lms-panel lms-learning-hub">
-    <div className="lms-section-heading"><div><span className="lms-eyebrow">{isAdmin ? 'Course delivery' : 'Your classroom'}</span><h3>{isAdmin ? 'Manage course content' : 'My learning space'}</h3></div><BookOpen className="lms-learning-heading-icon"/></div>
+    <div className="lms-section-heading"><div><span className="lms-eyebrow">{isAdmin ? 'Course delivery' : isTutor ? 'Tutor workspace' : 'Your classroom'}</span><h3>{isAdmin ? 'Manage course content' : isTutor ? 'Manage your assigned courses' : 'My learning space'}</h3></div><BookOpen className="lms-learning-heading-icon"/></div>
     {error && <div className="lms-alert lms-alert-error" role="alert">{error}</div>}
     {notice && <div className="lms-alert lms-alert-success" role="status">{notice}</div>}
     <nav aria-label="LMS sections" style={{display:'flex',flexWrap:'wrap',alignItems:'center',gap:'10px',margin:'18px 0 22px',padding:'12px',background:'#f5f7fb',border:'1px solid #dce3ee',borderRadius:'12px'}}>
@@ -255,8 +255,8 @@ export function LmsLearningHub({ session, isAdmin, isTutor = false, enrollments,
         ...(!isTutor ? [['certificates', 'Certificates'] as const] : []),
       ] as const).map(([key, label]) => <button key={key} type="button" aria-current={activeLmsTab === key ? 'page' : undefined} onClick={() => setActiveLmsTab(key)} style={{appearance:'none',display:'inline-flex',alignItems:'center',justifyContent:'center',minHeight:'42px',padding:'10px 18px',border:'1px solid '+(activeLmsTab===key?'#0b2a6f':'#d5deea'),borderRadius:'9px',background:activeLmsTab===key?'#0b2a6f':'#ffffff',color:activeLmsTab===key?'#ffffff':'#24334d',fontFamily:'inherit',fontSize:'14px',fontWeight:800,letterSpacing:'.01em',lineHeight:1.2,cursor:'pointer',boxShadow:activeLmsTab===key?'0 2px 5px rgba(11,42,111,.16)':'none'}}>{label}</button>)}
     </nav>
-    {activeLmsTab === 'learning' && (availableCourses.length === 0 ? <p className="lms-muted">{isAdmin ? 'No published courses are available to manage.' : 'Your lessons will appear here after the academy activates your enrolment.'}</p> : <>
-      {!isAdmin && <section className="lms-student-overview" aria-label="Learning overview">
+    {activeLmsTab === 'learning' && (availableCourses.length === 0 ? <p className="lms-muted">{isAdmin ? 'No published courses are available to manage.' : isTutor ? 'No assigned courses are available yet. Ask the academy administrator to confirm your course assignment and onboarding clearance.' : 'Your lessons will appear here after the academy activates your enrolment.'}</p> : <>
+      {!isAdmin && !isTutor && <section className="lms-student-overview" aria-label="Learning overview">
         <div className="lms-student-overview-heading">
           <div><span className="lms-eyebrow">Your learning at a glance</span><h4>Learning overview</h4></div>
           <span className="lms-student-overview-average">{dashboardAverage}% <small>average progress</small></span>
