@@ -32,7 +32,8 @@ export function LmsQuizCenter({ session, isAdmin, isTutor = false, modules, sele
 
   const courseModules = useMemo(() => modules.filter((module) => module.course_id === selectedCourse), [modules, selectedCourse])
   const courseQuizzes = quizzes.filter((quiz) => courseModules.some((module) => module.id === quiz.module_id))
-  const visibleQuizzes = isAdmin ? courseQuizzes : courseQuizzes.filter((quiz) => quiz.is_published)
+  const canManageAssessments = isAdmin || isTutor
+  const visibleQuizzes = canManageAssessments ? courseQuizzes : courseQuizzes.filter((quiz) => quiz.is_published)
   const activeQuiz = visibleQuizzes.find((quiz) => quiz.id === selectedQuiz) || null
   const quizQuestions = questions.filter((question) => question.quiz_id === selectedQuiz).sort((a,b) => a.sort_order-b.sort_order)
 
@@ -123,13 +124,13 @@ export function LmsQuizCenter({ session, isAdmin, isTutor = false, modules, sele
   const mySelectedAttempts = selectedAttempts.filter((attempt) => attempt.student_id === session.user.id)
   const configuredMaxAttempts = activeQuiz ? Math.max(1, Number(activeQuiz.max_attempts) || 1) : 0
   const attemptsRemaining = activeQuiz ? Math.max(0, configuredMaxAttempts - mySelectedAttempts.length) : 0
-  const attemptLimitReached = !isAdmin && Boolean(activeQuiz) && attemptsRemaining <= 0
+  const attemptLimitReached = !canManageAssessments && Boolean(activeQuiz) && attemptsRemaining <= 0
   return <section className="lms-panel lms-quiz-center">
-    <div className="lms-section-heading"><div><span className="lms-eyebrow">{isAdmin ? 'Assessment management' : isTutor ? 'Assigned learner assessment results' : 'Test your understanding'}</span><h3>{canReviewLearners ? 'Quizzes & assessments' : 'Course assessments'}</h3></div><ClipboardList className="lms-learning-heading-icon"/></div>
+    <div className="lms-section-heading"><div><span className="lms-eyebrow">{isAdmin ? 'Assessment management' : isTutor ? 'Create and manage course assessments' : 'Test your understanding'}</span><h3>{canReviewLearners ? 'Quizzes & assessments' : 'Course assessments'}</h3></div><ClipboardList className="lms-learning-heading-icon"/></div>
     {error && <div className="lms-alert lms-alert-error" role="alert">{error}</div>}
     {notice && <div className="lms-alert lms-alert-success" role="status">{notice}</div>}
     {courseModules.length === 0 ? <p className="lms-muted">Add a course module before creating assessments.</p> : <>
-      {isAdmin && <form className="lms-content-form lms-quiz-create" onSubmit={createQuiz}>
+      {canManageAssessments && <form className="lms-content-form lms-quiz-create" onSubmit={createQuiz}>
         <h4><Plus size={16}/> Create assessment</h4>
         <label>Module<select required value={quizModule} onChange={(e) => setQuizModule(e.target.value)}><option value="">Select module</option>{courseModules.map((m) => <option key={m.id} value={m.id}>{m.title}</option>)}</select></label>
         <label>Assessment title<input required value={quizTitle} onChange={(e) => setQuizTitle(e.target.value)} placeholder="e.g. Module 1 assessment"/></label>
@@ -143,17 +144,17 @@ export function LmsQuizCenter({ session, isAdmin, isTutor = false, modules, sele
           <div className="lms-learning-list-heading"><strong>Assessments</strong><span>{visibleQuizzes.length} available</span></div>
           {visibleQuizzes.length === 0 ? <p className="lms-muted">No {isAdmin ? 'assessments created' : 'published assessments'} for this course yet.</p> : visibleQuizzes.map((quiz) => <div className="lms-quiz-list-item" key={quiz.id}>
             <button className={'lms-quiz-select ' + (selectedQuiz === quiz.id ? 'selected' : '')} onClick={() => { setSelectedQuiz(quiz.id); setAnswers({}); setResult(null) }}>
-              <ClipboardList size={16}/><span><strong>{quiz.title}</strong><small>{questions.filter((q) => q.quiz_id === quiz.id).length} questions · Pass {quiz.pass_mark}% · {Math.max(1, Number(quiz.max_attempts) || 1)} attempt{(Number(quiz.max_attempts) || 1) === 1 ? '' : 's'}{isAdmin && !quiz.is_published ? ' · Draft' : ''}</small></span>
+              <ClipboardList size={16}/><span><strong>{quiz.title}</strong><small>{questions.filter((q) => q.quiz_id === quiz.id).length} questions · Pass {quiz.pass_mark}% · {Math.max(1, Number(quiz.max_attempts) || 1)} attempt{(Number(quiz.max_attempts) || 1) === 1 ? '' : 's'}{canManageAssessments && !quiz.is_published ? ' · Draft' : ''}</small></span>
             </button>
-            {isAdmin && <button className="lms-publish-button" disabled={busy} onClick={() => publishQuiz(quiz)}>{quiz.is_published ? 'Unpublish' : 'Publish'}</button>}
-            {!isAdmin && attempts.filter((a) => a.quiz_id === quiz.id && a.student_id === session.user.id).length > 0 && <small className="lms-quiz-last-score">{attempts.filter((a) => a.quiz_id === quiz.id && a.student_id === session.user.id).length}/{Math.max(1, Number(quiz.max_attempts) || 1)} attempts · Latest: {attempts.filter((a) => a.quiz_id === quiz.id && a.student_id === session.user.id)[0].score}%</small>}
+            {canManageAssessments && <button className="lms-publish-button" disabled={busy} onClick={() => publishQuiz(quiz)}>{quiz.is_published ? 'Unpublish' : 'Publish'}</button>}
+            {!canManageAssessments && attempts.filter((a) => a.quiz_id === quiz.id && a.student_id === session.user.id).length > 0 && <small className="lms-quiz-last-score">{attempts.filter((a) => a.quiz_id === quiz.id && a.student_id === session.user.id).length}/{Math.max(1, Number(quiz.max_attempts) || 1)} attempts · Latest: {attempts.filter((a) => a.quiz_id === quiz.id && a.student_id === session.user.id)[0].score}%</small>}
           </div>)}
         </div>
         <div className="lms-lesson-viewer">
           {!activeQuiz ? <div className="lms-lesson-placeholder"><ClipboardList size={28}/><strong>Select an assessment</strong><span>Questions and results will appear here.</span></div> : <>
             <span className="lms-eyebrow">{isAdmin ? 'Assessment editor' : isTutor ? 'Assigned learner assessment' : 'Assessment'}</span><h4 className="lms-quiz-heading">{activeQuiz.title}</h4>
             {activeQuiz.description && <p className="lms-muted">{activeQuiz.description}</p>}
-            {!isAdmin && mySelectedAttempts.length > 0 && <div className="lms-quiz-score-summary"><div><span>Latest score</span><strong>{mySelectedAttempts[0].score}%</strong></div><div><span>Result</span><strong className={mySelectedAttempts[0].passed ? 'lms-score-pass' : 'lms-score-fail'}>{mySelectedAttempts[0].passed ? 'Passed' : 'Not passed'}</strong></div><div><span>Correct answers</span><strong>{mySelectedAttempts[0].correct_count}/{mySelectedAttempts[0].total_questions}</strong></div></div>}
+            {!canManageAssessments && mySelectedAttempts.length > 0 && <div className="lms-quiz-score-summary"><div><span>Latest score</span><strong>{mySelectedAttempts[0].score}%</strong></div><div><span>Result</span><strong className={mySelectedAttempts[0].passed ? 'lms-score-pass' : 'lms-score-fail'}>{mySelectedAttempts[0].passed ? 'Passed' : 'Not passed'}</strong></div><div><span>Correct answers</span><strong>{mySelectedAttempts[0].correct_count}/{mySelectedAttempts[0].total_questions}</strong></div></div>}
             <p className="lms-quiz-meta">{quizQuestions.length} questions · Pass mark {activeQuiz.pass_mark}% · {configuredMaxAttempts} allowed attempt{configuredMaxAttempts === 1 ? '' : 's'}</p>
             {canReviewLearners ? <>
               <form className="lms-content-form" onSubmit={addQuestion}>
