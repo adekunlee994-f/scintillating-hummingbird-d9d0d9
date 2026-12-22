@@ -63,12 +63,12 @@ function LmsPage() {
     const user = await currentUser(activeSession)
     const [profiles, roles, courseRows, enrollmentRows] = await Promise.all([
       queryTable<Profile[]>('profiles', activeSession, `select=*&id=eq.${user.id}&limit=1`),
-      queryTable<Role[]>('user_roles', activeSession, `select=role&user_id=eq.${user.id}&limit=1`),
+      queryTable<Role[]>('user_roles', activeSession, `select=role&user_id=eq.${user.id}`),
       queryTable<Course[]>('courses', activeSession, 'select=id,slug,title,category,description,learning_modes,is_published&order=title.asc'),
       queryTable<Enrollment[]>('enrollments', activeSession, 'select=id,student_id,course_id,delivery_mode,status,payment_status,enrolled_at,activated_at,training_ends_at,courses(title,slug)&order=enrolled_at.desc'),
     ])
-    const admin = roles[0]?.role === 'admin'
-    const tutor = roles[0]?.role === 'tutor'
+    const admin = roles.some((item) => item.role === 'admin')
+    const tutor = roles.some((item) => item.role === 'tutor')
     const assignments = tutor
       ? await queryTable<TutorAssignment[]>('course_tutors', activeSession, `select=course_id&tutor_id=eq.${user.id}`)
       : []
