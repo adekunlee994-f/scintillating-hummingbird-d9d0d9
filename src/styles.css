@@ -1513,3 +1513,31 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
  .nav-dropdown-panel small{font-size:.86rem}
  .main-nav>a.nav-cta{margin-top:.85rem;min-height:54px;justify-content:center}
 }
+
+
+/* ADEK website assistant */
+.adek-chatbot{position:fixed;right:1.2rem;bottom:5.1rem;z-index:60;font-family:'DM Sans',sans-serif}
+.adek-chat-launcher{display:flex;align-items:center;justify-content:center;gap:.55rem;border:0;border-radius:999px;background:#1769E0;color:#fff;padding:.9rem 1.2rem;font-weight:800;font-size:.86rem;box-shadow:0 10px 30px #0b2a6f35;cursor:pointer}
+.adek-chat-launcher:hover{background:#0B2A6F}
+.adek-chat-panel{position:absolute;right:0;bottom:4.1rem;width:min(390px,calc(100vw - 2rem));height:min(590px,calc(100dvh - 8rem));min-height:390px;background:#fff;border:1px solid #e2e8f0;border-radius:20px;box-shadow:0 24px 70px #17203330;display:flex;flex-direction:column;overflow:hidden}
+.adek-chat-header{display:flex;align-items:center;gap:.75rem;background:#0B2A6F;color:#fff;padding:1rem 1.1rem}
+.adek-chat-avatar{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#ffffff20;color:#fff}
+.adek-chat-header>div:nth-child(2){display:flex;flex:1;flex-direction:column;gap:.1rem}
+.adek-chat-header strong{font-size:.9rem}
+.adek-chat-header span{font-size:.7rem;color:#d8e5ff}
+.adek-chat-header button{border:0;background:transparent;color:#fff;padding:.35rem;cursor:pointer}
+.adek-chat-messages{flex:1;overflow:auto;padding:1rem;display:flex;flex-direction:column;gap:.8rem;background:#f7f9fc}
+.adek-chat-message{max-width:90%;padding:.8rem .9rem;border-radius:14px;font-size:.81rem;line-height:1.6;white-space:pre-line;overflow-wrap:anywhere}
+.adek-chat-message p{margin:0}
+.adek-chat-message.bot{align-self:flex-start;background:#fff;border:1px solid #e5eaf2;color:#172033;border-top-left-radius:4px}
+.adek-chat-message.user{align-self:flex-end;background:#1769E0;color:#fff;border-top-right-radius:4px}
+.adek-chat-message a{display:flex;align-items:center;gap:.3rem;width:max-content;max-width:100%;margin-top:.55rem;color:#1769E0;font-weight:800;font-size:.74rem}
+.adek-chat-suggestions{padding:.25rem 1rem .7rem;display:flex;flex-wrap:wrap;gap:.45rem;background:#f7f9fc}
+.adek-chat-suggestions button{border:1px solid #cbd8ed;background:#fff;color:#17458e;border-radius:99px;padding:.45rem .65rem;font-size:.7rem;cursor:pointer}
+.adek-chat-input{display:flex;gap:.5rem;padding:.8rem;border-top:1px solid #e5eaf2;background:#fff}
+.adek-chat-input input{min-width:0;flex:1;border:1px solid #d8e0eb;border-radius:99px;padding:.7rem .9rem;font-size:.8rem;outline:none}
+.adek-chat-input input:focus{border-color:#1769E0;box-shadow:0 0 0 3px #1769e020}
+.adek-chat-input button{width:42px;height:42px;display:grid;place-items:center;border:0;border-radius:50%;background:#1769E0;color:#fff;cursor:pointer}
+.adek-chat-input button:disabled{opacity:.45;cursor:not-allowed}
+.adek-chat-note{margin:0;padding:0 .9rem .7rem;background:#fff;color:#667085;font-size:.62rem;line-height:1.4}
+@media(max-width:600px){.adek-chatbot{right:.8rem;bottom:5rem}.adek-chat-panel{position:fixed;right:.6rem;bottom:5.5rem;width:calc(100vw - 1.2rem);height:min(72dvh,620px);min-height:360px}.adek-chat-launcher{padding:.8rem 1rem}.floating-whatsapp{bottom:.8rem;left:.8rem;right:auto}}
