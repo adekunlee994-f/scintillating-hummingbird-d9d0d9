@@ -65,7 +65,7 @@ export function LmsLearningHub({ session, isAdmin, isTutor = false, enrollments,
   const [activeLmsTab, setActiveLmsTab] = useState<'learning' | 'live-classes' | 'quizzes' | 'assignments' | 'grades' | 'certificates'>('learning')
 
   const activeCourseIds = useMemo(() => new Set(enrollments.filter((item) => item.status === 'active').map((item) => item.course_id)), [enrollments])
-  const availableCourses = isAdmin ? courses : isTutor ? courses.filter((course) => modules.some((module) => module.course_id === course.id)) : courses.filter((course) => activeCourseIds.has(course.id))
+  const availableCourses = isAdmin || isTutor ? courses : courses.filter((course) => activeCourseIds.has(course.id))
   const selectedCourseModules = modules.filter((item) => item.course_id === selectedCourse)
   const currentLesson = lessons.find((item) => item.id === selectedLesson) || null
   const completedIds = useMemo(() => new Set(progress.filter((item) => item.student_id === session.user.id).map((item) => item.lesson_id)), [progress, session.user.id])
@@ -274,7 +274,7 @@ export function LmsLearningHub({ session, isAdmin, isTutor = false, enrollments,
           </article>)}
         </div>
       </section>}
-      <label className="lms-course-picker">{isAdmin ? 'Choose a course to manage' : 'Choose an active course'}
+      <label className="lms-course-picker">{isAdmin ? 'Choose a course to manage' : isTutor ? 'Choose an assigned course' : 'Choose an active course'}
         <select value={selectedCourse} onChange={(e) => { setSelectedCourse(e.target.value); setSelectedLesson(''); setLessonModule('') }}>
           {availableCourses.map((course) => <option key={course.id} value={course.id}>{course.title}</option>)}
         </select>
