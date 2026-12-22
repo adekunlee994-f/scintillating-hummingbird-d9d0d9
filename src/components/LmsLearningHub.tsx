@@ -279,7 +279,7 @@ export function LmsLearningHub({ session, isAdmin, isTutor = false, enrollments,
           {availableCourses.map((course) => <option key={course.id} value={course.id}>{course.title}</option>)}
         </select>
       </label>
-      {!isAdmin && <div className="lms-progress-card"><div><strong>Your course progress</strong><span>{courseCompleted} of {selectedPublishedLessons.length} lessons completed</span></div><b>{coursePercent}%</b><div className="lms-progress-track"><span style={{ width: coursePercent + '%' }}/></div></div>}
+      {!isAdmin && !isTutor && <div className="lms-progress-card"><div><strong>Your course progress</strong><span>{courseCompleted} of {selectedPublishedLessons.length} lessons completed</span></div><b>{coursePercent}%</b><div className="lms-progress-track"><span style={{ width: coursePercent + '%' }}/></div></div>}
       {isAdmin && <div className="lms-content-admin-grid">
         <form className="lms-content-form" onSubmit={addModule}>
           <h4><Plus size={16}/> Add course module</h4>
