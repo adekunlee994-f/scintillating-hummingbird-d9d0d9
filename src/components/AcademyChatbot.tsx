@@ -19,7 +19,7 @@ function answerQuestion(raw: string): Message {
   if (/\b(hello|hi|hey|good morning|good afternoon|good evening)\b/.test(q)) {
     return { role: 'bot', text: 'Hello! Welcome to ADEK Studio Academy. What would you like to know about our courses or training options?' }
   }
-  if (/(location|address|where.*(academy|you)|ikeja|visit)/.test(q)) {
+  if (/(list|show|what).*(course|program|training)|courses.*(offer|available)|what courses/.test(q)) {\n    const names = courses.map((item) => item.title).join(', ')\n    return { role: 'bot', text: `ADEK Studio Academy currently lists these programs: ${names}. Tell me which one interests you and I can share its duration, current listed fees and course details.`, links: [{ label: 'Explore all courses', href: '/courses' }] }\n  }\n  if (/(location|address|where.*(academy|you)|ikeja|visit)/.test(q)) {
     return { role: 'bot', text: `Our training location is ${academy.address}. You can open directions using the map link below.`, links: [{ label: 'Get directions', href: academy.maps }] }
   }
   if (/(whatsapp|phone|call|contact|speak|human|person|representative)/.test(q)) {
