@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { Link, useLocation } from '@tanstack/react-router'
 import { ArrowUpRight, ChevronDown, Facebook, Menu, X } from 'lucide-react'
 import { academy } from '@/data/academy'
-import { AcademyChatbot } from '@/components/AcademyChatbot'
 
 const menuGroups = [
   { label:'Study at ADEK', items:[{label:'Online courses',to:'/online-courses',description:'Learn from anywhere'},{label:'Onsite courses',to:'/onsite-courses',description:'Practical training in Ikeja'},{label:'Premium One-on-One',to:'/premium-one-on-one',description:'Private, tutor-led learning'},{label:'Training options',to:'/training',description:'Compare learning formats'}] },
@@ -49,6 +48,5 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       <div><h3>Get in touch</h3><p>{academy.address}</p><a href={academy.whatsapp} target="_blank" rel="noreferrer">{academy.phone}</a><Link to="/contact">Contact details</Link></div>
     </div><div className="footer-bottom"><span>© {new Date().getFullYear()} ADEK Studio Academy. All rights reserved.</span><Link to="/privacy">Privacy notice</Link><a href="#top">Back to top ↑</a></div></footer>
     <a className="floating-whatsapp" href={academy.whatsapp} onClick={trackWhatsAppClick} target="_blank" rel="noreferrer" aria-label="Chat with ADEK Studio Academy on WhatsApp">WhatsApp ↗</a>
-    <AcademyChatbot />
   </>
 }
