@@ -37,7 +37,6 @@ export function LmsLearningHub({ session, isAdmin, isTutor = false, enrollments,
   const [lessons, setLessons] = useState<Lesson[]>([])
   const [progress, setProgress] = useState<Progress[]>([])
   const [profiles, setProfiles] = useState<Profile[]>([])
-  const [moduleStudentAssignments, setModuleStudentAssignments] = useState<{ module_id: string; student_id: string }[]>([])
   const [selectedCourse, setSelectedCourse] = useState('')
   const [selectedLesson, setSelectedLesson] = useState('')
   const [moduleTitle, setModuleTitle] = useState('')
@@ -99,9 +98,8 @@ export function LmsLearningHub({ session, isAdmin, isTutor = false, enrollments,
       queryTable<Lesson[]>('lessons', session, 'select=id,module_id,title,content,video_url,resource_url,duration_minutes,sort_order,is_published&order=sort_order.asc'),
       queryTable<Progress[]>('lesson_progress', session, isAdmin ? 'select=id,student_id,lesson_id,completed_at' : 'select=id,student_id,lesson_id,completed_at&student_id=eq.' + session.user.id),
       isAdmin || isTutor ? queryTable<Profile[]>('profiles', session, 'select=id,full_name,phone') : Promise.resolve([] as Profile[]),
-      isAdmin || isTutor ? queryTable<{ module_id: string; student_id: string }[]>('course_module_students', session, 'select=module_id,student_id') : Promise.resolve([] as { module_id: string; student_id: string }[]),
     ])
-    setModules(moduleRows); setLessons(lessonRows); setProgress(progressRows); setProfiles(profileRows); setModuleStudentAssignments(moduleStudentRows)
+    setModules(moduleRows); setLessons(lessonRows); setProgress(progressRows); setProfiles(profileRows)
   }
 
   useEffect(() => {
@@ -110,8 +108,8 @@ export function LmsLearningHub({ session, isAdmin, isTutor = false, enrollments,
       queryTable<Module[]>('course_modules', session, 'select=id,course_id,title,description,sort_order,is_all_students&order=sort_order.asc'),
       queryTable<Lesson[]>('lessons', session, 'select=id,module_id,title,content,video_url,resource_url,duration_minutes,sort_order,is_published&order=sort_order.asc'),
       queryTable<Progress[]>('lesson_progress', session, isAdmin ? 'select=id,student_id,lesson_id,completed_at' : 'select=id,student_id,lesson_id,completed_at&student_id=eq.' + session.user.id),
-      isAdmin ? queryTable<Profile[]>('profiles', session, 'select=id,full_name,phone') : Promise.resolve([] as Profile[]),
-    ]).then(([moduleRows, lessonRows, progressRows, profileRows, moduleStudentRows]) => {
+      isAdmin || isTutor ? queryTable<Profile[]>('profiles', session, 'select=id,full_name,phone') : Promise.resolve([] as Profile[]),
+    ]).then(([moduleRows, lessonRows, progressRows, profileRows]) => {
       if (!mounted) return
       setModules(moduleRows); setLessons(lessonRows); setProgress(progressRows); setProfiles(profileRows)
       if (!selectedCourse && availableCourses[0]) setSelectedCourse(availableCourses[0].id)
