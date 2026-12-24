@@ -44,7 +44,7 @@ export function LmsAssignmentCenter({session,isAdmin,isTutor=false,modules,selec
  return <section className="lms-panel lms-assignment-center">
   <div className="lms-section-heading"><div><span className="lms-eyebrow">{isAdmin?'Coursework management':isTutor?'Create and manage course assignments':'Your coursework'}</span><h3>Assignments</h3></div><ClipboardCheck className="lms-learning-heading-icon"/></div>
   {error&&<div className="lms-alert lms-alert-error" role="alert">{error}</div>}{notice&&<div className="lms-alert lms-alert-success" role="status">{notice}</div>}
-  {!courseModules.length?<p className="lms-muted">Add a course module before creating assignments.</p>:<>
+  {!courseModules.length?<div className="lms-empty-state"><ClipboardCheck size={24}/><strong>{canManageAssignments?'No course modules yet':'Your assignments are being prepared'}</strong><p className="lms-muted">{canManageAssignments?'Add a module to this course before creating assignments.':'Your tutor will publish course modules and assignments here. Please check back soon.'}</p></div>:<>
    {canManageAssignments&&<form className="lms-content-form" onSubmit={create}><h4><Upload size={16}/> Create assignment</h4>
     <label>Module<select value={moduleId} onChange={e=>setModuleId(e.target.value)}>{courseModules.map(m=><option key={m.id} value={m.id}>{m.title}</option>)}</select></label>
     <label>Assignment title<input required value={title} onChange={e=>setTitle(e.target.value)}/></label>
