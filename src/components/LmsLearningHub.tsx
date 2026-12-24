@@ -11,7 +11,7 @@ import { LmsLiveClasses } from '@/components/LmsLiveClasses'
 type Session = { access_token: string; refresh_token: string; expires_at?: number; user: { id: string; email?: string } }
 type Course = { id: string; slug: string; title: string; category: string }
 type Enrollment = { id: string; student_id: string; course_id: string; status: string; payment_status: string }
-type Module = { id: string; course_id: string; title: string; description: string; sort_order: number }
+type Module = { id: string; course_id: string; title: string; description: string; sort_order: number; is_all_students: boolean }
 type Lesson = { id: string; module_id: string; title: string; content: string; video_url: string | null; resource_url: string | null; duration_minutes: number | null; sort_order: number; is_published: boolean }
 type Progress = { id: string; student_id: string; lesson_id: string; completed_at: string }
 type Profile = { id: string; full_name: string; phone: string | null }
@@ -37,10 +37,13 @@ export function LmsLearningHub({ session, isAdmin, isTutor = false, enrollments,
   const [lessons, setLessons] = useState<Lesson[]>([])
   const [progress, setProgress] = useState<Progress[]>([])
   const [profiles, setProfiles] = useState<Profile[]>([])
+  const [moduleStudentAssignments, setModuleStudentAssignments] = useState<{ module_id: string; student_id: string }[]>([])
   const [selectedCourse, setSelectedCourse] = useState('')
   const [selectedLesson, setSelectedLesson] = useState('')
   const [moduleTitle, setModuleTitle] = useState('')
   const [moduleDescription, setModuleDescription] = useState('')
+  const [moduleAllStudents, setModuleAllStudents] = useState(true)
+  const [moduleStudentIds, setModuleStudentIds] = useState<string[]>([])
   const [lessonModule, setLessonModule] = useState('')
   const [lessonTitle, setLessonTitle] = useState('')
   const [lessonContent, setLessonContent] = useState('')
@@ -92,22 +95,23 @@ export function LmsLearningHub({ session, isAdmin, isTutor = false, enrollments,
 
   async function loadContent() {
     const [moduleRows, lessonRows, progressRows, profileRows] = await Promise.all([
-      queryTable<Module[]>('course_modules', session, 'select=id,course_id,title,description,sort_order&order=sort_order.asc'),
+      queryTable<Module[]>('course_modules', session, 'select=id,course_id,title,description,sort_order,is_all_students&order=sort_order.asc'),
       queryTable<Lesson[]>('lessons', session, 'select=id,module_id,title,content,video_url,resource_url,duration_minutes,sort_order,is_published&order=sort_order.asc'),
       queryTable<Progress[]>('lesson_progress', session, isAdmin ? 'select=id,student_id,lesson_id,completed_at' : 'select=id,student_id,lesson_id,completed_at&student_id=eq.' + session.user.id),
-      isAdmin ? queryTable<Profile[]>('profiles', session, 'select=id,full_name,phone') : Promise.resolve([] as Profile[]),
+      isAdmin || isTutor ? queryTable<Profile[]>('profiles', session, 'select=id,full_name,phone') : Promise.resolve([] as Profile[]),
+      isAdmin || isTutor ? queryTable<{ module_id: string; student_id: string }[]>('course_module_students', session, 'select=module_id,student_id') : Promise.resolve([] as { module_id: string; student_id: string }[]),
     ])
-    setModules(moduleRows); setLessons(lessonRows); setProgress(progressRows); setProfiles(profileRows)
+    setModules(moduleRows); setLessons(lessonRows); setProgress(progressRows); setProfiles(profileRows); setModuleStudentAssignments(moduleStudentRows)
   }
 
   useEffect(() => {
     let mounted = true
     Promise.all([
-      queryTable<Module[]>('course_modules', session, 'select=id,course_id,title,description,sort_order&order=sort_order.asc'),
+      queryTable<Module[]>('course_modules', session, 'select=id,course_id,title,description,sort_order,is_all_students&order=sort_order.asc'),
       queryTable<Lesson[]>('lessons', session, 'select=id,module_id,title,content,video_url,resource_url,duration_minutes,sort_order,is_published&order=sort_order.asc'),
       queryTable<Progress[]>('lesson_progress', session, isAdmin ? 'select=id,student_id,lesson_id,completed_at' : 'select=id,student_id,lesson_id,completed_at&student_id=eq.' + session.user.id),
       isAdmin ? queryTable<Profile[]>('profiles', session, 'select=id,full_name,phone') : Promise.resolve([] as Profile[]),
-    ]).then(([moduleRows, lessonRows, progressRows, profileRows]) => {
+    ]).then(([moduleRows, lessonRows, progressRows, profileRows, moduleStudentRows]) => {
       if (!mounted) return
       setModules(moduleRows); setLessons(lessonRows); setProgress(progressRows); setProfiles(profileRows)
       if (!selectedCourse && availableCourses[0]) setSelectedCourse(availableCourses[0].id)
@@ -137,9 +141,13 @@ export function LmsLearningHub({ session, isAdmin, isTutor = false, enrollments,
     if (!selectedCourse || !moduleTitle.trim()) return
     setBusy(true); setError(''); setNotice('')
     try {
+      if (!moduleAllStudents && moduleStudentIds.length === 0) throw new Error('Select at least one student, or choose All active students.')
       const order = modules.filter((item) => item.course_id === selectedCourse).reduce((max, item) => Math.max(max, item.sort_order), 0) + 1
-      await insertRow('course_modules', session, { course_id: selectedCourse, title: moduleTitle.trim(), description: moduleDescription.trim(), sort_order: order })
-      setModuleTitle(''); setModuleDescription(''); await loadContent(); setNotice('Course module created.')
+      const createdModule = await insertRow<{ id: string }>('course_modules', session, { course_id: selectedCourse, title: moduleTitle.trim(), description: moduleDescription.trim(), sort_order: order, is_all_students: moduleAllStudents })
+      if (!moduleAllStudents) {
+        for (const studentId of moduleStudentIds) await insertRow('course_module_students', session, { module_id: createdModule.id, student_id: studentId })
+      }
+      setModuleTitle(''); setModuleDescription(''); setModuleAllStudents(true); setModuleStudentIds([]); await loadContent(); setNotice('Course module created.')
     } catch (e) { setError(e instanceof Error ? e.message : 'Could not create the module.') }
     finally { setBusy(false) }
   }
@@ -293,6 +301,11 @@ export function LmsLearningHub({ session, isAdmin, isTutor = false, enrollments,
           <h4><Plus size={16}/> Add course module</h4>
           <label>Module title<input required value={moduleTitle} onChange={(e) => setModuleTitle(e.target.value)} placeholder="e.g. Introduction and fundamentals"/></label>
           <label>Description<textarea value={moduleDescription} onChange={(e) => setModuleDescription(e.target.value)} rows={2} placeholder="What students will learn in this module"/></label>
+          <fieldset className="lms-audience-fieldset"><legend>Who can access this module?</legend>
+            <label className="lms-checkbox-label"><input type="checkbox" checked={moduleAllStudents} onChange={(e) => { setModuleAllStudents(e.target.checked); if (e.target.checked) setModuleStudentIds([]) }}/> All active students enrolled in this course</label>
+            <label className="lms-checkbox-label"><input type="checkbox" checked={!moduleAllStudents} onChange={(e) => setModuleAllStudents(!e.target.checked)}/> Select specific students</label>
+            {!moduleAllStudents && <><select multiple size={Math.min(6, Math.max(3, activeCourseEnrollments.length))} value={moduleStudentIds} onChange={(e) => setModuleStudentIds(Array.from(e.target.selectedOptions, (option) => option.value))} aria-label="Select students for this module">{activeCourseEnrollments.map((enrollment) => { const person = profiles.find((profile) => profile.id === enrollment.student_id); return <option key={enrollment.student_id} value={enrollment.student_id}>{person?.full_name || 'Learner'} · {enrollment.student_id.slice(0, 8)}</option> })}</select><small>Hold Ctrl (Windows) or Command (Mac) to select multiple students. {moduleStudentIds.length} selected.</small><button type="button" className="lms-secondary-button" onClick={() => setModuleStudentIds(activeCourseEnrollments.map((item) => item.student_id))}>Select all active students</button><button type="button" className="lms-secondary-button" onClick={() => setModuleStudentIds([])}>Clear selection</button></>}
+          </fieldset>
           <button className="lms-primary-button" disabled={busy || !selectedCourse}>Create module</button>
         </form>
         <form className="lms-content-form" onSubmit={addLesson}>
@@ -312,7 +325,7 @@ export function LmsLearningHub({ session, isAdmin, isTutor = false, enrollments,
         <div className="lms-module-list">
           <div className="lms-learning-list-heading"><strong>{courseTitle}</strong><span>{selectedCourseModules.length} modules</span></div>
           {selectedCourseModules.length === 0 ? <p className="lms-muted">No modules have been added to this course yet.</p> : selectedCourseModules.map((module) => <div className="lms-module" key={module.id}>
-            {editingModule === module.id ? <div className="lms-inline-edit"><input value={editTitle} onChange={(e) => setEditTitle(e.target.value)}/><textarea value={editDescription} onChange={(e) => setEditDescription(e.target.value)}/><button onClick={() => saveModuleEdit(module)} disabled={busy}>Save</button><button onClick={() => setEditingModule('')}>Cancel</button></div> : <div className="lms-module-title"><strong>{module.title}</strong>{module.description && <small>{module.description}</small>}{isAdmin && <div className="lms-manage-actions"><button onClick={() => startEditModule(module)} aria-label="Edit module"><Pencil size={13}/> Edit</button><button onClick={() => removeModule(module)} aria-label="Delete module"><Trash2 size={13}/> Delete</button></div>}</div>}
+            {editingModule === module.id ? <div className="lms-inline-edit"><input value={editTitle} onChange={(e) => setEditTitle(e.target.value)}/><textarea value={editDescription} onChange={(e) => setEditDescription(e.target.value)}/><button onClick={() => saveModuleEdit(module)} disabled={busy}>Save</button><button onClick={() => setEditingModule('')}>Cancel</button></div> : <div className="lms-module-title"><strong>{module.title}</strong>{module.description && <small>{module.description}</small>}{(isAdmin || isTutor) && <div className="lms-manage-actions"><button onClick={() => startEditModule(module)} aria-label="Edit module"><Pencil size={13}/> Edit</button><button onClick={() => removeModule(module)} aria-label="Delete module"><Trash2 size={13}/> Delete</button></div>}</div>}
             {lessons.filter((lesson) => lesson.module_id === module.id && (isAdmin || lesson.is_published)).length === 0 ? <p className="lms-muted lms-empty-lesson">No {isAdmin ? 'lessons' : 'published lessons'} in this module yet.</p> : lessons.filter((lesson) => lesson.module_id === module.id && (isAdmin || lesson.is_published)).map((lesson) => <div className="lms-lesson-row" key={lesson.id}>
               <button className={'lms-lesson-select ' + (selectedLesson === lesson.id ? 'selected' : '')} onClick={() => { setSelectedLesson(lesson.id); setEditingLesson('') }}>
                 {completedIds.has(lesson.id) ? <CheckCircle2 size={16}/> : <CirclePlay size={16}/>}
