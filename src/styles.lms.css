@@ -414,3 +414,10 @@ html,body,#root{width:100%;min-width:320px;max-width:100%;margin:0}
  .lms-workspace-tab{flex:0 0 auto;min-height:42px;padding:.6rem .75rem;font-size:.69rem}
  .lms-workspace-tab svg{width:15px;height:15px}
 }
+
+
+/* Friendly LMS empty states for learners and course managers */
+.lms-empty-state{display:grid;justify-items:start;gap:.45rem;padding:1.2rem 1.25rem;margin:.25rem 0;border:1px dashed #cbd8e8;border-radius:13px;background:linear-gradient(120deg,#f8fbff,#fff)}
+.lms-empty-state>svg{color:#1769e0;margin-bottom:.15rem}
+.lms-empty-state>strong{font-size:.92rem;color:#172b4d}
+.lms-empty-state>.lms-muted{margin:0;max-width:620px;line-height:1.65;font-size:.82rem}
