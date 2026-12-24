@@ -129,7 +129,7 @@ export function LmsQuizCenter({ session, isAdmin, isTutor = false, modules, sele
     <div className="lms-section-heading"><div><span className="lms-eyebrow">{isAdmin ? 'Assessment management' : isTutor ? 'Create and manage course assessments' : 'Test your understanding'}</span><h3>{canReviewLearners ? 'Quizzes & assessments' : 'Course assessments'}</h3></div><ClipboardList className="lms-learning-heading-icon"/></div>
     {error && <div className="lms-alert lms-alert-error" role="alert">{error}</div>}
     {notice && <div className="lms-alert lms-alert-success" role="status">{notice}</div>}
-    {courseModules.length === 0 ? <p className="lms-muted">Add a course module before creating assessments.</p> : <>
+    {courseModules.length === 0 ? <div className="lms-empty-state"><ClipboardList size={24}/><strong>{canManageAssessments ? 'No course modules yet' : 'Your assessments are being prepared'}</strong><p className="lms-muted">{canManageAssessments ? 'Add a module to this course before creating assessments.' : 'Your tutor will publish course modules and quizzes here. Please check back soon.'}</p></div> : <>
       {canManageAssessments && <form className="lms-content-form lms-quiz-create" onSubmit={createQuiz}>
         <h4><Plus size={16}/> Create assessment</h4>
         <label>Module<select required value={quizModule} onChange={(e) => setQuizModule(e.target.value)}><option value="">Select module</option>{courseModules.map((m) => <option key={m.id} value={m.id}>{m.title}</option>)}</select></label>
