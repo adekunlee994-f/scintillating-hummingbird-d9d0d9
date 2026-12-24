@@ -32,7 +32,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       <Link to="/" className="brand" onClick={() => {setOpen(false);setActiveMenu(null)}} aria-label="ADEK Studio Academy home"><img className="brand-logo" src="https://github.com/user-attachments/assets/51af9548-1fe7-43dc-b9d8-cad8c595321c" alt="ADEK Studio Academy logo"/></Link>
       <button className="menu-toggle" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X/> : <Menu/>}</button>
       <nav className={open ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">
-        <Link to="/" onClick={() => {setOpen(false);setActiveMenu(null)}} aria-current={location === '/' ? 'page' : undefined}>Home</Link>
+        <Link className="nav-home-link" to="/" onClick={() => {setOpen(false);setActiveMenu(null)}} aria-current={location === '/' ? 'page' : undefined}>Home</Link>
         <Link to="/about" onClick={() => {setOpen(false);setActiveMenu(null)}}>About</Link>
         {menuGroups.map(group => <div className={activeMenu===group.label?'nav-dropdown is-expanded':'nav-dropdown'} key={group.label}>
           <button type="button" className="nav-dropdown-trigger" aria-expanded={activeMenu===group.label} onClick={() => setActiveMenu(activeMenu===group.label?null:group.label)}>{group.label}<ChevronDown size={16}/></button>
