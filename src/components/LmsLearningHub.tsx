@@ -164,8 +164,10 @@ export function LmsLearningHub({ session, isAdmin, isTutor = false, enrollments,
       if (videoFile) uploadedVideo = await uploadLmsFile(session, videoFile, parentModule.course_id, lessonModule)
       if (resourceFile) uploadedResource = await uploadLmsFile(session, resourceFile, parentModule.course_id, lessonModule)
       const order = lessons.filter((item) => item.module_id === lessonModule).reduce((max, item) => Math.max(max, item.sort_order), 0) + 1
-      await insertRow('lessons', session, { module_id: lessonModule, title: lessonTitle.trim(), content: lessonContent.trim(), video_url: uploadedVideo || videoUrl.trim() || null, resource_url: uploadedResource || resourceUrl.trim() || null, duration_minutes: duration ? Number(duration) : null, sort_order: order, is_published: false, audience_mode: lessonAudienceMode })
-      const createdLesson = await Promise.resolve(null as unknown)
+      const createdLessons = await insertRow<{ id: string }[]>('lessons', session, { module_id: lessonModule, title: lessonTitle.trim(), content: lessonContent.trim(), video_url: uploadedVideo || videoUrl.trim() || null, resource_url: uploadedResource || resourceUrl.trim() || null, duration_minutes: duration ? Number(duration) : null, sort_order: order, is_published: false, audience_mode: lessonAudienceMode })
+      if (lessonAudienceMode === 'selected') {
+        for (const studentId of lessonStudentIds) await insertRow('lesson_students', session, { lesson_id: createdLessons[0].id, student_id: studentId })
+      }
       setLessonTitle(''); setLessonContent(''); setVideoUrl(''); setResourceUrl(''); setVideoFile(null); setResourceFile(null); setDuration(''); setLessonAudienceMode('inherit'); setLessonStudentIds([])
       await loadContent(); setNotice('Lesson saved as a draft.')
     } catch (e) { setError(e instanceof Error ? e.message : 'Could not create the lesson.') }
