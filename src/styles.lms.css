@@ -391,3 +391,26 @@ html,body,#root{width:100%;min-width:320px;max-width:100%;margin:0}
  .lms-gradebook-table-wrap{margin-right:-.1rem}
  .lms-footer{align-items:flex-start;flex-direction:column;gap:.5rem}
 }
+
+
+/* Role-aware LMS workspace navigation */
+.lms-workspace-nav{position:sticky;top:76px;z-index:20;display:grid;gap:.75rem;margin:0 0 1.25rem;padding:.85rem;background:rgba(255,255,255,.96);border:1px solid #e1e8f1;border-radius:16px;box-shadow:0 8px 24px rgba(18,42,78,.055);backdrop-filter:blur(12px)}
+.lms-workspace-nav-heading{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:0 .2rem}
+.lms-workspace-nav-heading>span{font-size:.62rem;font-weight:850;letter-spacing:.13em;color:#1769e0}
+.lms-workspace-nav-heading small{font-size:.68rem;color:#7b8798}
+.lms-workspace-nav-items{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.45rem}
+.lms-workspace-tab{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:46px;padding:.65rem .75rem;border:1px solid #e2e8f0;border-radius:10px;background:#fff;color:#344054;font-size:.74rem;font-weight:750;white-space:nowrap;cursor:pointer;transition:background .16s,border-color .16s,color .16s,transform .16s}
+.lms-workspace-tab svg{flex:none;color:#667085}
+.lms-workspace-tab:hover{background:#f4f8ff;border-color:#c9dafa;color:#0b2a6f;transform:translateY(-1px)}
+.lms-workspace-tab.active{background:#0b2a6f;border-color:#0b2a6f;color:#fff;box-shadow:0 4px 10px rgba(11,42,111,.16)}
+.lms-workspace-tab.active svg{color:#fff}
+.lms-workspace-tab:focus-visible{outline:3px solid rgba(23,105,224,.28);outline-offset:2px}
+@media(max-width:900px){.lms-workspace-nav{top:64px}.lms-workspace-nav-items{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){
+ .lms-workspace-nav{top:64px;gap:.55rem;padding:.65rem;margin:0 0 1rem;border-radius:13px}
+ .lms-workspace-nav-heading{align-items:flex-start;flex-direction:column;gap:.1rem}
+ .lms-workspace-nav-heading small{font-size:.64rem}
+ .lms-workspace-nav-items{display:flex;gap:.4rem;overflow-x:auto;padding:.1rem .05rem .35rem;scrollbar-width:thin;overscroll-behavior-x:contain}
+ .lms-workspace-tab{flex:0 0 auto;min-height:42px;padding:.6rem .75rem;font-size:.69rem}
+ .lms-workspace-tab svg{width:15px;height:15px}
+}
