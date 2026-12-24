@@ -19,7 +19,11 @@ function answerQuestion(raw: string): Message {
   if (/\b(hello|hi|hey|good morning|good afternoon|good evening)\b/.test(q)) {
     return { role: 'bot', text: 'Hello! Welcome to ADEK Studio Academy. What would you like to know about our courses or training options?' }
   }
-  if (/(list|show|what).*(course|program|training)|courses.*(offer|available)|what courses/.test(q)) {\n    const names = courses.map((item) => item.title).join(', ')\n    return { role: 'bot', text: `ADEK Studio Academy currently lists these programs: ${names}. Tell me which one interests you and I can share its duration, current listed fees and course details.`, links: [{ label: 'Explore all courses', href: '/courses' }] }\n  }\n  if (/(location|address|where.*(academy|you)|ikeja|visit)/.test(q)) {
+  if (/(list|show|what).*(course|program|training)|courses.*(offer|available)|what courses/.test(q)) {
+    const names = courses.map((item) => item.title).join(', ')
+    return { role: 'bot', text: `ADEK Studio Academy currently lists these programs: ${names}. Tell me which one interests you and I can share its duration, current listed fees and course details.`, links: [{ label: 'Explore all courses', href: '/courses' }] }
+  }
+  if (/(location|address|where.*(academy|you)|ikeja|visit)/.test(q)) {
     return { role: 'bot', text: `Our training location is ${academy.address}. You can open directions using the map link below.`, links: [{ label: 'Get directions', href: academy.maps }] }
   }
   if (/(whatsapp|phone|call|contact|speak|human|person|representative)/.test(q)) {
@@ -39,7 +43,15 @@ function answerQuestion(raw: string): Message {
     return { role: 'bot', text: 'Course fees vary by program and learning format. Tell me the course you are interested in and I can share the fee information currently listed on our website. Please confirm payment instructions directly with the academy before transferring money.', links: [{ label: 'Browse courses', href: '/courses' }, { label: 'Ask about fees on WhatsApp', href: academy.whatsapp }] }
   }
   if (course) {
-    return { role: 'bot', text: `${course.title} — ${course.duration}.\n\n${course.summary}\n\nCurrent listed fees: ${course.price}.\n\nSuitable for: ${course.suitableFor}\n\n${course.format}`, links: [{ label: 'View course details', href: `/course/${course.slug}` }, { label: 'Enquire on WhatsApp', href: academy.whatsapp }] }
+    return { role: 'bot', text: `${course.title} — ${course.duration}.
+
+${course.summary}
+
+Current listed fees: ${course.price}.
+
+Suitable for: ${course.suitableFor}
+
+${course.format}`, links: [{ label: 'View course details', href: `/course/${course.slug}` }, { label: 'Enquire on WhatsApp', href: academy.whatsapp }] }
   }
   if (/(duration|how long|months|weeks|classes|hours|schedule|timetable|when.*start|start date|cohort)/.test(q)) {
     return { role: 'bot', text: 'Many ADEK programs are structured as four months, 32 classes and 128 learning hours. Actual schedules and next cohort dates vary by course. Digital Marketing is structured for twice-weekly classes of four hours each. Contact the academy to confirm the next start date for your chosen course.', links: [{ label: 'Explore courses', href: '/courses' }, { label: 'Confirm schedule', href: academy.whatsapp }] }
