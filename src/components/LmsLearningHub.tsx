@@ -141,9 +141,9 @@ export function LmsLearningHub({ session, isAdmin, isTutor = false, enrollments,
     try {
       if (!moduleAllStudents && moduleStudentIds.length === 0) throw new Error('Select at least one student, or choose All active students.')
       const order = modules.filter((item) => item.course_id === selectedCourse).reduce((max, item) => Math.max(max, item.sort_order), 0) + 1
-      const createdModule = await insertRow<{ id: string }>('course_modules', session, { course_id: selectedCourse, title: moduleTitle.trim(), description: moduleDescription.trim(), sort_order: order, is_all_students: moduleAllStudents })
+      const createdModule = await insertRow<{ id: string }[]>('course_modules', session, { course_id: selectedCourse, title: moduleTitle.trim(), description: moduleDescription.trim(), sort_order: order, is_all_students: moduleAllStudents })
       if (!moduleAllStudents) {
-        for (const studentId of moduleStudentIds) await insertRow('course_module_students', session, { module_id: createdModule.id, student_id: studentId })
+        for (const studentId of moduleStudentIds) await insertRow('course_module_students', session, { module_id: createdModule[0].id, student_id: studentId })
       }
       setModuleTitle(''); setModuleDescription(''); setModuleAllStudents(true); setModuleStudentIds([]); await loadContent(); setNotice('Course module created.')
     } catch (e) { setError(e instanceof Error ? e.message : 'Could not create the module.') }
