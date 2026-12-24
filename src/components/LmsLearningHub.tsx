@@ -246,7 +246,7 @@ export function LmsLearningHub({ session, isAdmin, isTutor = false, enrollments,
     {error && <div className="lms-alert lms-alert-error" role="alert">{error}</div>}
     {notice && <div className="lms-alert lms-alert-success" role="status">{notice}</div>}
     <nav className="lms-workspace-nav" aria-label={isAdmin ? 'Academy workspace sections' : isTutor ? 'Tutor workspace sections' : 'Student learning sections'}>
-      <div className="lms-workspace-nav-heading">
+      <div className="lms-workspace-nav-heading" aria-live="polite">
         <span>{isAdmin ? 'ACADEMY WORKSPACE' : isTutor ? 'TEACHING WORKSPACE' : 'LEARNING WORKSPACE'}</span>
         <small>{isAdmin ? 'Manage delivery and assessment' : isTutor ? 'Teach, assess and support learners' : 'Continue your training'}</small>
       </div>
