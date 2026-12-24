@@ -291,3 +291,103 @@ html,body,#root{width:100%;min-width:320px;max-width:100%;margin:0}
 .lms-auth-text-button{display:inline-flex;align-self:center;justify-content:center;min-height:40px;padding:.45rem .7rem;border:0;background:transparent;color:#1769e0;font:700 .8rem 'Inter',sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .lms-auth-text-button:hover{color:#0b2a6f}
 .lms-auth-text-button:focus-visible{outline:3px solid rgba(23,105,224,.3);outline-offset:3px;border-radius:7px}
+
+
+/* ADEK LMS usability refresh — consistent hierarchy, clearer controls and responsive workspace */
+.lms-page{background:#f5f7fb;color:#172033}
+.lms-header{position:sticky;top:0;z-index:35;box-shadow:0 4px 18px rgba(16,38,74,.045);backdrop-filter:blur(14px)}
+.lms-content{width:min(1240px,92vw);padding-top:2.5rem}
+.lms-heading{margin-bottom:2rem}
+.lms-heading h1{font-size:clamp(2.35rem,5vw,3.8rem);letter-spacing:-.055em}
+.lms-dashboard{gap:1.35rem}
+.lms-welcome{padding:1.35rem 1.5rem;background:linear-gradient(115deg,#fff 0%,#f4f8ff 100%);border:1px solid #e1e9f5;border-radius:18px;box-shadow:0 8px 24px rgba(18,42,78,.035)}
+.lms-welcome h2{font-size:clamp(1.55rem,3vw,2.15rem);letter-spacing:-.045em}
+.lms-welcome p{max-width:620px}
+.lms-logout{min-height:42px;transition:border-color .18s,color .18s,background .18s}
+.lms-logout:hover{border-color:#1769e0;color:#0b2a6f;background:#f4f8ff}
+.lms-stat-grid{gap:1rem}
+.lms-stat{min-height:94px;padding:1.15rem 1.25rem;border-radius:16px;box-shadow:0 5px 18px rgba(18,42,78,.035);transition:transform .18s,border-color .18s}
+.lms-stat:hover{transform:translateY(-2px);border-color:#c8d9f3}
+.lms-stat svg{width:21px;height:21px}
+.lms-stat strong{font-size:1.65rem;line-height:1.15}
+.lms-stat span{font-size:.72rem;line-height:1.45}
+.lms-panel{border-color:#e2e9f2;border-radius:18px;padding:clamp(1.15rem,2.4vw,1.8rem);box-shadow:0 8px 26px rgba(18,42,78,.04);margin:0}
+.lms-section-heading{margin-bottom:1.2rem}
+.lms-section-heading h3{font-size:1.35rem;letter-spacing:-.035em}
+.lms-section-heading .lms-eyebrow{font-size:.64rem}
+.lms-primary-button{min-height:42px;padding:.78rem 1.1rem;border-radius:10px;box-shadow:0 3px 8px rgba(11,42,111,.12);transition:transform .16s,background .16s,box-shadow .16s}
+.lms-primary-button:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 6px 14px rgba(11,42,111,.16)}
+.lms-page input,.lms-page select,.lms-page textarea{min-height:42px;border-radius:10px}
+.lms-page input:focus-visible,.lms-page select:focus-visible,.lms-page textarea:focus-visible,.lms-page button:focus-visible,.lms-page a:focus-visible{outline:3px solid rgba(23,105,224,.25);outline-offset:2px}
+.lms-enrol-form,.lms-manual-form{gap:1rem}
+.lms-enrol-form label,.lms-form label,.lms-content-form label,.lms-gradebook-filters label{font-size:.76rem;gap:.45rem}
+.lms-enrol-row{padding:1.05rem 0;gap:1rem}
+.lms-course-icon{width:46px;height:46px;border-radius:14px}
+.lms-status{font-size:.66rem;padding:.32rem .58rem}
+.lms-course-card{padding:1.2rem;border-radius:15px;transition:transform .18s,border-color .18s,box-shadow .18s}
+.lms-course-card:hover{transform:translateY(-2px);border-color:#c8d9f3;box-shadow:0 8px 20px rgba(18,42,78,.05)}
+.lms-course-card h4{font-size:1.02rem;line-height:1.35}
+.lms-content-form,.lms-module-list,.lms-lesson-viewer{border-radius:15px}
+.lms-content-form{padding:1.15rem;gap:.85rem}
+.lms-learning-layout{gap:1.15rem}
+.lms-module-list,.lms-lesson-viewer{padding:1.15rem}
+.lms-learning-list-heading{font-size:.86rem;padding-bottom:1rem}
+.lms-module{padding:.95rem 0}
+.lms-lesson-select{padding:.72rem;border:1px solid transparent;transition:background .16s,border-color .16s}
+.lms-lesson-select:hover{background:#eef4ff;border-color:#dce8fb}
+.lms-lesson-select span{font-size:.75rem;line-height:1.45}
+.lms-lesson-viewer{min-height:330px}
+.lms-lesson-viewer-heading h4{font-size:1.35rem}
+.lms-video-frame{border-radius:14px}
+.lms-resource-link{border:1px solid #dce8fb;padding:.72rem .9rem}
+.lms-alert{border-radius:12px;padding:.9rem 1.05rem}
+.lms-footer{padding:1.5rem 0 .5rem}
+.lms-gradebook-table-wrap{overflow-x:auto;border:1px solid #e6ebf2;border-radius:12px}
+.lms-gradebook-table{min-width:720px;border-collapse:separate;border-spacing:0}
+.lms-gradebook-table th{position:sticky;top:0;background:#f5f8fc;color:#344054;font-size:.68rem;letter-spacing:.02em}
+.lms-gradebook-table td,.lms-gradebook-table th{padding:.8rem .9rem;vertical-align:middle}
+.lms-gradebook-table tbody tr:hover{background:#f8fbff}
+.lms-tabs{padding:.35rem;border-radius:12px}
+.lms-tabs button{min-height:42px;font-size:.82rem}
+.lms-auth-panel{padding:clamp(1.25rem,3vw,2rem)}
+.lms-auth-intro{border-radius:20px}
+.lms-fineprint{line-height:1.65}
+@media(max-width:800px){
+ .lms-content{width:min(100% - 28px,680px);padding-top:1.5rem}
+ .lms-welcome{padding:1.1rem;align-items:flex-start}
+ .lms-stat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .lms-stat{min-height:86px;padding:.8rem .7rem}
+ .lms-learning-layout{grid-template-columns:1fr}
+ .lms-lesson-viewer{min-height:260px}
+}
+@media(max-width:600px){
+ .lms-header{height:64px;padding:0 14px}
+ .lms-brand{gap:.55rem}
+ .lms-brand-mark{width:36px;height:36px;border-radius:11px}
+ .lms-brand strong{font-size:.75rem}
+ .lms-back{font-size:.68rem;gap:.25rem}
+ .lms-content{width:calc(100% - 24px);padding-top:1.2rem}
+ .lms-heading{text-align:left;margin:0 0 1.2rem}
+ .lms-heading h1{font-size:2.15rem;line-height:1.08}
+ .lms-heading p{font-size:.84rem;margin:.5rem 0 0}
+ .lms-welcome{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.8rem;padding:1rem}
+ .lms-welcome h2{font-size:1.45rem}
+ .lms-welcome p{font-size:.78rem}
+ .lms-logout{padding:.6rem .65rem;font-size:.68rem;white-space:nowrap}
+ .lms-stat-grid{gap:.45rem}
+ .lms-stat{grid-template-columns:1fr;gap:.2rem;min-height:82px;padding:.7rem .55rem}
+ .lms-stat svg{grid-row:auto;width:17px;height:17px}
+ .lms-stat strong{font-size:1.15rem}
+ .lms-stat span{font-size:.58rem;line-height:1.35}
+ .lms-panel{padding:1rem;border-radius:15px}
+ .lms-section-heading{align-items:flex-start}
+ .lms-section-heading h3{font-size:1.15rem}
+ .lms-enrol-form,.lms-manual-form{grid-template-columns:1fr}
+ .lms-enrol-form .lms-primary-button{grid-column:auto;width:100%}
+ .lms-course-grid{grid-template-columns:1fr}
+ .lms-course-card{padding:1rem}
+ .lms-module-list,.lms-lesson-viewer{padding:.9rem}
+ .lms-lesson-viewer-heading h4{font-size:1.15rem}
+ .lms-gradebook-table-wrap{margin-right:-.1rem}
+ .lms-footer{align-items:flex-start;flex-direction:column;gap:.5rem}
+}
