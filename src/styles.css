@@ -1541,3 +1541,9 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 .adek-chat-input button:disabled{opacity:.45;cursor:not-allowed}
 .adek-chat-note{margin:0;padding:0 .9rem .7rem;background:#fff;color:#667085;font-size:.62rem;line-height:1.4}
 @media(max-width:600px){.adek-chatbot{right:.8rem;bottom:5rem}.adek-chat-panel{position:fixed;right:.6rem;bottom:5.5rem;width:calc(100vw - 1.2rem);height:min(72dvh,620px);min-height:360px}.adek-chat-launcher{padding:.8rem 1rem}.floating-whatsapp{bottom:.8rem;left:.8rem;right:auto}}
+
+
+/* Keep Home visible as the first primary navigation item on every page. */
+.main-nav>.nav-home-link{display:inline-flex!important;align-items:center;order:0;color:var(--ink);font-weight:700;white-space:nowrap}
+.main-nav>.nav-home-link[aria-current="page"]{color:var(--plum)}
+.main-nav>.nav-home-link:hover{color:var(--plum)}
