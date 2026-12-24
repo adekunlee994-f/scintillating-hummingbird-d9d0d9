@@ -31,12 +31,12 @@ function TestimonialsPage() {
               <figcaption><strong>Elizabeth Fetuga</strong><span>AI Automation · Online</span></figcaption>
             </figure>
             <figure className="testimonial-card testimonial-video-card">
-              <div className="testimonial-video-frame"><iframe src="https://www.youtube.com/embed/HuXp5DzGjEU" title="Video testimonial from Fetuga Opeyemi" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen /></div>
-              <figcaption><strong>Fetuga Opeyemi</strong><span>Content Creation · Online</span></figcaption>
+              <div className="testimonial-video-frame"><iframe src="https://www.youtube.com/embed/HuXp5DzGjEU" title="Video testimonial from Idowu" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen /></div>
+              <figcaption><strong>Idowu</strong><span>Content Creation · Online</span></figcaption>
             </figure>
             <figure className="testimonial-card testimonial-video-card">
-              <div className="testimonial-video-frame"><iframe src="https://www.youtube.com/embed/s0TNYDRjKFE" title="Video testimonial from Idowu Timileyin" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen /></div>
-              <figcaption><strong>Idowu Timileyin</strong><span>Digital Marketing · Online</span></figcaption>
+              <div className="testimonial-video-frame"><iframe src="https://www.youtube.com/embed/s0TNYDRjKFE" title="Video testimonial from Opeyemi" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen /></div>
+              <figcaption><strong>Opeyemi</strong><span>Digital Marketing · Online</span></figcaption>
             </figure>
           </div>
           <div className="cta-panel"><div><span className="eyebrow">Your learning journey</span><h2>Ready to build practical skills?</h2></div><Link className="button button-dark" to="/courses">Explore courses</Link></div>
