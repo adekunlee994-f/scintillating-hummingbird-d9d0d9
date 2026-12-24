@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { FormEvent } from 'react'
-import { BookOpen, CheckCircle2, CirclePlay, FileText, Plus, Video, Pencil, Trash2, Upload, Users } from 'lucide-react'
+import { BookOpen, CheckCircle2, CirclePlay, FileText, Plus, Video, Pencil, Trash2, Upload, Users, CalendarDays, ClipboardCheck, Award, ChartNoAxesCombined, GraduationCap } from 'lucide-react'
 import { deleteLmsFile, deleteRow, insertRow, queryTable, signedLmsFileUrl, updateRow, uploadLmsFile } from '@/lib/lms'
 import { LmsQuizCenter } from '@/components/LmsQuizCenter'
 import { LmsAssignmentCenter } from '@/components/LmsAssignmentCenter'
@@ -245,15 +245,23 @@ export function LmsLearningHub({ session, isAdmin, isTutor = false, enrollments,
     <div className="lms-section-heading"><div><span className="lms-eyebrow">{isAdmin ? 'Course delivery' : isTutor ? 'Tutor workspace' : 'Your classroom'}</span><h3>{isAdmin ? 'Manage course content' : isTutor ? 'Manage your assigned courses' : 'My learning space'}</h3></div><BookOpen className="lms-learning-heading-icon"/></div>
     {error && <div className="lms-alert lms-alert-error" role="alert">{error}</div>}
     {notice && <div className="lms-alert lms-alert-success" role="status">{notice}</div>}
-    <nav aria-label="LMS sections" style={{display:'flex',flexWrap:'wrap',alignItems:'center',gap:'10px',margin:'18px 0 22px',padding:'12px',background:'#f5f7fb',border:'1px solid #dce3ee',borderRadius:'12px'}}>
-      {([
-        ['learning', 'Learning'],
-        ['live-classes', 'One-on-One Classes'],
-        ['quizzes', 'Quizzes'],
-        ['assignments', 'Assignments'],
-        ['grades', 'Gradebook'],
-        ...(!isTutor ? [['certificates', 'Certificates'] as const] : []),
-      ] as const).map(([key, label]) => <button key={key} type="button" aria-current={activeLmsTab === key ? 'page' : undefined} onClick={() => setActiveLmsTab(key)} style={{appearance:'none',display:'inline-flex',alignItems:'center',justifyContent:'center',minHeight:'42px',padding:'10px 18px',border:'1px solid '+(activeLmsTab===key?'#0b2a6f':'#d5deea'),borderRadius:'9px',background:activeLmsTab===key?'#0b2a6f':'#ffffff',color:activeLmsTab===key?'#ffffff':'#24334d',fontFamily:'inherit',fontSize:'14px',fontWeight:800,letterSpacing:'.01em',lineHeight:1.2,cursor:'pointer',boxShadow:activeLmsTab===key?'0 2px 5px rgba(11,42,111,.16)':'none'}}>{label}</button>)}
+    <nav className="lms-workspace-nav" aria-label={isAdmin ? 'Academy workspace sections' : isTutor ? 'Tutor workspace sections' : 'Student learning sections'}>
+      <div className="lms-workspace-nav-heading">
+        <span>{isAdmin ? 'ACADEMY WORKSPACE' : isTutor ? 'TEACHING WORKSPACE' : 'LEARNING WORKSPACE'}</span>
+        <small>{isAdmin ? 'Manage delivery and assessment' : isTutor ? 'Teach, assess and support learners' : 'Continue your training'}</small>
+      </div>
+      <div className="lms-workspace-nav-items">
+        {([
+          { key: 'learning', label: isAdmin ? 'Course Content' : isTutor ? 'Teaching' : 'My Courses', icon: BookOpen },
+          { key: 'live-classes', label: 'Live Classes', icon: CalendarDays },
+          { key: 'quizzes', label: isAdmin || isTutor ? 'Quizzes' : 'Quizzes', icon: ClipboardCheck },
+          { key: 'assignments', label: 'Assignments', icon: GraduationCap },
+          { key: 'grades', label: isAdmin || isTutor ? 'Gradebook' : 'My Grades', icon: ChartNoAxesCombined },
+          ...(!isTutor ? [{ key: 'certificates', label: 'Certificates', icon: Award }] : []),
+        ] as const).map(({key, label, icon: Icon}) => <button className={activeLmsTab === key ? 'lms-workspace-tab active' : 'lms-workspace-tab'} key={key} type="button" aria-current={activeLmsTab === key ? 'page' : undefined} onClick={() => setActiveLmsTab(key)}>
+          <Icon size={17} aria-hidden="true"/><span>{label}</span>
+        </button>)}
+      </div>
     </nav>
     {activeLmsTab === 'learning' && (availableCourses.length === 0 ? <p className="lms-muted">{isAdmin ? 'No published courses are available to manage.' : isTutor ? 'No assigned courses are available yet. Ask the academy administrator to confirm your course assignment and onboarding clearance.' : 'Your lessons will appear here after the academy activates your enrolment.'}</p> : <>
       {!isAdmin && !isTutor && <section className="lms-student-overview" aria-label="Learning overview">
