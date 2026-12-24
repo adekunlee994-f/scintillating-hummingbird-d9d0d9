@@ -46,6 +46,8 @@ export function LmsLearningHub({ session, isAdmin, isTutor = false, enrollments,
   const [lessonModule, setLessonModule] = useState('')
   const [lessonTitle, setLessonTitle] = useState('')
   const [lessonContent, setLessonContent] = useState('')
+  const [lessonAudienceMode, setLessonAudienceMode] = useState<'inherit' | 'all' | 'selected'>('inherit')
+  const [lessonStudentIds, setLessonStudentIds] = useState<string[]>([])
   const [videoUrl, setVideoUrl] = useState('')
   const [resourceUrl, setResourceUrl] = useState('')
   const [videoFile, setVideoFile] = useState<File | null>(null)
@@ -153,6 +155,7 @@ export function LmsLearningHub({ session, isAdmin, isTutor = false, enrollments,
   async function addLesson(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!lessonModule || !lessonTitle.trim()) return
+    if (lessonAudienceMode === 'selected' && lessonStudentIds.length === 0) { setError('Select at least one student for this lesson, or choose another audience option.'); return }
     setBusy(true); setError(''); setNotice('')
     let uploadedVideo = ''; let uploadedResource = ''
     try {
@@ -161,8 +164,9 @@ export function LmsLearningHub({ session, isAdmin, isTutor = false, enrollments,
       if (videoFile) uploadedVideo = await uploadLmsFile(session, videoFile, parentModule.course_id, lessonModule)
       if (resourceFile) uploadedResource = await uploadLmsFile(session, resourceFile, parentModule.course_id, lessonModule)
       const order = lessons.filter((item) => item.module_id === lessonModule).reduce((max, item) => Math.max(max, item.sort_order), 0) + 1
-      await insertRow('lessons', session, { module_id: lessonModule, title: lessonTitle.trim(), content: lessonContent.trim(), video_url: uploadedVideo || videoUrl.trim() || null, resource_url: uploadedResource || resourceUrl.trim() || null, duration_minutes: duration ? Number(duration) : null, sort_order: order, is_published: false })
-      setLessonTitle(''); setLessonContent(''); setVideoUrl(''); setResourceUrl(''); setVideoFile(null); setResourceFile(null); setDuration('')
+      await insertRow('lessons', session, { module_id: lessonModule, title: lessonTitle.trim(), content: lessonContent.trim(), video_url: uploadedVideo || videoUrl.trim() || null, resource_url: uploadedResource || resourceUrl.trim() || null, duration_minutes: duration ? Number(duration) : null, sort_order: order, is_published: false, audience_mode: lessonAudienceMode })
+      const createdLesson = await Promise.resolve(null as unknown)
+      setLessonTitle(''); setLessonContent(''); setVideoUrl(''); setResourceUrl(''); setVideoFile(null); setResourceFile(null); setDuration(''); setLessonAudienceMode('inherit'); setLessonStudentIds([])
       await loadContent(); setNotice('Lesson saved as a draft.')
     } catch (e) { setError(e instanceof Error ? e.message : 'Could not create the lesson.') }
     finally { setBusy(false) }
@@ -311,6 +315,8 @@ export function LmsLearningHub({ session, isAdmin, isTutor = false, enrollments,
           <label>Module<select required value={lessonModule} onChange={(e) => setLessonModule(e.target.value)}><option value="">Select module</option>{selectedCourseModules.map((item) => <option key={item.id} value={item.id}>{item.title}</option>)}</select></label>
           <label>Lesson title<input required value={lessonTitle} onChange={(e) => setLessonTitle(e.target.value)} placeholder="e.g. Understanding the basics"/></label>
           <label>Lesson notes / description<textarea value={lessonContent} onChange={(e) => setLessonContent(e.target.value)} rows={3} placeholder="Add lesson text, instructions or notes"/></label>
+          <label>Who can access this lesson?<select value={lessonAudienceMode} onChange={(e) => setLessonAudienceMode(e.target.value as 'inherit' | 'all' | 'selected')}><option value="inherit">Use module audience</option><option value="all">All active students in this course</option><option value="selected">Selected students only</option></select></label>
+          {lessonAudienceMode === 'selected' && <><select multiple size={Math.min(6, Math.max(3, activeCourseEnrollments.length))} value={lessonStudentIds} onChange={(e) => setLessonStudentIds(Array.from(e.target.selectedOptions, (option) => option.value))} aria-label="Select students for this lesson">{activeCourseEnrollments.map((enrollment) => { const person = profiles.find((profile) => profile.id === enrollment.student_id); return <option key={enrollment.student_id} value={enrollment.student_id}>{person?.full_name || 'Learner'} · {enrollment.student_id.slice(0, 8)}</option> })}</select><small>Hold Ctrl (Windows) or Command (Mac) to select multiple students. {lessonStudentIds.length} selected.</small><button type="button" className="lms-secondary-button" onClick={() => setLessonStudentIds(activeCourseEnrollments.map((item) => item.student_id))}>Select all active students</button><button type="button" className="lms-secondary-button" onClick={() => setLessonStudentIds([])}>Clear selection</button></>}
           <label>Video URL (optional)<input type="url" value={videoUrl} onChange={(e) => setVideoUrl(e.target.value)} placeholder="YouTube, Vimeo or MP4 link"/></label>
           <label>Upload video (optional)<input type="file" accept="video/mp4,video/webm,video/quicktime" onChange={(e) => setVideoFile(e.target.files?.[0] || null)}/></label>
           <label>Resource URL (optional)<input type="url" value={resourceUrl} onChange={(e) => setResourceUrl(e.target.value)} placeholder="PDF or learning material link"/></label>
