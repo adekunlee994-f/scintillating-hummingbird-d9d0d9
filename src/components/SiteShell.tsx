@@ -4,8 +4,8 @@ import { ArrowUpRight, ChevronDown, Facebook, Menu, X } from 'lucide-react'
 import { academy } from '@/data/academy'
 
 const menuGroups = [
-  { label:'Study at ADEK', items:[{label:'Online courses',to:'/online-courses',description:'Learn from anywhere'},{label:'Onsite courses',to:'/onsite-courses',description:'Practical training in Ikeja'},{label:'Premium One-on-One',to:'/premium-one-on-one',description:'Private, tutor-led learning'},{label:'Training options',to:'/training',description:'Compare learning formats'}] },
-  { label:'Explore', items:[{label:'ADEK Marketplace',to:'/marketplace',description:'Discover services and opportunities'},{label:'Blog & insights',to:'/blog',description:'Ideas, guides and industry updates'},{label:'Student testimonials',to:'/testimonials',description:'Hear from our learners'}] },
+  { label:'Courses & Training', items:[{label:'Online courses',to:'/online-courses',description:'Learn from anywhere'},{label:'Onsite courses',to:'/onsite-courses',description:'Practical training in Ikeja'},{label:'Premium One-on-One',to:'/premium-one-on-one',description:'Private, tutor-led learning'},{label:'Training options',to:'/training',description:'Compare learning formats'}] },
+  { label:'Explore ADEK', items:[{label:'ADEK Marketplace',to:'/marketplace',description:'Discover services and opportunities'},{label:'Blog & insights',to:'/blog',description:'Ideas, guides and industry updates'},{label:'Student testimonials',to:'/testimonials',description:'Hear from our learners'}] },
   { label:'Student & Tutor Hub', items:[{label:'Student portal',to:'/lms',description:'Access courses and your learning dashboard'},{label:'Teach with ADEK',to:'/tutor-apply',description:'Apply to become an academy tutor'}] },
 ]
 
@@ -13,6 +13,13 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false)
   const [activeMenu, setActiveMenu] = useState<string | null>(null)
   const location = useLocation({ select: (location) => location.href })
+  useEffect(() => { setOpen(false); setActiveMenu(null) }, [location])
+  useEffect(() => {
+    if (!open) return
+    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === 'Escape') { setOpen(false); setActiveMenu(null) } }
+    window.addEventListener('keydown', closeOnEscape)
+    return () => window.removeEventListener('keydown', closeOnEscape)
+  }, [open])
   useEffect(() => {
     const gtag = (window as Window & { gtag?: (...args: any[]) => void }).gtag
     gtag?.('event', 'page_view', { page_path: location, page_location: window.location.href })
@@ -30,8 +37,8 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
     <a className="skip-link" href="#top">Skip to main content</a>
     <header className="site-header"><div className="nav-inner">
       <Link to="/" className="brand" onClick={() => {setOpen(false);setActiveMenu(null)}} aria-label="ADEK Studio Academy home"><img className="brand-logo" src="https://github.com/user-attachments/assets/51af9548-1fe7-43dc-b9d8-cad8c595321c" alt="ADEK Studio Academy logo"/></Link>
-      <button className="menu-toggle" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X/> : <Menu/>}</button>
-      <nav className={open ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">
+      <button className="menu-toggle" aria-label={open ? 'Close navigation menu' : 'Open navigation menu'} aria-controls="primary-navigation" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X/> : <Menu/>}</button>
+      <nav id="primary-navigation" className={open ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">
         <Link className="nav-home-link" to="/" onClick={() => {setOpen(false);setActiveMenu(null)}} aria-current={location === '/' ? 'page' : undefined}>Home</Link>
         <Link to="/about" onClick={() => {setOpen(false);setActiveMenu(null)}}>About</Link>
         {menuGroups.map(group => <div className={activeMenu===group.label?'nav-dropdown is-expanded':'nav-dropdown'} key={group.label}>
