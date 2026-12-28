@@ -1479,3 +1479,34 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 .lms-content-form small { color: #64748b; line-height: 1.5; }
 .lms-audience-fieldset .lms-secondary-button,
 .lms-content-form .lms-secondary-button { justify-self: start; padding: 8px 12px; border: 1px solid #d7dfeb; border-radius: 8px; background: #fff; color: #18345f; font-weight: 600; }
+
+
+/* Hero typography refinement: calmer hierarchy and better mobile wrapping. */
+.hero-premium h1{
+  font-family:'Work Sans','Open Sans',sans-serif;
+  font-weight:700;
+  letter-spacing:-.045em;
+  line-height:1.06;
+}
+.hero-premium h1 .serif{
+  display:block;
+  font-family:'Crimson Text',Georgia,serif;
+  font-size:.9em;
+  font-weight:600;
+  font-style:italic;
+  letter-spacing:-.025em;
+  line-height:1.08;
+  margin-top:.08em;
+}
+@media(max-width:600px){
+  .hero-premium h1{
+    font-size:clamp(2.75rem,11.5vw,4rem);
+    letter-spacing:-.045em;
+    line-height:1.07;
+  }
+  .hero-premium h1 .serif{
+    font-size:.88em;
+    line-height:1.1;
+    margin-top:.12em;
+  }
+}
