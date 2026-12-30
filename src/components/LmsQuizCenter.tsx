@@ -17,6 +17,7 @@ export function LmsQuizCenter({ session, isAdmin, isTutor = false, modules, sele
   const [attempts, setAttempts] = useState<Attempt[]>([])
   const [selectedQuiz, setSelectedQuiz] = useState('')
   const [answers, setAnswers] = useState<Record<string, number>>({})
+  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0)
   const [quizTitle, setQuizTitle] = useState('')
   const [quizDescription, setQuizDescription] = useState('')
   const [quizModule, setQuizModule] = useState('')
@@ -185,7 +186,7 @@ export function LmsQuizCenter({ session, isAdmin, isTutor = false, modules, sele
         <div className="lms-module-list">
           <div className="lms-learning-list-heading"><strong>Assessments</strong><span>{visibleQuizzes.length} available</span></div>
           {visibleQuizzes.length === 0 ? <p className="lms-muted">No {isAdmin ? 'assessments created' : 'published assessments'} for this course yet.</p> : visibleQuizzes.map((quiz) => <div className="lms-quiz-list-item" key={quiz.id}>
-            <button className={'lms-quiz-select ' + (selectedQuiz === quiz.id ? 'selected' : '')} onClick={() => { setSelectedQuiz(quiz.id); setAnswers({}); setResult(null) }}>
+            <button className={'lms-quiz-select ' + (selectedQuiz === quiz.id ? 'selected' : '')} onClick={() => { setSelectedQuiz(quiz.id); setAnswers({}); setCurrentQuestionIndex(0); setResult(null) }}>
               <ClipboardList size={16}/><span><strong>{quiz.title}</strong><small>{questions.filter((q) => q.quiz_id === quiz.id).length} questions · Pass {quiz.pass_mark}% · {Math.max(1, Number(quiz.max_attempts) || 1)} attempt{(Number(quiz.max_attempts) || 1) === 1 ? '' : 's'}{canManageAssessments && !quiz.is_published ? ' · Draft' : ''}</small></span>
             </button>
             {canManageAssessments && <button className="lms-publish-button" disabled={busy} onClick={() => publishQuiz(quiz)}>{quiz.is_published ? 'Unpublish' : 'Publish'}</button>}
@@ -211,10 +212,21 @@ export function LmsQuizCenter({ session, isAdmin, isTutor = false, modules, sele
               <div className="lms-quiz-attempts"><strong>Student submissions</strong>{selectedAttempts.length ? selectedAttempts.map((a) => <div key={a.id}><span>{a.student_id.slice(0,8)}… · {new Date(a.submitted_at).toLocaleString()}</span><b>{a.score}% · {a.passed ? 'Passed' : 'Not passed'}</b></div>) : <p className="lms-muted">No submissions yet.</p>}</div>
             </> : <>
               {mySelectedAttempts.length > 0 && <div className="lms-quiz-attempt-history"><strong>Your score history</strong>{mySelectedAttempts.map((attempt,index) => <div key={attempt.id}><span>Attempt {mySelectedAttempts.length-index} · {new Date(attempt.submitted_at).toLocaleString()}</span><b>{attempt.score}% · {attempt.correct_count}/{attempt.total_questions} correct · {attempt.passed ? 'Passed' : 'Not passed'}</b></div>)}</div>}
-              {result ? <div className="lms-quiz-result"><CheckCircle2 size={28}/><strong>{result.passed ? 'Assessment passed!' : 'Keep practising'}</strong><b>{result.score}%</b><span>{result.correct_count} of {result.total_questions} correct. Pass mark: {result.pass_mark}%.</span></div> : attemptLimitReached ? <div className="lms-quiz-result"><CheckCircle2 size={28}/><strong>Attempt limit reached</strong><span>You have used all {configuredMaxAttempts} allowed attempt{configuredMaxAttempts === 1 ? '' : 's'} for this assessment. You can review your recorded result, but cannot submit it again.</span>{mySelectedAttempts.length > 0 && <b>Recorded score: {mySelectedAttempts[0].score}%</b>}</div> : <><p className="lms-quiz-meta">Attempts used: {mySelectedAttempts.length} of {configuredMaxAttempts} · Remaining: {attemptsRemaining}</p><form onSubmit={submitQuiz} className="lms-take-quiz">
-                {quizQuestions.map((q,i) => <fieldset className="lms-quiz-question" key={q.id}><legend>{i+1}. {q.question}</legend>{q.options.map((option,j) => <label key={j}><input type="radio" name={q.id} checked={answers[q.id] === j} onChange={() => setAnswers((current) => ({ ...current, [q.id]: j }))}/><span>{option}</span></label>)}</fieldset>)}
-                {quizQuestions.length > 0 && <button className="lms-primary-button" disabled={busy}><Send size={15}/> {busy ? 'Submitting…' : 'Submit assessment'}</button>}
-              </form></>}
+              {result ? <div className="lms-quiz-result"><CheckCircle2 size={28}/><strong>{result.passed ? 'Assessment passed!' : 'Keep practising'}</strong><b>{result.score}%</b><span>{result.correct_count} of {result.total_questions} correct. Pass mark: {result.pass_mark}%.</span></div> : attemptLimitReached ? <div className="lms-quiz-result"><CheckCircle2 size={28}/><strong>Attempt limit reached</strong><span>You have used all {configuredMaxAttempts} allowed attempt{configuredMaxAttempts === 1 ? '' : 's'} for this assessment. You can review your recorded result, but cannot submit it again.</span>{mySelectedAttempts.length > 0 && <b>Recorded score: {mySelectedAttempts[0].score}%</b>}</div> : <><p className="lms-quiz-meta">Attempts used: {mySelectedAttempts.length} of {configuredMaxAttempts} · Remaining: {attemptsRemaining}</p>{quizQuestions.length > 0 && <form onSubmit={submitQuiz} className="lms-take-quiz">
+                <div className="lms-quiz-step-heading"><strong>Question {currentQuestionIndex + 1} of {quizQuestions.length}</strong><span>{Math.round(((currentQuestionIndex + 1) / quizQuestions.length) * 100)}% complete</span></div>
+                <div className="lms-quiz-step-track"><span style={{ width: (((currentQuestionIndex + 1) / quizQuestions.length) * 100) + '%' }}/></div>
+                {quizQuestions[currentQuestionIndex] && <fieldset className="lms-quiz-question lms-quiz-question-current" key={quizQuestions[currentQuestionIndex].id}>
+                  <legend>{quizQuestions[currentQuestionIndex].question}</legend>
+                  {quizQuestions[currentQuestionIndex].options.map((option,j) => <label key={j}><input type="radio" name={quizQuestions[currentQuestionIndex].id} checked={answers[quizQuestions[currentQuestionIndex].id] === j} onChange={() => setAnswers((current) => ({ ...current, [quizQuestions[currentQuestionIndex].id]: j }))}/><span>{String.fromCharCode(65+j)}. {option}</span></label>)}
+                </fieldset>}
+                <div className="lms-quiz-step-actions">
+                  <button type="button" className="lms-secondary-button" disabled={currentQuestionIndex === 0 || busy} onClick={() => setCurrentQuestionIndex((index) => Math.max(0,index-1))}>Previous</button>
+                  {currentQuestionIndex < quizQuestions.length - 1
+                    ? <button type="button" className="lms-primary-button" disabled={busy || answers[quizQuestions[currentQuestionIndex]?.id] === undefined} onClick={() => setCurrentQuestionIndex((index) => Math.min(quizQuestions.length-1,index+1))}>Next question</button>
+                    : <button className="lms-primary-button" disabled={busy || Object.keys(answers).length !== quizQuestions.length}><Send size={15}/> {busy ? 'Submitting…' : 'Submit assessment'}</button>}
+                </div>
+                <p className="lms-quiz-answer-progress">{Object.keys(answers).length} of {quizQuestions.length} answered</p>
+              </form>}</>}
             </>}
           </>}
         </div>
