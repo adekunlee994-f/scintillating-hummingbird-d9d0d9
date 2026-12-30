@@ -149,6 +149,13 @@ export async function updateRow(table: string, session: LmsSession, id: string, 
   }
 }
 
+export async function updateQuizAnswerKey(session: LmsSession, questionId: string, correctOption: number) {
+  if (!projectUrl) throw new Error('Supabase URL is missing.')
+  const url = projectUrl + '/rest/v1/quiz_answer_keys?question_id=eq.' + encodeURIComponent(questionId)
+  const response = await fetch(url, { method: 'PATCH', headers: headers(session.access_token, { Prefer: 'return=minimal' }), body: JSON.stringify({ correct_option: correctOption }) })
+  if (!response.ok) { const data = await response.json(); throw new Error(data.message || data.details || 'Could not update the correct answer.') }
+}
+
 
 const storageBucket = 'lms-course-files'
 
