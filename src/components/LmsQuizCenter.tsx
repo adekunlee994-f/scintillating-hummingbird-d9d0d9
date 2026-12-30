@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { FormEvent } from 'react'
-import { CheckCircle2, ClipboardList, Plus, Send } from 'lucide-react'
-import { callLmsRpc, insertRow, queryTable, updateRow } from '@/lib/lms'
+import { CheckCircle2, ClipboardList, Pencil, Plus, Send, X } from 'lucide-react'
+import { callLmsRpc, insertRow, queryTable, updateRow, updateQuizAnswerKey } from '@/lib/lms'
 
 type Session = { access_token: string; user: { id: string } }
 type Module = { id: string; course_id: string; title: string }
@@ -25,6 +25,7 @@ export function LmsQuizCenter({ session, isAdmin, isTutor = false, modules, sele
   const [questionText, setQuestionText] = useState('')
   const [optionsText, setOptionsText] = useState('')
   const [correctOption, setCorrectOption] = useState('1')
+  const [editingQuestion, setEditingQuestion] = useState('')
   const [result, setResult] = useState<Result | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -98,6 +99,43 @@ export function LmsQuizCenter({ session, isAdmin, isTutor = false, modules, sele
     finally { setBusy(false) }
   }
 
+
+  function startEditQuestion(question: Question) {
+    setEditingQuestion(question.id)
+    setQuestionText(question.question)
+    setOptionsText(question.options.join('\n'))
+    setCorrectOption('1')
+    setError('')
+    setNotice('Please confirm the correct option number before saving this edit.')
+  }
+
+  function cancelQuestionEdit() {
+    setEditingQuestion('')
+    setQuestionText('')
+    setOptionsText('')
+    setCorrectOption('1')
+    setNotice('')
+  }
+
+  async function saveQuestionEdit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const options = optionsText.split('\n').map((option) => option.trim()).filter(Boolean)
+    const correct = Number(correctOption) - 1
+    if (!editingQuestion || !questionText.trim() || options.length < 2 || correct < 0 || correct >= options.length) {
+      setError('Enter a question, at least two options, and a valid correct option number.')
+      return
+    }
+    setBusy(true); setError(''); setNotice('')
+    try {
+      await updateRow('quiz_questions', session, editingQuestion, { question: questionText.trim(), options })
+      await updateQuizAnswerKey(session, editingQuestion, correct)
+      cancelQuestionEdit()
+      await load()
+      setNotice('Question and correct answer updated.')
+    } catch (e) { setError(e instanceof Error ? e.message : 'Could not update question.') }
+    finally { setBusy(false) }
+  }
+
   async function publishQuiz(quiz: Quiz) {
     setBusy(true); setError(''); setNotice('')
     try {
@@ -157,14 +195,15 @@ export function LmsQuizCenter({ session, isAdmin, isTutor = false, modules, sele
             {!canManageAssessments && mySelectedAttempts.length > 0 && <div className="lms-quiz-score-summary"><div><span>Latest score</span><strong>{mySelectedAttempts[0].score}%</strong></div><div><span>Result</span><strong className={mySelectedAttempts[0].passed ? 'lms-score-pass' : 'lms-score-fail'}>{mySelectedAttempts[0].passed ? 'Passed' : 'Not passed'}</strong></div><div><span>Correct answers</span><strong>{mySelectedAttempts[0].correct_count}/{mySelectedAttempts[0].total_questions}</strong></div></div>}
             <p className="lms-quiz-meta">{quizQuestions.length} questions · Pass mark {activeQuiz.pass_mark}% · {configuredMaxAttempts} allowed attempt{configuredMaxAttempts === 1 ? '' : 's'}</p>
             {canReviewLearners ? <>
-              <form className="lms-content-form" onSubmit={addQuestion}>
-                <h4><Plus size={16}/> Add question</h4>
+              <form className="lms-content-form" onSubmit={editingQuestion ? saveQuestionEdit : addQuestion}>
+                <h4>{editingQuestion ? <><Pencil size={16}/> Edit question</> : <><Plus size={16}/> Add question</>}</h4>
                 <label>Question<textarea required rows={2} value={questionText} onChange={(e) => setQuestionText(e.target.value)} placeholder="Type your question"/></label>
                 <label>Answer options (one per line)<textarea required rows={4} value={optionsText} onChange={(e) => setOptionsText(e.target.value)} placeholder={'Option A\nOption B\nOption C\nOption D'}/></label>
                 <label>Correct option number<input type="number" min="1" value={correctOption} onChange={(e) => setCorrectOption(e.target.value)}/></label>
-                <button className="lms-primary-button" disabled={busy}>Add question</button>
+                <button className="lms-primary-button" disabled={busy}>{busy ? 'Saving…' : editingQuestion ? 'Save question changes' : 'Add question'}</button>
+                {editingQuestion && <button type="button" className="lms-secondary-button" disabled={busy} onClick={cancelQuestionEdit}><X size={15}/> Cancel editing</button>}
               </form>
-              <div className="lms-quiz-question-list">{quizQuestions.map((q,i) => <div className="lms-quiz-question" key={q.id}><strong>{i+1}. {q.question}</strong><ol type="A">{q.options.map((option,j) => <li key={j}>{option}</li>)}</ol></div>)}</div>
+              <div className="lms-quiz-question-list">{quizQuestions.map((q,i) => <div className="lms-quiz-question" key={q.id}><div className="lms-quiz-question-edit-head"><strong>{i+1}. {q.question}</strong><button type="button" className="lms-secondary-button" disabled={busy} onClick={() => startEditQuestion(q)}><Pencil size={14}/> Edit</button></div><ol type="A">{q.options.map((option,j) => <li key={j}>{option}</li>)}</ol></div>)}</div>
               <div className="lms-quiz-attempts"><strong>Student submissions</strong>{selectedAttempts.length ? selectedAttempts.map((a) => <div key={a.id}><span>{a.student_id.slice(0,8)}… · {new Date(a.submitted_at).toLocaleString()}</span><b>{a.score}% · {a.passed ? 'Passed' : 'Not passed'}</b></div>) : <p className="lms-muted">No submissions yet.</p>}</div>
             </> : <>
               {mySelectedAttempts.length > 0 && <div className="lms-quiz-attempt-history"><strong>Your score history</strong>{mySelectedAttempts.map((attempt,index) => <div key={attempt.id}><span>Attempt {mySelectedAttempts.length-index} · {new Date(attempt.submitted_at).toLocaleString()}</span><b>{attempt.score}% · {attempt.correct_count}/{attempt.total_questions} correct · {attempt.passed ? 'Passed' : 'Not passed'}</b></div>)}</div>}
