@@ -100,13 +100,17 @@ export function LmsQuizCenter({ session, isAdmin, isTutor = false, modules, sele
   }
 
 
-  function startEditQuestion(question: Question) {
-    setEditingQuestion(question.id)
-    setQuestionText(question.question)
-    setOptionsText(question.options.join('\n'))
-    setCorrectOption('1')
-    setError('')
-    setNotice('Please confirm the correct option number before saving this edit.')
+  async function startEditQuestion(question: Question) {
+    setBusy(true); setError(''); setNotice('')
+    try {
+      const keys = await queryTable<{ correct_option: number }[]>('quiz_answer_keys', session, 'select=correct_option&question_id=eq.' + question.id)
+      if (!keys.length) throw new Error('The correct answer key could not be loaded. Please refresh and try again.')
+      setEditingQuestion(question.id)
+      setQuestionText(question.question)
+      setOptionsText(question.options.join('\n'))
+      setCorrectOption(String(keys[0].correct_option + 1))
+    } catch (e) { setError(e instanceof Error ? e.message : 'Could not load this question for editing.') }
+    finally { setBusy(false) }
   }
 
   function cancelQuestionEdit() {
